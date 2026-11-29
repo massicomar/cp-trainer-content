@@ -7,9 +7,9 @@ Each problem is one JSON file: `problems/<intended subject>/<id>.json`. Start fr
 1. **Pick an id**: `<source>-<code>` in lowercase, e.g. `cses-1158`, `cf-166b`, `atcoder-dp-e`. Ids are permanent: never rename or reuse one.
    - **Set `author`** to your GitHub username.
    - **Set `collection`** to `"community"`. Maintainers can promote a problem to `"official"` after review. Players choose whether community problems appear in their sessions.
-   - **Shortcut:** the app's **Contribute** page (`/contribute`) has a form that writes the whole file for you, with dropdowns for subjects and techniques and the same checks CI runs. Paste the problem's link under **From a link** and the id, judge and link are filled in; for CSES, AtCoder and Kattis the statement, title, constraints and difficulty are too.
-2. **Read the original statement** on the judge.
-3. **Copy the statement into `summary`, exactly as the judge shows it** (the app is for private use). **From a link** on `/contribute` does this for CSES, AtCoder and Kattis; Codeforces and SPOJ block automatic fetching, so paste those by hand (maintainers can also run `node ace content:fetch-statements` in the app repo, see its README). Leave out the title, the samples and the limits section; the limits go in `constraints`. Keep the judge's LaTeX (`$N$`, `\leq`) as it is rather than the rendered symbols. The validator warns if the statement contains technique words like "DP" or "segment tree", since that gives the answer away.
+   - **Shortcut:** the app's **Contribute** page (`/contribute`) has a form that writes the whole file for you, with dropdowns for subjects and techniques and the same checks CI runs. Paste the problem's link under **From a link** and the id, judge, link and `license` are filled in. For CSES and Kattis the statement, title, constraints and difficulty are too; for AtCoder only the title and constraints, since its statements can't be copied.
+2. **Read the original statement** on the judge, and check in **Sources** below what you may do with it.
+3. **Fill `summary` and `license`.** Where the source allows it (CSES, Codeforces, Kattis per problem), copy the statement exactly as the judge shows it. Where it doesn't (AtCoder, SPOJ), write it in our own words. **From a link** on `/contribute` copies it for CSES and Kattis; Codeforces blocks automatic fetching, so paste those by hand (maintainers can also run `node ace content:fetch-statements` in the app repo, see its README). Leave out the title, the samples and the limits section; the limits go in `constraints`. Keep the judge's LaTeX (`$N$`, `\leq`) as it is rather than the rendered symbols. The validator warns if the statement contains technique words like "DP" or "segment tree", since that gives the answer away.
 4. **Copy the limits into `constraints.text`.** The limits are the main clue, so be exact. Set `verified: true` once you've checked them on the judge page.
 5. **Fill `answers`**: exactly one `intended` subject and one `intended` technique inside it. Add any other correct approach as `accepted`, and approaches that work but are heavier than needed as `overkill`.
 6. **Add `distractors`**: the techniques someone would plausibly but wrongly pick. These become the wrong options.
@@ -18,6 +18,30 @@ Each problem is one JSON file: `problems/<intended subject>/<id>.json`. Start fr
 9. Set `status` to `"ready"` when it's done. Drafts never appear in the app.
 
 To retire a problem, set `"deprecated": true`. CI fails if a file that exists on `main` is deleted.
+
+## Sources
+
+The content repo is public, and the app shows every statement, so we only copy a statement where its site's license or terms allow it. Elsewhere we write it in our own words. CI checks each problem against the sources table (`SOURCES` in `scripts/validate.ts`): the `source`, the host of the `url`, and the `license`. The app shows a credit line under every statement, built from `source` and `license`.
+
+| Source | `url` host | Statement | `license` |
+|---|---|---|---|
+| CSES | `cses.fi` | Copy it exactly (CC BY-NC-SA 4.0) | `{ "id": "cc-by-nc-sa-4.0" }` |
+| Codeforces | `codeforces.com` | Copy it exactly (its [materials license](https://codeforces.com/blog/entry/967)) | `{ "id": "codeforces" }` |
+| Kattis | `open.kattis.com` | Per problem: open the problem's **Metadata** tab and look at **Source & License**. If it's CC BY-SA 3.0, copy it exactly; otherwise use our own words | `{ "id": "cc-by-sa-3.0", "author": "…", "contest": "…" }`, with the author and the source from that box, e.g. `"author": "Daniel Espling", "contest": "NCPC 2013"` |
+| AtCoder | `atcoder.jp` | **Our own words only**: its terms keep all rights in its texts | `{ "id": "own-words" }` |
+| SPOJ | `www.spoj.com` | **Our own words only**: "All Rights Reserved" | `{ "id": "own-words" }` |
+
+- **When in doubt, our own words.** `own-words` is allowed for every source.
+- **Our own words** means the same task written from scratch: new sentences, your own small example, and nothing copied or translated from the original, its samples included. Keep the variable names when they help ($N$, $h_i$), the `Input` and `Output` sections, the `title` and the `url`, so players can still submit on the judge. Don't name the technique.
+- **Spanish:** `es.summary` translates `summary` and keeps its license. For a CC BY-SA statement (Kattis), the translation is CC BY-SA too.
+- **Not allowed** (CI rejects these hosts):
+  - LeetCode: its terms call every question its "sole and exclusive property".
+  - USACO: usaco.org states no license.
+  - Sites nobody has checked yet: Timus, oj.uz, Luogu, Szkopuł, Library Checker, NOI.
+- **Not added yet:** IOI (CC BY in the years checked), JOI (CC BY-SA 4.0 in the years checked) and Project Euler (CC BY-NC-SA 4.0, problems 1–100 only, since its rules ask people not to publish solutions past 100). Before the first problem from one of them, check that year's license and add the source to `SOURCES` (and to its copy in the app, `app/services/content_rules.ts`).
+- Adding any other site works the same way: read its terms, then add a row to `SOURCES` in the same pull request, with a link to what you read.
+
+What each source allows, with links to its terms, is in `THIRD-PARTY-NOTICES.md`. This is our reading of those terms, not legal advice.
 
 ## Fields
 
@@ -29,10 +53,11 @@ To retire a problem, set `"deprecated": true`. CI fails if a file that exists on
 | `author` | yes | Your GitHub username; shown as "Added by @author" |
 | `collection` | yes | `community` for new problems; maintainers promote them to `official` |
 | `title` | yes | Original title; the app hides it until the problem is finished |
-| `source`, `url` | yes | The URL host must be on the allowlist in `scripts/validate.ts` |
+| `source`, `url` | yes | `source` is one of the judges in **Sources**; the URL host must be one of its hosts |
+| `license` | yes | What the statement is under; see **Sources**. `{ "id": "own-words" }` when we wrote it |
 | `difficulty.tier` | yes | `easy` / `medium` / `hard`: what sessions filter on |
 | `difficulty.scale`, `.value` | yes | The original rating: `cf` + `"1700"`, `usaco` + `"E"`, `kattis` + `"3.6"`, or `estimate` + `"M"` when the judge has no rating |
-| `summary` | yes | The original statement, copied exactly. May be `""` while the problem is a draft |
+| `summary` | yes | The statement: copied exactly where the source allows it, our own words elsewhere (see **Sources**). May be `""` while the problem is a draft |
 | `constraints.text`, `.verified` | yes | |
 | `answers.subjects` | yes | `[{ "id": "dp", "role": "intended" }, …]` |
 | `answers.techniques` | yes | Technique ids from `taxonomy.json`. Each one must belong to a subject listed in `answers.subjects` |

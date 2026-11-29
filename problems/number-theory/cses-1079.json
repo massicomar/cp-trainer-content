@@ -8,6 +8,9 @@
   "title": "Binomial Coefficients",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/1079",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "estimate",

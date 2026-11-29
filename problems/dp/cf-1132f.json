@@ -8,6 +8,9 @@
   "title": "Clear the String",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/1132/F",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "cf",

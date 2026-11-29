@@ -8,6 +8,9 @@
   "title": "Removal Game",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/1097",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "estimate",

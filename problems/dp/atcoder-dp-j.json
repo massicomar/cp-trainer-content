@@ -8,12 +8,15 @@
   "title": "Sushi",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_j",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "estimate",
     "value": "M/H"
   },
-  "summary": "There are $N$ dishes, numbered $1, 2, \\ldots, N$. Initially, for each $i$ ($1 \\leq i \\leq N$), Dish $i$ has $a_i$ ($1 \\leq a_i \\leq 3$) pieces of sushi on it.\n\nTaro will perform the following operation repeatedly until all the pieces of sushi are eaten:\n\n- Roll a die that shows the numbers $1, 2, \\ldots, N$ with equal probabilities, and let $i$ be the outcome. If there are some pieces of sushi on Dish $i$, eat one of them; if there is none, do nothing.\n\nFind the expected number of times the operation is performed before all the pieces of sushi are eaten.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$\r\n$a_1$ $a_2$ $\\ldots$ $a_N$\n\nOutput\n\nPrint the expected number of times the operation is performed before all the pieces of sushi are eaten. The output is considered correct when the relative difference is not greater than $10^{-9}$.",
+  "summary": "There are $N$ dishes in a row, and dish $i$ starts with $a_i$ pieces of sushi, where $a_i$ is $1$, $2$ or $3$.\n\nYou repeat this step until every piece is gone: pick one of the $N$ dishes at random, each with probability $1/N$. If it still has sushi, eat one piece from it; if it's empty, nothing happens, but the step still counts.\n\nOn average, how many steps does it take to eat everything? In other words, find the expected number of steps.\n\nFor example, with one dish holding $1$ piece, it takes exactly $1$ step. With two dishes holding $1$ piece each, the first step always eats a piece; after that, each step finds the other piece with probability $1/2$, which takes $2$ steps on average, so the answer is $1 + 2 = 3$.\n\nInput\n\nThe first line holds $N$. The second line holds $a_1, a_2, \\ldots, a_N$.\n\nOutput\n\nThe expected number of steps, as a real number. It's accepted if its relative error is at most $10^{-9}$.",
   "constraints": {
     "text": "N ≤ 300 dishes, each with 1, 2 or 3 pieces",
     "verified": true

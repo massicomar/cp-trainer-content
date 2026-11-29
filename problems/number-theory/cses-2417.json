@@ -8,6 +8,9 @@
   "title": "Counting Coprime Pairs",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/2417",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "estimate",

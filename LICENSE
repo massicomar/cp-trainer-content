@@ -1,0 +1,20 @@
+Copyright (c) 2026 the CP Trainer contributors
+
+The original content of this repository is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+  Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+"Original content" is everything we wrote ourselves:
+
+- in problems/: the explanations, questions, options, traps, notes and constraint
+  summaries, the Spanish texts that translate them, and the statements whose file
+  says "license": { "id": "own-words" };
+- the lessons (courses/, units/), the drills (drills/) and taxonomy.json;
+- the documentation, the JSON Schemas (schema/), the templates and the scripts.
+
+Not covered: the problem statements copied from judges (the "summary" of a problem
+whose license isn't "own-words"), and our translations of them ("es.summary").
+Each one keeps the license of its source, named in the problem's "license" field.
+See THIRD-PARTY-NOTICES.md.

@@ -8,12 +8,15 @@
   "title": "Vacation",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_c",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "estimate",
     "value": "E"
   },
-  "summary": "Taro's summer vacation starts tomorrow, and he has decided to make plans for it now.\n\nThe vacation consists of $N$ days. For each $i$ ($1 \\leq i \\leq N$), Taro will choose one of the following activities and do it on the $i$-th day:\n\n- A: Swim in the sea. Gain $a_i$ points of happiness.\n- B: Catch bugs in the mountains. Gain $b_i$ points of happiness.\n- C: Do homework at home. Gain $c_i$ points of happiness.\n\nAs Taro gets bored easily, he cannot do the same activities for two or more consecutive days.\n\nFind the maximum possible total points of happiness that Taro gains.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$\r\n$a_1$ $b_1$ $c_1$\r\n$a_2$ $b_2$ $c_2$\r\n$:$\r\n$a_N$ $b_N$ $c_N$\n\nOutput\n\nPrint the maximum possible total points of happiness that Taro gains.",
+  "summary": "You are planning a vacation of $N$ days. Every day you do exactly one of three activities, and each one is worth a different number of happiness points depending on the day: on day $i$, activity A is worth $a_i$ points, activity B is worth $b_i$ and activity C is worth $c_i$.\n\nYou get bored quickly, so you never do the same activity on two days in a row.\n\nWhat is the largest total number of points you can collect over the whole vacation?\n\nFor example, over 3 days worth $(a, b, c) = (4, 1, 2)$, $(5, 3, 1)$ and $(6, 2, 2)$, doing A every day isn't allowed. The best plan is A, B, A, for $4 + 3 + 6 = 13$ points.\n\nInput\n\nThe first line holds $N$. Then come $N$ lines, one per day: line $i$ holds $a_i$, $b_i$ and $c_i$.\n\nOutput\n\nOne integer: the largest total.",
   "constraints": {
     "text": "N ≤ 1e5, points ≤ 1e4, three activities per day, no activity two days in a row",
     "verified": true
@@ -105,7 +108,7 @@
   ],
   "deprecated": false,
   "es": {
-    "summary": "Las vacaciones de verano de Taro empiezan mañana, y decidió planearlas ahora.\n\nLas vacaciones duran $N$ días. Para cada $i$ ($1 \\leq i \\leq N$), Taro va a elegir una de las siguientes actividades y la va a hacer el día $i$:\n\n- A: Nadar en el mar. Gana $a_i$ puntos de felicidad.\n- B: Atrapar insectos en las montañas. Gana $b_i$ puntos de felicidad.\n- C: Hacer la tarea en casa. Gana $c_i$ puntos de felicidad.\n\nComo Taro se aburre fácilmente, no puede hacer la misma actividad dos o más días seguidos.\n\nEncuentra el máximo total posible de puntos de felicidad que gana Taro.\n\nEntrada\n\nLa entrada se da por la entrada estándar con el siguiente formato:\n\n$N$\r\n$a_1$ $b_1$ $c_1$\r\n$a_2$ $b_2$ $c_2$\r\n$:$\r\n$a_N$ $b_N$ $c_N$\n\nSalida\n\nImprime el máximo total posible de puntos de felicidad que gana Taro.",
+    "summary": "Estás planeando unas vacaciones de $N$ días. Cada día haces exactamente una de tres actividades, y cada una vale una cantidad distinta de puntos de felicidad según el día: el día $i$, la actividad A vale $a_i$ puntos, la B vale $b_i$ y la C vale $c_i$.\n\nTe aburres rápido, así que nunca haces la misma actividad dos días seguidos.\n\n¿Cuál es el mayor total de puntos que puedes juntar en todas las vacaciones?\n\nPor ejemplo, en 3 días que valen $(a, b, c) = (4, 1, 2)$, $(5, 3, 1)$ y $(6, 2, 2)$, no puedes hacer A todos los días. El mejor plan es A, B, A, con $4 + 3 + 6 = 13$ puntos.\n\nEntrada\n\nLa primera línea tiene $N$. Luego vienen $N$ líneas, una por día: la línea $i$ tiene $a_i$, $b_i$ y $c_i$.\n\nSalida\n\nUn entero: el mayor total.",
     "explanation": "Agrega al estado la actividad de ayer: dp sobre los días con 3 columnas, una por actividad.",
     "traps": [
       "Elegir con greedy la mejor actividad de cada día rompe la regla de “no repetir” en los días siguientes."

@@ -8,6 +8,9 @@
   "title": "Powerful array",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/86/D",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "cf",

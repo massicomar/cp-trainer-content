@@ -8,6 +8,9 @@
   "title": "Array Division",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/1085",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "usaco",

@@ -8,12 +8,15 @@
   "title": "Frog 3",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_z",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "estimate",
     "value": "H"
   },
-  "summary": "There are $N$ stones, numbered $1, 2, \\ldots, N$. For each $i$ ($1 \\leq i \\leq N$), the height of Stone $i$ is $h_i$. Here, $h_1 < h_2 < \\cdots < h_N$ holds.\n\nThere is a frog who is initially on Stone $1$. He will repeat the following action some number of times to reach Stone $N$:\n\n- If the frog is currently on Stone $i$, jump to one of the following: Stone $i + 1, i + 2, \\ldots, N$. Here, a cost of $(h_j - h_i)^2 + C$ is incurred, where $j$ is the stone to land on.\n\nFind the minimum possible total cost incurred before the frog reaches Stone $N$.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$ $C$\r\n$h_1$ $h_2$ $\\ldots$ $h_N$\n\nOutput\n\nPrint the minimum possible total cost incurred.",
+  "summary": "A row of $N$ stones is numbered from $1$ to $N$. Stone $i$ has height $h_i$, and the heights strictly increase: $h_1 < h_2 < \\cdots < h_N$. A frog starts on stone $1$ and wants to get to stone $N$.\n\nFrom stone $i$ the frog can jump forward to any stone $j > i$, however far. A jump from $i$ to $j$ costs $(h_j - h_i)^2 + C$, where $C$ is the same fixed amount for every jump.\n\nWhat is the smallest total cost for the frog to get from stone $1$ to stone $N$?\n\nFor example, with $C = 6$ and heights $1, 2, 3, 5$, the cheapest way is $1 \\to 3 \\to 4$, for $(4 + 6) + (4 + 6) = 20$. Jumping straight to stone $4$ costs $16 + 6 = 22$, and stopping on every stone costs $7 + 7 + 10 = 24$.\n\nInput\n\nThe first line holds $N$ and $C$. The second line holds $h_1, h_2, \\ldots, h_N$.\n\nOutput\n\nOne integer: the smallest total cost.",
   "constraints": {
     "text": "N ≤ 2e5, heights strictly increasing, cost (h_j − h_i)² + C",
     "verified": true

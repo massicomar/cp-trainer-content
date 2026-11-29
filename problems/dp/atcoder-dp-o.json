@@ -8,12 +8,15 @@
   "title": "Matching",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_o",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "estimate",
     "value": "M"
   },
-  "summary": "There are $N$ men and $N$ women, both numbered $1, 2, \\ldots, N$.\n\nFor each $i, j$ ($1 \\leq i, j \\leq N$), the compatibility of Man $i$ and Woman $j$ is given as an integer $a_{i, j}$. If $a_{i, j} = 1$, Man $i$ and Woman $j$ are compatible; if $a_{i, j} = 0$, they are not.\n\nTaro is trying to make $N$ pairs, each consisting of a man and a woman who are compatible. Here, each man and each woman must belong to exactly one pair.\n\nFind the number of ways in which Taro can make $N$ pairs, modulo $10^9 + 7$.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$\r\n$a_{1, 1}$ $\\ldots$ $a_{1, N}$\r\n$:$\r\n$a_{N, 1}$ $\\ldots$ $a_{N, N}$\n\nOutput\n\nPrint the number of ways in which Taro can make $N$ pairs, modulo $10^9 + 7$.",
+  "summary": "There are $N$ men and $N$ women, each group numbered $1$ to $N$. You're told who gets along with whom: $a_{i,j} = 1$ if man $i$ and woman $j$ are compatible, and $a_{i,j} = 0$ if they aren't.\n\nYou want to split everyone into $N$ couples, each made of a man and a woman who are compatible, with every person in exactly one couple. In how many ways can that be done? Print the count modulo $10^9 + 7$.\n\nFor example, with $N = 2$: if every man and woman are compatible there are $2$ ways, but if man $1$ only gets along with woman $1$, there is just $1$.\n\nInput\n\nThe first line holds $N$. Then come $N$ lines: line $i$ holds the $N$ numbers $a_{i,1}, \\ldots, a_{i,N}$, each $0$ or $1$.\n\nOutput\n\nOne integer: the number of ways, modulo $10^9 + 7$.",
   "constraints": {
     "text": "N ≤ 21 men and women, compatibility matrix",
     "verified": true

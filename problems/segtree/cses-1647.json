@@ -8,6 +8,9 @@
   "title": "Static Range Minimum Queries",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/1647",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "usaco",

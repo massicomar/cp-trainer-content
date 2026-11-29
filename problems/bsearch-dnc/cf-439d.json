@@ -8,6 +8,9 @@
   "title": "Devu and his Brother",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/439/D",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "cf",

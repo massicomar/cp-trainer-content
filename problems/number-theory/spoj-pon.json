@@ -8,12 +8,15 @@
   "title": "Prime or Not",
   "source": "SPOJ",
   "url": "https://www.spoj.com/problems/PON/",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "estimate",
     "value": "M/H"
   },
-  "summary": "Given the number, you are to answer the question: \"Is it prime?\"\n\nSolutions to this problem can be submitted in C, C++, Pascal, Perl, Python, Ruby, Lisp, Hask, Ocaml, Prolog, Whitespace, Brainf**k and Intercal only.\n\nInput\n\nt – the number of test cases, then t test cases follows. [t ≤ 500]\nEach line contains one integer: N [2 ≤ N ≤ 263-1]\n\nOutput\n\nFor each test case output string \"YES\" if given number is prime and \"NO\" otherwise.",
+  "summary": "For each of several numbers $N$, say whether $N$ is prime, that is, whether its only positive divisors are $1$ and $N$ itself.\n\nFor example, $97$ is prime, but $91 = 7 \\cdot 13$ isn't.\n\nInput\n\nThe first line holds $t$, the number of test cases. Each of the next $t$ lines holds one integer $N$.\n\nOutput\n\nFor each test case, one line: YES if $N$ is prime, NO if it isn't.",
   "constraints": {
     "text": "N ≤ 2^63 − 1",
     "verified": true

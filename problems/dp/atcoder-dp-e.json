@@ -8,12 +8,15 @@
   "title": "Knapsack 2",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_e",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "estimate",
     "value": "M"
   },
-  "summary": "There are $N$ items, numbered $1, 2, \\ldots, N$. For each $i$ ($1 \\leq i \\leq N$), Item $i$ has a weight of $w_i$ and a value of $v_i$.\n\nTaro has decided to choose some of the $N$ items and carry them home in a sack. The capacity of the sack is $W$, which means that the sum of the weights of items taken must be at most $W$.\n\nFind the maximum possible sum of the values of items that Taro takes home.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$ $W$\r\n$w_1$ $v_1$\r\n$w_2$ $v_2$\r\n$:$\r\n$w_N$ $v_N$\n\nOutput\n\nPrint the maximum possible sum of the values of items that Taro takes home.",
+  "summary": "You have $N$ items. Item $i$ has weight $w_i$ and value $v_i$. Your bag holds a total weight of at most $W$.\n\nChoose some of the items to put in the bag, without going over $W$, so that their total value is as large as possible. What is that largest total value?\n\nFor example, with $W = 10$ and items of (weight, value) $(6, 7)$, $(5, 4)$ and $(4, 5)$, the best choice is the first and the third: weight $6 + 4 = 10$ and value $7 + 5 = 12$.\n\nInput\n\nThe first line holds $N$ and $W$. Then come $N$ lines, one per item: line $i$ holds $w_i$ and $v_i$.\n\nOutput\n\nOne integer: the largest total value that fits in the bag.",
   "constraints": {
     "text": "N ≤ 100, capacity W ≤ 1e9, each value ≤ 1e3",
     "verified": true
@@ -108,7 +111,7 @@
   ],
   "deprecated": false,
   "es": {
-    "summary": "Hay $N$ objetos, numerados $1, 2, \\ldots, N$. Para cada $i$ ($1 \\leq i \\leq N$), el objeto $i$ tiene un peso de $w_i$ y un valor de $v_i$.\n\nTaro decidió elegir algunos de los $N$ objetos y llevarlos a casa en una bolsa. La capacidad de la bolsa es $W$, lo que significa que la suma de los pesos de los objetos que lleva tiene que ser a lo sumo $W$.\n\nEncuentra la máxima suma posible de los valores de los objetos que Taro lleva a casa.\n\nEntrada\n\nLa entrada se da por la entrada estándar con el siguiente formato:\n\n$N$ $W$\r\n$w_1$ $v_1$\r\n$w_2$ $v_2$\r\n$:$\r\n$w_N$ $v_N$\n\nSalida\n\nImprime la máxima suma posible de los valores de los objetos que Taro lleva a casa.",
+    "summary": "Tienes $N$ objetos. El objeto $i$ tiene peso $w_i$ y valor $v_i$. Tu bolsa aguanta un peso total de a lo sumo $W$.\n\nElige algunos objetos para poner en la bolsa, sin pasarte de $W$, de modo que la suma de sus valores sea lo más grande posible. ¿Cuál es esa suma máxima?\n\nPor ejemplo, con $W = 10$ y objetos de (peso, valor) $(6, 7)$, $(5, 4)$ y $(4, 5)$, lo mejor es llevar el primero y el tercero: pesan $6 + 4 = 10$ y valen $7 + 5 = 12$.\n\nEntrada\n\nLa primera línea tiene $N$ y $W$. Luego vienen $N$ líneas, una por objeto: la línea $i$ tiene $w_i$ y $v_i$.\n\nSalida\n\nUn entero: la mayor suma de valores que cabe en la bolsa.",
     "explanation": "La misma historia que Knapsack 1, pero W es enorme y el valor total es ≤ 1e5. Cambia la dimensión: dp[v] = peso mínimo para llegar a un valor total v.",
     "traps": [
       "Una dp sobre la capacidad necesita 1e9 celdas."

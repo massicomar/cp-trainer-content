@@ -8,6 +8,9 @@
   "title": "Pictures with Kittens (hard version)",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/1077/F2",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "cf",

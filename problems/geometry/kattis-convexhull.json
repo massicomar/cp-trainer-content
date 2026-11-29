@@ -8,6 +8,11 @@
   "title": "Convex Hull",
   "source": "Kattis",
   "url": "https://open.kattis.com/problems/convexhull",
+  "license": {
+    "id": "cc-by-sa-3.0",
+    "author": "Per Austrin",
+    "contest": "KTH CSC Popup 2005"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "kattis",

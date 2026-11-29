@@ -8,12 +8,15 @@
   "title": "Grouping",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_u",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "estimate",
     "value": "M/H"
   },
-  "summary": "There are $N$ rabbits, numbered $1, 2, \\ldots, N$.\n\nFor each $i, j$ ($1 \\leq i, j \\leq N$), the compatibility of Rabbit $i$ and $j$ is described by an integer $a_{i, j}$. Here, $a_{i, i} = 0$ for each $i$ ($1 \\leq i \\leq N$), and $a_{i, j} = a_{j, i}$ for each $i$ and $j$ ($1 \\leq i, j \\leq N$).\n\nTaro is dividing the $N$ rabbits into some number of groups. Here, each rabbit must belong to exactly one group. After grouping, for each $i$ and $j$ ($1 \\leq i < j \\leq N$), Taro earns $a_{i, j}$ points if Rabbit $i$ and $j$ belong to the same group.\n\nFind Taro's maximum possible total score.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$\r\n$a_{1, 1}$ $\\ldots$ $a_{1, N}$\r\n$:$\r\n$a_{N, 1}$ $\\ldots$ $a_{N, N}$\n\nOutput\n\nPrint Taro's maximum possible total score.",
+  "summary": "There are $N$ rabbits, numbered $1$ to $N$. For every two rabbits $i$ and $j$ you know a score $a_{i,j}$, which can be negative. The table is symmetric, $a_{i,j} = a_{j,i}$, and $a_{i,i} = 0$.\n\nYou split the rabbits into groups, as many as you like, with every rabbit in exactly one group. Each pair of rabbits that ends up in the same group adds $a_{i,j}$ to your score; pairs in different groups add nothing. What is the highest score you can get?\n\nFor example, with $3$ rabbits where $a_{1,2} = 5$, $a_{1,3} = -2$ and $a_{2,3} = 1$, putting all three together gives $5 - 2 + 1 = 4$, but the groups $\\{1, 2\\}$ and $\\{3\\}$ give $5$, which is the best.\n\nInput\n\nThe first line holds $N$. Then come $N$ lines: line $i$ holds $a_{i,1}, \\ldots, a_{i,N}$.\n\nOutput\n\nOne integer: the highest possible score.",
   "constraints": {
     "text": "N ≤ 16 rabbits, pairwise scores",
     "verified": true

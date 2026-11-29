@@ -8,6 +8,9 @@
   "title": "Books",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/279/B",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "cf",

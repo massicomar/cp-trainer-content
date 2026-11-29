@@ -8,12 +8,15 @@
   "title": "Frog 1",
   "source": "AtCoder",
   "url": "https://atcoder.jp/contests/dp/tasks/dp_a",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "estimate",
     "value": "E"
   },
-  "summary": "There are $N$ stones, numbered $1, 2, \\ldots, N$. For each $i$ ($1 \\leq i \\leq N$), the height of Stone $i$ is $h_i$.\n\nThere is a frog who is initially on Stone $1$. He will repeat the following action some number of times to reach Stone $N$:\n\n- If the frog is currently on Stone $i$, jump to Stone $i + 1$ or Stone $i + 2$. Here, a cost of $|h_i - h_j|$ is incurred, where $j$ is the stone to land on.\n\nFind the minimum possible total cost incurred before the frog reaches Stone $N$.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n$N$\r\n$h_1$ $h_2$ $\\ldots$ $h_N$\n\nOutput\n\nPrint the minimum possible total cost incurred.",
+  "summary": "A row of $N$ stones is numbered from $1$ to $N$, and stone $i$ has height $h_i$. A frog starts on stone $1$ and wants to get to stone $N$.\n\nFrom stone $i$ the frog can hop forward one stone (to $i + 1$) or two stones (to $i + 2$). A hop from stone $i$ to stone $j$ costs $|h_i - h_j|$, the difference in height between the two stones.\n\nWhat is the smallest total cost the frog can pay to get from stone $1$ to stone $N$?\n\nFor example, with heights $5, 9, 6, 2$ the frog can hop $1 \\to 3 \\to 4$ and pay $|5 - 6| + |6 - 2| = 5$, which is the least possible.\n\nInput\n\nThe first line holds $N$. The second line holds the $N$ heights $h_1, h_2, \\ldots, h_N$, separated by spaces.\n\nOutput\n\nOne integer: the smallest total cost.",
   "constraints": {
     "text": "N ≤ 1e5, heights ≤ 1e4, jumps of +1 or +2",
     "verified": true
@@ -105,7 +108,7 @@
   ],
   "deprecated": false,
   "es": {
-    "summary": "Hay $N$ piedras, numeradas $1, 2, \\ldots, N$. Para cada $i$ ($1 \\leq i \\leq N$), la altura de la piedra $i$ es $h_i$.\n\nHay una rana que al principio está en la piedra $1$. Va a repetir la siguiente acción algunas veces hasta llegar a la piedra $N$:\n\n- Si la rana está en la piedra $i$, salta a la piedra $i + 1$ o a la piedra $i + 2$. Esto tiene un costo de $|h_i - h_j|$, donde $j$ es la piedra en la que cae.\n\nEncuentra el mínimo costo total posible hasta que la rana llega a la piedra $N$.\n\nEntrada\n\nLa entrada se da por la entrada estándar con el siguiente formato:\n\n$N$\r\n$h_1$ $h_2$ $\\ldots$ $h_N$\n\nSalida\n\nImprime el mínimo costo total posible.",
+    "summary": "Hay una fila de $N$ piedras numeradas de $1$ a $N$, y la piedra $i$ tiene altura $h_i$. Una rana empieza en la piedra $1$ y quiere llegar a la piedra $N$.\n\nDesde la piedra $i$, la rana puede saltar una piedra hacia adelante (a la $i + 1$) o dos (a la $i + 2$). Un salto de la piedra $i$ a la piedra $j$ cuesta $|h_i - h_j|$, la diferencia de altura entre las dos piedras.\n\n¿Cuál es el menor costo total que puede pagar la rana para ir de la piedra $1$ a la piedra $N$?\n\nPor ejemplo, con alturas $5, 9, 6, 2$ la rana puede saltar $1 \\to 3 \\to 4$ y pagar $|5 - 6| + |6 - 2| = 5$, que es lo mínimo posible.\n\nEntrada\n\nLa primera línea tiene $N$. La segunda tiene las $N$ alturas $h_1, h_2, \\ldots, h_N$, separadas por espacios.\n\nSalida\n\nUn entero: el menor costo total.",
     "explanation": "El costo de llegar a la piedra i solo depende de cómo llegaste a la piedra i−1 o i−2, así que alcanza con una tabla 1D sobre las piedras.",
     "traps": [
       "Tomar con greedy el salto siguiente más barato no es óptimo."

@@ -8,6 +8,9 @@
   "title": "Polygon Lattice Points",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/2193",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "estimate",

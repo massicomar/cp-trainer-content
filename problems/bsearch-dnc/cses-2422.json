@@ -8,6 +8,9 @@
   "title": "Multiplication Table",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/2422",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "usaco",

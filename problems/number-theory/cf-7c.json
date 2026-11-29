@@ -8,6 +8,9 @@
   "title": "Line",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/7/C",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "cf",

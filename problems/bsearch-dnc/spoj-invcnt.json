@@ -8,12 +8,15 @@
   "title": "Inversion Count",
   "source": "SPOJ",
   "url": "https://www.spoj.com/problems/INVCNT/",
+  "license": {
+    "id": "own-words"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "estimate",
     "value": "M"
   },
-  "summary": "Let A[0 ... n - 1] be an array of n distinct positive integers. If i < j and A[i] > A[j] then the pair (i, j) is called an inversion of A. Given n and an array A your task is to find the number of inversions of A.\n\nInput\n\nThe first line contains t, the number of testcases followed by a blank space. Each of the t tests start with a number n (n ≤ 200000). Then n + 1 lines follow. In the ith line a number A[i - 1] is given (A[i - 1] ≤ 107). The (n + 1)th line is a blank space.\n\nOutput\n\nFor every test output one line giving the number of inversions of A.",
+  "summary": "An inversion in an array $A$ is a pair of positions $i < j$ with $A_i > A_j$: a bigger number that comes before a smaller one. Given an array of $n$ distinct positive integers, count its inversions.\n\nFor example, $[3, 1, 4, 2]$ has $3$ inversions: $3$ before $1$, $3$ before $2$, and $4$ before $2$.\n\nInput\n\nThe first line holds $t$, the number of test cases. Each test case starts with a line holding $n$, followed by $n$ lines with one element of $A$ each. Test cases can be separated by blank lines.\n\nOutput\n\nFor each test case, one line with its number of inversions.",
   "constraints": {
     "text": "n ≤ 2e5",
     "verified": true

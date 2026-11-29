@@ -8,6 +8,9 @@
   "title": "The Meeting Place Cannot Be Changed",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/782/B",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "cf",

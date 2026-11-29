@@ -8,6 +8,9 @@
   "title": "The Child and Sequence",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/438/D",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "hard",
     "scale": "cf",

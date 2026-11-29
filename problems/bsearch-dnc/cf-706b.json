@@ -8,6 +8,9 @@
   "title": "Interesting drink",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/706/B",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "cf",

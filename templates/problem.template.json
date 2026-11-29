@@ -8,12 +8,15 @@
   "title": "Original problem title",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/0000",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "estimate",
     "value": "M"
   },
-  "summary": "The original statement, copied exactly from the judge. Leave out the title, the samples and the limits (those go in constraints). Keep the judge's LaTeX ($N$, \\leq) as it is.",
+  "summary": "The statement: copied exactly from the judge if its license allows it (CSES, Codeforces, Kattis per problem; set license to match), otherwise in your own words with license own-words (AtCoder, SPOJ). See Sources in CONTRIBUTING.md. Leave out the title, the samples and the limits (those go in constraints). Keep the judge's LaTeX ($N$, \\leq) as it is.",
   "constraints": {
     "text": "n ≤ 2e5, values ≤ 1e9",
     "verified": false

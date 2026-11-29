@@ -8,6 +8,11 @@
   "title": "Robert Hood",
   "source": "Kattis",
   "url": "https://open.kattis.com/problems/roberthood",
+  "license": {
+    "id": "cc-by-sa-3.0",
+    "author": "Daniel Espling",
+    "contest": "NCPC 2013"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "kattis",

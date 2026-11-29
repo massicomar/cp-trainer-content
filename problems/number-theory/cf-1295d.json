@@ -8,6 +8,9 @@
   "title": "Same GCDs",
   "source": "Codeforces",
   "url": "https://codeforces.com/problemset/problem/1295/D",
+  "license": {
+    "id": "codeforces"
+  },
   "difficulty": {
     "tier": "medium",
     "scale": "cf",

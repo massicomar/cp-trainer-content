@@ -8,6 +8,9 @@
   "title": "Point Location Test",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/2189",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "usaco",

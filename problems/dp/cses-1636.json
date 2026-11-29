@@ -8,6 +8,9 @@
   "title": "Coin Combinations II",
   "source": "CSES",
   "url": "https://cses.fi/problemset/task/1636",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
   "difficulty": {
     "tier": "easy",
     "scale": "estimate",

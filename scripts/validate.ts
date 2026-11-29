@@ -9,7 +9,9 @@
  *  4. every referenced subject / technique / pairWith id exists
  *  5. extra layers: unique keys, unique option ids, accepted ⊆ options
  *  5b. the Spanish block (es): its layer keys and option ids exist, traps has as many entries as the English list
- *  6. url host is on the allowlist
+ *  6. sources and licenses: the source is in SOURCES, the url host is one of its hosts, and the
+ *     license is one the source allows (own-words always is; AtCoder and SPOJ allow nothing else).
+ *     A per-problem license (Kattis) names its author and contest; no other license does
  *  7. warns when a ready summary (the original statement) or its Spanish es.summary names the technique
  *  8. (optional) no problem id that exists on BASE_REF has been deleted
  *  9. drills/: big-o.json and drills/<subject>.json match their schemas; complexity thresholds
@@ -49,7 +51,9 @@ interface Problem {
   id: string
   status: 'draft' | 'ready'
   title: string
+  source: string
   url: string
+  license: { id: string; author?: string; contest?: string }
   summary: string
   constraints: { text: string; verified: boolean }
   answers: { subjects: RoleRef[]; techniques: RoleRef[] }
@@ -119,11 +123,19 @@ interface Unit {
 }
 
 const ROOT = join(import.meta.dirname, '..')
-const ALLOWED_HOSTS = [
-  'cses.fi', 'codeforces.com', 'atcoder.jp', 'www.spoj.com', 'spoj.com', 'open.kattis.com',
-  'leetcode.com', 'usaco.org', 'www.usaco.org', 'acm.timus.ru', 'judge.yosupo.jp', 'oj.uz',
-  'www.luogu.com.cn', 'szkopul.edu.pl',
-]
+// The sources table (D-133, plan §14): each judge's hosts, and the licenses its statements can be
+// copied under. `own-words` (we wrote the statement) is always allowed; for AtCoder and SPOJ it's
+// the only choice, since their terms give no permission to reproduce or translate. `perProblem`:
+// the license is on each problem's page, so `license` also names the author and the contest.
+// A new judge is added here once someone has read its terms (CONTRIBUTING.md, "Sources").
+// The app mirrors this table in app/services/content_rules.ts.
+const SOURCES: Record<string, { hosts: string[]; licenses: string[]; perProblem?: true }> = {
+  CSES: { hosts: ['cses.fi'], licenses: ['cc-by-nc-sa-4.0'] },
+  Codeforces: { hosts: ['codeforces.com'], licenses: ['codeforces'] },
+  Kattis: { hosts: ['open.kattis.com'], licenses: ['cc-by-sa-3.0'], perProblem: true },
+  AtCoder: { hosts: ['atcoder.jp'], licenses: [] },
+  SPOJ: { hosts: ['www.spoj.com', 'spoj.com'], licenses: [] },
+}
 // Words that give the answer away if they appear in a summary.
 const LEAK_WORDS = [
   'dynamic programming', 'dp', 'memoiz', 'knapsack', 'bitmask', 'digit dp',
@@ -285,12 +297,30 @@ for (const path of files) {
     }
   }
 
-  // url
+  // source, url and license
+  const source = SOURCES[p.source]
+  if (!source) err(file, `source ${p.source} has no entry in the sources table (SOURCES)`)
   try {
     const host = new URL(p.url).host
-    if (!ALLOWED_HOSTS.includes(host)) err(file, `url host ${host} is not on the allowlist`)
+    if (source && !source.hosts.includes(host)) {
+      err(file, `url host ${host} isn't one of ${p.source}'s (${source.hosts.join(', ')})`)
+    }
   } catch {
     err(file, 'url is not a valid URL')
+  }
+  if (source) {
+    const { id, author, contest } = p.license
+    const allowed = ['own-words', ...source.licenses]
+    if (!allowed.includes(id)) {
+      err(file, source.licenses.length
+        ? `license ${id} isn't one ${p.source} allows (${allowed.join(', ')})`
+        : `${p.source}'s statements can't be copied: write it in our own words, license "own-words"`)
+    }
+    const credited = source.perProblem === true && id !== 'own-words'
+    if (credited && (!author || !contest)) {
+      err(file, `license: a ${p.source} license is per problem, so it needs the author and the contest from the problem's page`)
+    }
+    if (!credited && (author || contest)) err(file, 'license: author and contest are only for per-problem licenses (Kattis)')
   }
 
   // summary
