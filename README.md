@@ -27,7 +27,7 @@ Every problem has its statement in `summary`, copied from the judge, and a Spani
 
 `drills/` has the Big O table plus 58 algorithms across the six subjects (about 10 each).
 
-`courses/dp.json` has the first section of lessons, DP básico: 6 units in `units/dp/`, all drafts to review. The app doesn't play lessons yet.
+`courses/dp.json` has the first section of lessons, DP básico: 6 units in `units/dp/`, all drafts to review. The app plays them at `/aprender/dp` when it runs with `CONTENT_INCLUDE_DRAFTS=true`.
 
 ```bash
 npm ci

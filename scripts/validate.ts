@@ -18,10 +18,12 @@
  * 10. courses/ and units/ (Lecciones): their schemas; every unit is in exactly one course, of its
  *     own subject; unit file = units/<subject>/<name>.json; techniques exist and belong to the
  *     subject; card keys unique; questions: unique option ids, accepted ⊆ options, not all
- *     accepted, es refers to real options; drills exist; apply problems exist, aren't deprecated,
+ *     accepted, es refers to real options; slots: unique slot and chip ids, each chip's slot is
+ *     a real slot or null, every slot gets exactly one chip, es refers to real slots and chips;
+ *     drills exist; apply problems exist, aren't deprecated,
  *     have one of the unit's techniques as intended, and are ready and fully in Spanish (es
  *     statement, prompts, options, explanations) if the unit is; diagram data fits its size
- *     (also checked by the schema)
+ *     (also checked by the schema), and a dp-1d cellCost has one number per cell
  *     (8 also covers deleted units)
  *
  * Exit code 1 on any error. Warnings (e.g. drafts, unverified constraints) don't fail the run.
@@ -87,16 +89,24 @@ interface Question {
   accepted: string[]
   es?: { options?: Record<string, string>; why?: Record<string, string> }
 }
+interface Slots {
+  type: 'slots'
+  key: string
+  slots: { id: string }[]
+  chips: { id: string; slot: string | null }[]
+  es?: { slots?: Record<string, string>; chips?: Record<string, string>; why?: Record<string, string> }
+}
 interface Diagram {
   type: 'diagram'
   key: string
   kind: 'dp-1d' | 'dp-2d' | 'frames'
   data: unknown
 }
-interface Dp1d { size: number; base: Record<string, number>; recurrence: { offsets: number[] } }
+interface Dp1d { size: number; base: Record<string, number>; recurrence: { offsets: number[]; cellCost?: number[] } }
 interface Frames { rows?: string[]; frames: { cells: unknown[][]; mark?: number[][] }[] }
 type Card =
   | Question
+  | Slots
   | Diagram
   | { type: 'drill'; key: string; algorithm: string }
   | { type: 'apply'; key: string; problems: string[] }
@@ -385,6 +395,10 @@ function checkDiagram(file: string, at: string, d: Diagram) {
     for (const o of data.recurrence.offsets) {
       if (o >= data.size) err(file, `${at}: offset ${o} doesn't fit in size ${data.size}`)
     }
+    const cellCost = data.recurrence.cellCost
+    if (cellCost && cellCost.length !== data.size) {
+      err(file, `${at}: cellCost has ${cellCost.length} numbers, but size is ${data.size}`)
+    }
   } else if (d.kind === 'dp-2d') {
     const grid = (d.data as { grid?: string[] }).grid
     if (grid && new Set(grid.map((row) => row.length)).size > 1) err(file, `${at}: grid rows have different lengths`)
@@ -447,6 +461,26 @@ for (const path of existsSync(unitsDir) ? walk(unitsDir) : []) {
       for (const field of ['options', 'why'] as const) {
         for (const id of Object.keys(card.es?.[field] ?? {})) {
           if (!ids.includes(id)) err(file, `${at}: es.${field} has no option ${id}`)
+        }
+      }
+    } else if (card.type === 'slots') {
+      const slotIds = card.slots.map((s) => s.id)
+      const chipIds = card.chips.map((c) => c.id)
+      if (new Set(slotIds).size !== slotIds.length) err(file, `${at}: duplicate slot ids`)
+      if (new Set(chipIds).size !== chipIds.length) err(file, `${at}: duplicate chip ids`)
+      for (const c of card.chips) {
+        if (c.slot !== null && !slotIds.includes(c.slot)) err(file, `${at}: chip ${c.id} goes in slot "${c.slot}", which doesn't exist`)
+      }
+      for (const id of slotIds) {
+        const n = card.chips.filter((c) => c.slot === id).length
+        if (n !== 1) err(file, `${at}: slot ${id} has ${n} chips; each slot takes exactly one`)
+      }
+      for (const id of Object.keys(card.es?.slots ?? {})) {
+        if (!slotIds.includes(id)) err(file, `${at}: es.slots has no slot ${id}`)
+      }
+      for (const field of ['chips', 'why'] as const) {
+        for (const id of Object.keys(card.es?.[field] ?? {})) {
+          if (!chipIds.includes(id)) err(file, `${at}: es.${field} has no chip ${id}`)
         }
       }
     } else if (card.type === 'drill') {

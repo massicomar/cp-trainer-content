@@ -7,7 +7,7 @@
   ],
   "status": "draft",
   "author": "massicomar",
-  "notes": "The diagram uses coins 1, 5, 6 so it doesn't copy Minimizing Coins' own trap example (1, 3, 4). Apply: one min problem and the unordered count.",
+  "notes": "The diagram uses coins 1, 5, 6 so it doesn't copy Minimizing Coins' own trap example (1, 3, 4). Apply: one min problem and the unordered count. Teach, then check (D-128): each question comes right after the card it needs.",
   "cards": [
     {
       "type": "idea",
@@ -37,90 +37,6 @@
       "caption": "Coins 1, 5 and 6: dp[s] = the fewest coins that add up to s. Largest coin first would pay 10 as 6 + 1 + 1 + 1 + 1; the table finds 5 + 5.",
       "es": {
         "caption": "Monedas de 1, 5 y 6: dp[s] = la menor cantidad de monedas que suman s. Empezar por la más grande pagaría 10 como 6 + 1 + 1 + 1 + 1; la tabla encuentra 5 + 5."
-      }
-    },
-    {
-      "type": "idea",
-      "key": "order-matters",
-      "md": "**When counting, check whether order matters.**\n\n- **Sums outside, coins inside** (`for s: for c: dp[s] += dp[s − c]`): any coin can be the last one, so 1 + 2 and 2 + 1 count as two ways. That counts **ordered sequences**.\n- **Coins outside, sums inside** (`for c: for s from c to x: dp[s] += dp[s − c]`): coins are added in a fixed order, so each **combination** is counted once.\n\nSame state, same cost; only the loop order changes.",
-      "es": "**Al contar, fíjate si el orden importa.**\n\n- **Sumas afuera, monedas adentro** (`for s: for c: dp[s] += dp[s − c]`): cualquier moneda puede ser la última, así que 1 + 2 y 2 + 1 cuentan como dos formas. Eso cuenta **secuencias ordenadas**.\n- **Monedas afuera, sumas adentro** (`for c: for s from c to x: dp[s] += dp[s − c]`): las monedas se agregan en un orden fijo, así que cada **combinación** se cuenta una vez.\n\nEl mismo estado, el mismo costo; solo cambia el orden de los loops."
-    },
-    {
-      "type": "question",
-      "key": "trace-ordered",
-      "prompt": "Coins 1 and 2, counting **ordered** ways (1 + 2 and 2 + 1 are different), with `dp[0] = 1`. What is `dp[4]`?",
-      "options": [
-        {
-          "id": "a",
-          "text": "5"
-        },
-        {
-          "id": "b",
-          "text": "3",
-          "why": "3 is the number of combinations (1+1+1+1, 1+1+2, 2+2). In order, 1+1+2 alone shows up 3 times: 1+1+2, 1+2+1, 2+1+1."
-        },
-        {
-          "id": "c",
-          "text": "4",
-          "why": "Recount: dp[2] = 2 and dp[3] = 3, so dp[4] = 3 + 2 = 5."
-        },
-        {
-          "id": "d",
-          "text": "8",
-          "why": "8 counts every ordered split of 4 with parts of any size; here the parts can only be 1 or 2."
-        }
-      ],
-      "accepted": [
-        "a"
-      ],
-      "explanation": "dp[s] = dp[s−1] + dp[s−2]: 1, 1, 2, 3, 5. With coins 1 and 2, ordered coin change is the stairs DP from the first station.",
-      "es": {
-        "prompt": "Monedas de 1 y 2, contando formas **ordenadas** (1 + 2 y 2 + 1 son distintas), con `dp[0] = 1`. ¿Cuánto vale `dp[4]`?",
-        "why": {
-          "b": "3 es la cantidad de combinaciones (1+1+1+1, 1+1+2, 2+2). Con orden, solo 1+1+2 aparece 3 veces: 1+1+2, 1+2+1, 2+1+1.",
-          "c": "Vuelve a contar: dp[2] = 2 y dp[3] = 3, así que dp[4] = 3 + 2 = 5.",
-          "d": "8 cuenta todas las particiones ordenadas de 4 con partes de cualquier tamaño; aquí las partes solo pueden ser 1 o 2."
-        },
-        "explanation": "dp[s] = dp[s−1] + dp[s−2]: 1, 1, 2, 3, 5. Con monedas de 1 y 2, el coin change ordenado es la DP de los escalones de la primera estación."
-      }
-    },
-    {
-      "type": "question",
-      "key": "coins-outside",
-      "prompt": "With `for c in [2, 3]: for s from c to 5: dp[s] += dp[s − c]` and `dp[0] = 1`, what is `dp[5]`?",
-      "options": [
-        {
-          "id": "a",
-          "text": "1"
-        },
-        {
-          "id": "b",
-          "text": "2",
-          "why": "2 would count 2 + 3 and 3 + 2 separately, which is what the sums-outside loop does. With coins outside, each combination counts once."
-        },
-        {
-          "id": "c",
-          "text": "0",
-          "why": "2 + 3 = 5, so there's at least one way."
-        },
-        {
-          "id": "d",
-          "text": "3",
-          "why": "Trace it: after coin 2, dp = [1, 0, 1, 0, 1, 0]; coin 3 then adds dp[2] to dp[5]: 0 + 1 = 1."
-        }
-      ],
-      "accepted": [
-        "a"
-      ],
-      "explanation": "With coins outside, every 2 is placed before any 3, so 2 + 3 is built once and 3 + 2 never. dp after coin 2: [1, 0, 1, 0, 1, 0]; after coin 3: [1, 0, 1, 1, 1, 1].",
-      "es": {
-        "prompt": "Con `for c in [2, 3]: for s from c to 5: dp[s] += dp[s − c]` y `dp[0] = 1`, ¿cuánto vale `dp[5]`?",
-        "why": {
-          "b": "2 contaría 2 + 3 y 3 + 2 por separado, que es lo que hace el loop con las sumas afuera. Con las monedas afuera, cada combinación cuenta una vez.",
-          "c": "2 + 3 = 5, así que hay al menos una forma.",
-          "d": "Síguelo paso a paso: después de la moneda 2, dp = [1, 0, 1, 0, 1, 0]; luego la moneda 3 suma dp[2] a dp[5]: 0 + 1 = 1."
-        },
-        "explanation": "Con las monedas afuera, todos los 2 se ponen antes que cualquier 3, así que 2 + 3 se arma una vez y 3 + 2 nunca. dp después de la moneda 2: [1, 0, 1, 0, 1, 0]; después de la moneda 3: [1, 0, 1, 1, 1, 1]."
       }
     },
     {
@@ -205,6 +121,90 @@
           "d": "Sigue siendo O(n·x); lo que cambian son las respuestas."
         },
         "explanation": "0 significa \"gratis de formar\". Las sumas inalcanzables tienen que quedar en ∞ (o en −1, revisado antes de usarlas), y la respuesta es \"imposible\" cuando dp[x] sigue en ∞."
+      }
+    },
+    {
+      "type": "idea",
+      "key": "order-matters",
+      "md": "**When counting, check whether order matters.**\n\n- **Sums outside, coins inside** (`for s: for c: dp[s] += dp[s − c]`): any coin can be the last one, so 1 + 2 and 2 + 1 count as two ways. That counts **ordered sequences**.\n- **Coins outside, sums inside** (`for c: for s from c to x: dp[s] += dp[s − c]`): coins are added in a fixed order, so each **combination** is counted once.\n\nSame state, same cost; only the loop order changes.",
+      "es": "**Al contar, fíjate si el orden importa.**\n\n- **Sumas afuera, monedas adentro** (`for s: for c: dp[s] += dp[s − c]`): cualquier moneda puede ser la última, así que 1 + 2 y 2 + 1 cuentan como dos formas. Eso cuenta **secuencias ordenadas**.\n- **Monedas afuera, sumas adentro** (`for c: for s from c to x: dp[s] += dp[s − c]`): las monedas se agregan en un orden fijo, así que cada **combinación** se cuenta una vez.\n\nEl mismo estado, el mismo costo; solo cambia el orden de los loops."
+    },
+    {
+      "type": "question",
+      "key": "trace-ordered",
+      "prompt": "Coins 1 and 2, counting **ordered** ways (1 + 2 and 2 + 1 are different), with `dp[0] = 1`. What is `dp[4]`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "why": "3 is the number of combinations (1+1+1+1, 1+1+2, 2+2). In order, 1+1+2 alone shows up 3 times: 1+1+2, 1+2+1, 2+1+1."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "why": "Recount: dp[2] = 2 and dp[3] = 3, so dp[4] = 3 + 2 = 5."
+        },
+        {
+          "id": "d",
+          "text": "8",
+          "why": "8 counts every ordered split of 4 with parts of any size; here the parts can only be 1 or 2."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "dp[s] = dp[s−1] + dp[s−2]: 1, 1, 2, 3, 5. With coins 1 and 2, ordered coin change is the stairs DP from the first station.",
+      "es": {
+        "prompt": "Monedas de 1 y 2, contando formas **ordenadas** (1 + 2 y 2 + 1 son distintas), con `dp[0] = 1`. ¿Cuánto vale `dp[4]`?",
+        "why": {
+          "b": "3 es la cantidad de combinaciones (1+1+1+1, 1+1+2, 2+2). Con orden, solo 1+1+2 aparece 3 veces: 1+1+2, 1+2+1, 2+1+1.",
+          "c": "Vuelve a contar: dp[2] = 2 y dp[3] = 3, así que dp[4] = 3 + 2 = 5.",
+          "d": "8 cuenta todas las particiones ordenadas de 4 con partes de cualquier tamaño; aquí las partes solo pueden ser 1 o 2."
+        },
+        "explanation": "dp[s] = dp[s−1] + dp[s−2]: 1, 1, 2, 3, 5. Con monedas de 1 y 2, el coin change ordenado es la DP de los escalones de la primera estación."
+      }
+    },
+    {
+      "type": "question",
+      "key": "coins-outside",
+      "prompt": "With `for c in [2, 3]: for s from c to 5: dp[s] += dp[s − c]` and `dp[0] = 1`, what is `dp[5]`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "why": "2 would count 2 + 3 and 3 + 2 separately, which is what the sums-outside loop does. With coins outside, each combination counts once."
+        },
+        {
+          "id": "c",
+          "text": "0",
+          "why": "2 + 3 = 5, so there's at least one way."
+        },
+        {
+          "id": "d",
+          "text": "3",
+          "why": "Trace it: after coin 2, dp = [1, 0, 1, 0, 1, 0]; coin 3 then adds dp[2] to dp[5]: 0 + 1 = 1."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "With coins outside, every 2 is placed before any 3, so 2 + 3 is built once and 3 + 2 never. dp after coin 2: [1, 0, 1, 0, 1, 0]; after coin 3: [1, 0, 1, 1, 1, 1].",
+      "es": {
+        "prompt": "Con `for c in [2, 3]: for s from c to 5: dp[s] += dp[s − c]` y `dp[0] = 1`, ¿cuánto vale `dp[5]`?",
+        "why": {
+          "b": "2 contaría 2 + 3 y 3 + 2 por separado, que es lo que hace el loop con las sumas afuera. Con las monedas afuera, cada combinación cuenta una vez.",
+          "c": "2 + 3 = 5, así que hay al menos una forma.",
+          "d": "Síguelo paso a paso: después de la moneda 2, dp = [1, 0, 1, 0, 1, 0]; luego la moneda 3 suma dp[2] a dp[5]: 0 + 1 = 1."
+        },
+        "explanation": "Con las monedas afuera, todos los 2 se ponen antes que cualquier 3, así que 2 + 3 se arma una vez y 3 + 2 nunca. dp después de la moneda 2: [1, 0, 1, 0, 1, 0]; después de la moneda 3: [1, 0, 1, 1, 1, 1]."
       }
     },
     {

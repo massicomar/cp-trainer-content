@@ -7,7 +7,7 @@
   ],
   "status": "draft",
   "author": "massicomar",
-  "notes": "Contrasts with coin change (once vs reusable, down vs up). Follows the TTPS 2026 cheatsheet: 'exactly W' vs 'at most W' starts, the backwards loop, and 'the small dimension goes in the index'. The huge-capacity question sets up Knapsack 2 in the apply step.",
+  "notes": "Contrasts with coin change (once vs reusable, down vs up). Follows the TTPS 2026 cheatsheet: 'exactly W' vs 'at most W' starts, the backwards loop, and 'the small dimension goes in the index'. The huge-capacity question sets up Knapsack 2 in the apply step. Teach, then check (D-128): each question comes right after the card it needs. The variants card (start values, subset sum, the small dimension in the index) prepares the last three questions.",
   "cards": [
     {
       "type": "idea",
@@ -41,12 +41,6 @@
       "es": {
         "caption": "Objetos (peso, valor) = (3, 5), (2, 3), (2, 3), capacidad 4. La fila i usa los primeros i objetos; la columna c es la capacidad. El de mejor valor por peso, (3, 5), no está en la respuesta: los dos (2, 3) valen 6."
       }
-    },
-    {
-      "type": "idea",
-      "key": "one-row",
-      "md": "**One row is enough, if you go down.** Keep a single array and, for each item, run `for c from W down to w_i: dp[c] = max(dp[c], dp[c − w_i] + v_i)`. Going down, this item hasn't touched `dp[c − w_i]` yet, so it still means \"before item i\". Memory drops from n·W to W; the time stays O(n·W).",
-      "es": "**Basta con una fila, si vas hacia abajo** (de W hacia atrás). Guarda un solo arreglo y, para cada objeto, haz `for c from W down to w_i: dp[c] = max(dp[c], dp[c − w_i] + v_i)`. Yendo hacia abajo, este objeto todavía no tocó `dp[c − w_i]`, así que sigue significando \"antes del objeto i\". La memoria baja de n·W a W; el tiempo sigue siendo O(n·W)."
     },
     {
       "type": "question",
@@ -86,6 +80,12 @@
         },
         "explanation": "dp[3][5] = max(dp[2][5], dp[2][1] + 6) = max(7, 0 + 6) = 7: conviene no tomar el último objeto."
       }
+    },
+    {
+      "type": "idea",
+      "key": "one-row",
+      "md": "**One row is enough, if you go down.** Keep a single array and, for each item, run `for c from W down to w_i: dp[c] = max(dp[c], dp[c − w_i] + v_i)`. Going down, this item hasn't touched `dp[c − w_i]` yet, so it still means \"before item i\". Memory drops from n·W to W; the time stays O(n·W).",
+      "es": "**Basta con una fila, si vas hacia abajo** (de W hacia atrás). Guarda un solo arreglo y, para cada objeto, haz `for c from W down to w_i: dp[c] = max(dp[c], dp[c − w_i] + v_i)`. Yendo hacia abajo, este objeto todavía no tocó `dp[c − w_i]`, así que sigue significando \"antes del objeto i\". La memoria baja de n·W a W; el tiempo sigue siendo O(n·W)."
     },
     {
       "type": "question",
@@ -131,6 +131,12 @@
         },
         "explanation": "Yendo hacia arriba, dp[c − 1] ya se actualizó con este objeto, así que se vuelve a sumar. De W hacia abajo hasta w, cada dp[c − w] sigue siendo de antes del objeto: dp = [0, 2, 2, 2]. El loop hacia arriba es la mochila sin límite, el patrón de coin change."
       }
+    },
+    {
+      "type": "idea",
+      "key": "variants",
+      "md": "**Three variants, same table:**\n\n- **Start values say what's possible.** With \"weight ≤ c\", every cell starts at 0: taking nothing always fits. When a state can be impossible, start it at a value that never wins: −∞ for a max, ∞ for a min.\n- **Yes or no:** with no values, `dp[c]` = can some subset weigh exactly c? Take or skip each item, going down: `dp[c] = dp[c] or dp[c − w_i]`, from `dp[0] = true`. That's **subset sum**.\n- **The small dimension goes in the index.** The table has one cell per possible weight. If the weights are huge but the values are small, index by value instead and store the weight.",
+      "es": "**Tres variantes, la misma tabla:**\n\n- **Los valores iniciales dicen qué es posible.** Con \"peso ≤ c\", todas las celdas empiezan en 0: no tomar nada siempre entra. Cuando un estado puede ser imposible, empiézalo en un valor que nunca gane: −∞ para un máximo, ∞ para un mínimo.\n- **Sí o no:** sin valores, `dp[c]` = ¿algún subconjunto pesa exactamente c? Tomas o no cada objeto, yendo hacia abajo: `dp[c] = dp[c] or dp[c − w_i]`, desde `dp[0] = true`. Eso es **subset sum** (suma de subconjuntos).\n- **La dimensión pequeña va en el índice.** La tabla tiene una celda por cada peso posible. Si los pesos son enormes pero los valores son pequeños, indexa por valor y guarda el peso."
     },
     {
       "type": "question",

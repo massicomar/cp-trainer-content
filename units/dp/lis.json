@@ -7,13 +7,58 @@
   ],
   "status": "draft",
   "author": "massicomar",
-  "notes": "The tails method isn't a dp-1d recurrence, so its diagram is hand-written frames. The apply problem (n ≤ 2e5) needs tails, so the lesson teaches both methods. The nesting question (sort by one dimension, ties descending, LIS on the other) comes from the TTPS 2026 cheatsheet.",
+  "notes": "The tails method isn't a dp-1d recurrence, so its diagram is hand-written frames. The apply problem (n ≤ 2e5) needs tails, so the lesson teaches both methods. The nesting question (sort by one dimension, ties descending, LIS on the other) comes from the TTPS 2026 cheatsheet. Teach, then check (D-128): each question comes right after the card it needs.",
   "cards": [
     {
       "type": "idea",
       "key": "idea",
       "md": "**Longest increasing subsequence (LIS):** the longest subsequence (elements kept in order, gaps allowed) whose values strictly increase.\n\nThe direct DP: `dp[i]` = the length of the longest increasing subsequence that **ends at i**.\n\n`dp[i] = 1 + max(dp[j])` over the j < i with a_j < a_i, or 1 if there's none.\n\nThe answer is the largest dp[i], not dp[n]: the best subsequence can end anywhere. Each i scans every j before it: O(n²), fine up to n ≈ 5000.",
       "es": "**Subsecuencia creciente más larga (LIS):** la subsecuencia más larga (elementos en su orden, con huecos permitidos) cuyos valores crecen estrictamente.\n\nLa DP directa: `dp[i]` = el largo de la subsecuencia creciente más larga que **termina en i**.\n\n`dp[i] = 1 + max(dp[j])` sobre los j < i con a_j < a_i, o 1 si no hay ninguno.\n\nLa respuesta es el mayor dp[i], no dp[n]: la mejor subsecuencia puede terminar en cualquier lugar. Cada i recorre todos los j anteriores: O(n²), sirve hasta n ≈ 5000."
+    },
+    {
+      "type": "question",
+      "key": "last-cell",
+      "prompt": "a = [1, 4, 5, 2], with dp[i] = the LIS ending at i. Your code prints dp[n], the last cell. What does it print?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2, but the answer is 3"
+        },
+        {
+          "id": "b",
+          "text": "3, which is right",
+          "why": "dp at the last element, the 2, is the LIS ending in 2: just 1, 2. The best one, 1, 4, 5, ends earlier."
+        },
+        {
+          "id": "c",
+          "text": "4, which is right",
+          "why": "The whole array isn't increasing: 5 > 2."
+        },
+        {
+          "id": "d",
+          "text": "1, but the answer is 3",
+          "why": "The 2 can follow the 1, so the LIS ending at the 2 has length 2."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "dp = [1, 2, 3, 2]. The answer is max(dp) = 3; dp[n] only counts subsequences that end at the last element.",
+      "es": {
+        "prompt": "a = [1, 4, 5, 2], con dp[i] = la LIS que termina en i. Tu código imprime dp[n], la última celda. ¿Qué imprime?",
+        "options": {
+          "a": "2, pero la respuesta es 3",
+          "b": "3, que es correcto",
+          "c": "4, que es correcto",
+          "d": "1, pero la respuesta es 3"
+        },
+        "why": {
+          "b": "dp en el último elemento, el 2, es la LIS que termina en 2: solo 1, 2. La mejor, 1, 4, 5, termina antes.",
+          "c": "El arreglo completo no es creciente: 5 > 2.",
+          "d": "El 2 puede ir después del 1, así que la LIS que termina en el 2 tiene largo 2."
+        },
+        "explanation": "dp = [1, 2, 3, 2]. La respuesta es max(dp) = 3; dp[n] solo cuenta las subsecuencias que terminan en el último elemento."
+      }
     },
     {
       "type": "idea",
@@ -281,51 +326,6 @@
             "es": "6: la primera cola ≥ 6 es 9; se reemplaza. La LIS tiene largo 4, por ejemplo 1, 4, 5, 6, aunque tails diga 1, 2, 5, 6."
           }
         ]
-      }
-    },
-    {
-      "type": "question",
-      "key": "last-cell",
-      "prompt": "a = [1, 4, 5, 2], with dp[i] = the LIS ending at i. Your code prints dp[n], the last cell. What does it print?",
-      "options": [
-        {
-          "id": "a",
-          "text": "2, but the answer is 3"
-        },
-        {
-          "id": "b",
-          "text": "3, which is right",
-          "why": "dp at the last element, the 2, is the LIS ending in 2: just 1, 2. The best one, 1, 4, 5, ends earlier."
-        },
-        {
-          "id": "c",
-          "text": "4, which is right",
-          "why": "The whole array isn't increasing: 5 > 2."
-        },
-        {
-          "id": "d",
-          "text": "1, but the answer is 3",
-          "why": "The 2 can follow the 1, so the LIS ending at the 2 has length 2."
-        }
-      ],
-      "accepted": [
-        "a"
-      ],
-      "explanation": "dp = [1, 2, 3, 2]. The answer is max(dp) = 3; dp[n] only counts subsequences that end at the last element.",
-      "es": {
-        "prompt": "a = [1, 4, 5, 2], con dp[i] = la LIS que termina en i. Tu código imprime dp[n], la última celda. ¿Qué imprime?",
-        "options": {
-          "a": "2, pero la respuesta es 3",
-          "b": "3, que es correcto",
-          "c": "4, que es correcto",
-          "d": "1, pero la respuesta es 3"
-        },
-        "why": {
-          "b": "dp en el último elemento, el 2, es la LIS que termina en 2: solo 1, 2. La mejor, 1, 4, 5, termina antes.",
-          "c": "El arreglo completo no es creciente: 5 > 2.",
-          "d": "El 2 puede ir después del 1, así que la LIS que termina en el 2 tiene largo 2."
-        },
-        "explanation": "dp = [1, 2, 3, 2]. La respuesta es max(dp) = 3; dp[n] solo cuenta las subsecuencias que terminan en el último elemento."
       }
     },
     {

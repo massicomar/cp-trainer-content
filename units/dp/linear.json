@@ -7,13 +7,86 @@
   ],
   "status": "draft",
   "author": "massicomar",
-  "notes": "First station of the DP line, so it also teaches what a DP is, following the TTPS 2026 cheatsheet: the recipe (state in words → transition → base cases → where the answer is), the DAG condition, top-down vs bottom-up, and its 'odd digits that differ by 2' example of adding to the state. Apply: Frog 1 is direct; Vacation needs the 'add what you need to remember' idea.",
+  "notes": "First station of the DP line, so it opens with the four parts of any DP in general, with no problem yet, and a slots card to check them; the staircase is its first example (your review, D-128). Teach, then check: each question comes right after the card it needs, and the cost question has its own idea, slots card and diagram. Follows the TTPS 2026 cheatsheet: the recipe (state in words → transition → base cases → where the answer is), the DAG condition, top-down vs bottom-up, and its 'odd digits that differ by 2' example of adding to the state. Apply: Frog 1 is direct; Vacation needs the 'add what you need to remember' idea.",
   "cards": [
     {
       "type": "idea",
       "key": "what-is-dp",
-      "md": "**Dynamic programming (DP)** solves a problem by first solving smaller versions of it and storing their answers, so each one is computed only once.\n\nThe recipe:\n\n- **State, in words:** what `dp[i]` means, in one sentence. Here, `dp[i]` = the number of ways to climb to step `i`, taking 1 or 2 steps at a time.\n- **Transition:** how `dp[i]` comes from smaller states. Your last move into step `i` was 1 or 2 steps, so `dp[i] = dp[i−1] + dp[i−2]` (a negative index counts as 0).\n- **Base cases:** what you know without computing: `dp[0] = 1`, one way to be at the start.\n- **Where the answer is:** here, `dp[n]`. Sometimes it's the best over all the states.\n\nDP works when the states and their dependencies form a **DAG** (no cycles: no state depends on itself) and #states × the cost of a transition fits in time and memory. In **linear DP** the state is a position on a line (a step, a day, an index), and each state looks back a few positions.",
-      "es": "La **programación dinámica (DP)** resuelve un problema resolviendo primero versiones más pequeñas y guardando sus respuestas, para calcular cada una una sola vez.\n\nLa receta:\n\n- **Estado, en palabras:** qué significa `dp[i]`, en una frase. Aquí, `dp[i]` = la cantidad de formas de subir hasta el escalón `i`, avanzando 1 o 2 escalones a la vez.\n- **Transición:** cómo sale `dp[i]` de estados más pequeños. Tu último movimiento hasta el escalón `i` fue de 1 o de 2, así que `dp[i] = dp[i−1] + dp[i−2]` (un índice negativo vale 0).\n- **Casos base:** lo que sabes sin calcular: `dp[0] = 1`, una forma de estar en el inicio.\n- **Dónde está la respuesta:** aquí, `dp[n]`. A veces es el mejor entre todos los estados.\n\nLa DP funciona cuando los estados y sus dependencias forman un **DAG** (sin ciclos: ningún estado depende de sí mismo) y la cantidad de estados × el costo de una transición entra en tiempo y memoria. En la **DP lineal** el estado es una posición sobre una línea (un escalón, un día, un índice), y cada estado mira unas pocas posiciones hacia atrás."
+      "md": "**Dynamic programming (DP)** solves a problem by first solving smaller versions of it (*subproblems*) and storing their answers, so each one is computed only once. Every DP has four parts:\n\n- **State:** what one subproblem is, said in one sentence, usually as the meaning of `dp[i]`: \"`dp[i]` = the answer for the first `i` items\".\n- **Transition:** how a state's value is computed from **smaller** states. A state never depends on itself or on a bigger one, so there are no cycles: the states form a **DAG**.\n- **Base cases:** the smallest states, whose values you know without computing anything. Every chain of transitions ends at one of them.\n- **Where the answer is:** the state that holds what the problem asks. Usually the last one, `dp[n]`; sometimes the best of all the states.",
+      "es": "La **programación dinámica (DP)** resuelve un problema resolviendo primero versiones más pequeñas (*subproblemas*) y guardando sus respuestas, para calcular cada una una sola vez. Toda DP tiene cuatro partes:\n\n- **Estado:** qué es un subproblema, dicho en una frase, normalmente como el significado de `dp[i]`: \"`dp[i]` = la respuesta para los primeros `i` elementos\".\n- **Transición:** cómo se calcula el valor de un estado a partir de estados **más pequeños**. Un estado nunca depende de sí mismo ni de uno más grande, así que no hay ciclos: los estados forman un **DAG**.\n- **Casos base:** los estados más pequeños, cuyo valor sabes sin calcular nada. Toda cadena de transiciones termina en uno de ellos.\n- **Dónde está la respuesta:** el estado que guarda lo que pide el problema. Normalmente el último, `dp[n]`; a veces el mejor de todos los estados."
+    },
+    {
+      "type": "slots",
+      "key": "parts",
+      "prompt": "Here's a DP split into pieces. Put each piece where it belongs; one of them belongs to none of the three.",
+      "slots": [
+        {
+          "id": "state",
+          "label": "State"
+        },
+        {
+          "id": "transition",
+          "label": "Transition"
+        },
+        {
+          "id": "base",
+          "label": "Base case"
+        }
+      ],
+      "chips": [
+        {
+          "id": "a",
+          "text": "`dp[i]` = ways to tile a strip of length `i` with pieces of 1 and 3",
+          "slot": "state",
+          "why": "It says what `dp[i]` means, in words: that's the state."
+        },
+        {
+          "id": "b",
+          "text": "`dp[i] = dp[i−1] + dp[i−3]`",
+          "slot": "transition",
+          "why": "It computes `dp[i]` from smaller states: that's the transition."
+        },
+        {
+          "id": "c",
+          "text": "`dp[0] = 1`",
+          "slot": "base",
+          "why": "A value for the smallest state, given without computing anything: that's a base case."
+        },
+        {
+          "id": "d",
+          "text": "`dp[n]`, read at the end",
+          "slot": null,
+          "why": "That's where the answer is. It's computed last, so it isn't a base case, and it doesn't define or compute anything."
+        }
+      ],
+      "explanation": "The state says what `dp[i]` means; the transition computes it from smaller states (the last piece was a 1 or a 3); the base case is where it starts: one way to tile an empty strip. `dp[n]` is where you read the answer once the table is full.",
+      "es": {
+        "prompt": "Aquí tienes una DP partida en piezas. Pon cada pieza donde va; una de ellas no va en ninguna de las tres.",
+        "slots": {
+          "state": "Estado",
+          "transition": "Transición",
+          "base": "Caso base"
+        },
+        "chips": {
+          "a": "`dp[i]` = formas de cubrir una tira de largo `i` con piezas de 1 y 3",
+          "b": "`dp[i] = dp[i−1] + dp[i−3]`",
+          "c": "`dp[0] = 1`",
+          "d": "`dp[n]`, que se lee al final"
+        },
+        "why": {
+          "a": "Dice qué significa `dp[i]`, en palabras: ese es el estado.",
+          "b": "Calcula `dp[i]` a partir de estados más pequeños: esa es la transición.",
+          "c": "Un valor para el estado más pequeño, dado sin calcular nada: ese es un caso base.",
+          "d": "Ahí está la respuesta. Se calcula al final, así que no es un caso base, y no define ni calcula nada."
+        },
+        "explanation": "El estado dice qué significa `dp[i]`; la transición lo calcula a partir de estados más pequeños (la última pieza fue de 1 o de 3); el caso base es donde empieza: una forma de cubrir una tira vacía. `dp[n]` es donde lees la respuesta cuando la tabla está llena."
+      }
+    },
+    {
+      "type": "idea",
+      "key": "stairs-example",
+      "md": "**Let's look at an example.** You're climbing a staircase of `n` steps, 1 or 2 steps at a time. In how many ways can you reach the top?\n\n- **State:** `dp[i]` = the number of ways to reach step `i`.\n- **Transition:** your last move into step `i` was 1 step (from `i−1`) or 2 steps (from `i−2`), so `dp[i] = dp[i−1] + dp[i−2]`. A negative index counts as 0.\n- **Base case:** `dp[0] = 1`: there's one way to be at the start, standing still.\n- **Answer:** `dp[n]`.\n\nThis is **linear DP**: the state is a position on a line (a step, a day, an index), and each state looks back a few positions. The next card fills the table for 7 steps.",
+      "es": "**Veamos un ejemplo.** Subes una escalera de `n` escalones, de 1 o 2 escalones a la vez. ¿De cuántas formas puedes llegar arriba?\n\n- **Estado:** `dp[i]` = la cantidad de formas de llegar al escalón `i`.\n- **Transición:** tu último movimiento hasta el escalón `i` fue de 1 escalón (desde `i−1`) o de 2 (desde `i−2`), así que `dp[i] = dp[i−1] + dp[i−2]`. Un índice negativo vale 0.\n- **Caso base:** `dp[0] = 1`: hay una forma de estar en el inicio, quedarte quieto.\n- **Respuesta:** `dp[n]`.\n\nEsto es **DP lineal**: el estado es una posición sobre una línea (un escalón, un día, un índice), y cada estado mira unas pocas posiciones hacia atrás. La próxima tarjeta llena la tabla para 7 escalones."
     },
     {
       "type": "diagram",
@@ -36,18 +109,6 @@
       "es": {
         "caption": "dp[i] = la cantidad de formas de subir hasta el escalón i, avanzando 1 o 2 escalones a la vez."
       }
-    },
-    {
-      "type": "idea",
-      "key": "two-ways",
-      "md": "**Two ways to write it:**\n\n- **Bottom-up:** loops from the base cases toward the answer. Fast, and it can keep only the rows it still needs, but you must know an order in which every state is ready before it's used (here, `i` from 1 upward).\n- **Top-down:** a recursive function plus a **memo** that stores each result the first time it's computed. Easier to write, and it only visits the states it reaches. Without the memo, the same states are computed again and again. If the recursion would go about 10⁶ levels deep, switch to bottom-up.\n\nEither way, **cost = #states × the cost of one transition**: n positions, each looking back k, is O(n·k).",
-      "es": "**Dos formas de escribirla:**\n\n- **Bottom-up:** loops desde los casos base hacia la respuesta. Es rápida y puede guardar solo las filas que todavía necesita, pero tienes que conocer un orden en el que cada estado esté listo antes de usarse (aquí, `i` de 1 hacia arriba).\n- **Top-down:** una función recursiva más un **memo** que guarda cada resultado la primera vez que se calcula. Es más fácil de escribir y solo visita los estados a los que llega. Sin el memo, los mismos estados se calculan una y otra vez. Si la recursión llegaría a unos 10⁶ niveles, pásate a bottom-up.\n\nDe cualquiera de las dos formas, **costo = cantidad de estados × costo de una transición**: n posiciones, cada una mirando k hacia atrás, es O(n·k)."
-    },
-    {
-      "type": "idea",
-      "key": "remember-more",
-      "md": "**When `dp[i]` isn't enough, add what you need to remember.** If the rule for the next choice depends on something the state doesn't know, put it in the state.\n\nExample: count the 8-digit numbers made only of odd digits, where consecutive digits differ by exactly 2. Knowing how many x-digit numbers there are doesn't tell you which digit may come next, so use `g[x][k]` = the number of x-digit numbers that **end in k**: `g[x][k] = g[x−1][k−2] + g[x−1][k+2]`. The answer is the sum of `g[8][k]` over every k. It's still a line, with a small second dimension.",
-      "es": "**Cuando `dp[i]` no es suficiente, agrega lo que necesitas recordar.** Si la regla para la próxima elección depende de algo que el estado no sabe, ponlo en el estado.\n\nEjemplo: contar los números de 8 cifras hechos solo con dígitos impares, en los que dos dígitos seguidos difieren exactamente en 2. Saber cuántos números de x cifras hay no te dice qué dígito puede venir después, así que usa `g[x][k]` = la cantidad de números de x cifras que **terminan en k**: `g[x][k] = g[x−1][k−2] + g[x−1][k+2]`. La respuesta es la suma de `g[8][k]` sobre todos los k. Sigue siendo una línea, con una segunda dimensión pequeña."
     },
     {
       "type": "question",
@@ -134,6 +195,153 @@
       }
     },
     {
+      "type": "idea",
+      "key": "cheapest",
+      "md": "**DP can also find the best way, not just count them.** Same stairs, 1 or 2 steps at a time, but landing on step `i` costs `c[i]`. What's the cheapest way to reach the top?\n\nThe recipe doesn't change, only what's stored and how it's combined:\n\n- The state now holds a **cost**: the cheapest total to land on step `i`.\n- You still reach step `i` from `i−1` or from `i−2`, but instead of **adding** the two ways in, you **keep the cheaper** one, and then pay for step `i` itself.\n\nCounting adds the ways in; optimizing takes the min (or the max) of them.",
+      "es": "**La DP también encuentra la mejor forma, no solo cuántas hay.** La misma escalera, de 1 o 2 escalones a la vez, pero pisar el escalón `i` cuesta `c[i]`. ¿Cuál es la forma más barata de llegar arriba?\n\nLa receta no cambia, solo qué se guarda y cómo se combina:\n\n- El estado ahora guarda un **costo**: el total más barato para pisar el escalón `i`.\n- Sigues llegando al escalón `i` desde `i−1` o desde `i−2`, pero en lugar de **sumar** las dos formas de llegar, te **quedas con la más barata**, y después pagas el escalón `i`.\n\nContar suma las formas de llegar; optimizar toma el mínimo (o el máximo) entre ellas."
+    },
+    {
+      "type": "slots",
+      "key": "cheapest-parts",
+      "prompt": "Put the pieces of the cheapest-climb DP in place. One of them belongs nowhere.",
+      "slots": [
+        {
+          "id": "state",
+          "label": "State"
+        },
+        {
+          "id": "transition",
+          "label": "Transition"
+        },
+        {
+          "id": "base",
+          "label": "Base case"
+        }
+      ],
+      "chips": [
+        {
+          "id": "a",
+          "text": "`dp[i]` = the cheapest total to land on step `i`",
+          "slot": "state",
+          "why": "It says what `dp[i]` means: that's the state."
+        },
+        {
+          "id": "b",
+          "text": "`dp[i] = c[i] + min(dp[i−1], dp[i−2])`",
+          "slot": "transition",
+          "why": "It computes `dp[i]` from the two smaller states, keeping the cheaper one: that's the transition."
+        },
+        {
+          "id": "c",
+          "text": "`dp[0] = 0`",
+          "slot": "base",
+          "why": "You start on step 0, so you've paid nothing yet. It's known without computing: the base case."
+        },
+        {
+          "id": "d",
+          "text": "`dp[i] = c[i] + dp[i−1] + dp[i−2]`",
+          "slot": null,
+          "why": "That adds both ways in, as when counting. Here you keep only the cheaper one: min, not +."
+        }
+      ],
+      "explanation": "State: the cheapest total to land on step `i`. Transition: come from `i−1` or `i−2`, whichever is cheaper, and pay `c[i]`. Base case: `dp[0] = 0`, since you start there. Adding both ways in is the counting formula: it would add up the costs of routes you never take together.",
+      "es": {
+        "prompt": "Pon en su lugar las piezas de la DP de la subida más barata. Una de ellas no va en ninguna parte.",
+        "slots": {
+          "state": "Estado",
+          "transition": "Transición",
+          "base": "Caso base"
+        },
+        "chips": {
+          "a": "`dp[i]` = el total más barato para pisar el escalón `i`",
+          "b": "`dp[i] = c[i] + min(dp[i−1], dp[i−2])`",
+          "c": "`dp[0] = 0`",
+          "d": "`dp[i] = c[i] + dp[i−1] + dp[i−2]`"
+        },
+        "why": {
+          "a": "Dice qué significa `dp[i]`: ese es el estado.",
+          "b": "Calcula `dp[i]` a partir de los dos estados más pequeños, quedándose con el más barato: esa es la transición.",
+          "c": "Empiezas en el escalón 0, así que todavía no pagaste nada. Se sabe sin calcular: es el caso base.",
+          "d": "Eso suma las dos formas de llegar, como al contar. Aquí te quedas solo con la más barata: min, no +."
+        },
+        "explanation": "Estado: el total más barato para pisar el escalón `i`. Transición: vienes desde `i−1` o desde `i−2`, el que sea más barato, y pagas `c[i]`. Caso base: `dp[0] = 0`, porque empiezas ahí. Sumar las dos formas de llegar es la fórmula de contar: sumaría los costos de caminos que nunca tomas juntos."
+      }
+    },
+    {
+      "type": "question",
+      "key": "cheapest-climb",
+      "prompt": "You start on step 0 and want to reach step 4, moving 1 or 2 steps at a time. Landing on step i costs `c[i]`, with `c = [0, 1, 10, 10, 1]`. What's the cheapest total?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11"
+        },
+        {
+          "id": "b",
+          "text": "12",
+          "why": "That's the greedy walk: the cheapest next step first (1), and then you're stuck paying 10. 0 → 2 → 4 costs 11."
+        },
+        {
+          "id": "c",
+          "text": "2",
+          "why": "Steps 1 and 4 cost 1 each, but from step 1 you can't reach step 4: moves are 1 or 2 steps."
+        },
+        {
+          "id": "d",
+          "text": "10",
+          "why": "You also land on step 4, which costs 1: 10 + 1 = 11."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "dp[i] = c[i] + min(dp[i−1], dp[i−2]) gives dp = [0, 1, 10, 11, 11]. The cheap first step looks good on its own but leads to an expensive one; the DP compares both ways in.",
+      "es": {
+        "prompt": "Empiezas en el escalón 0 y quieres llegar al 4, avanzando 1 o 2 escalones a la vez. Pisar el escalón i cuesta `c[i]`, con `c = [0, 1, 10, 10, 1]`. ¿Cuál es el costo total mínimo?",
+        "why": {
+          "b": "Ese es el recorrido greedy: primero el siguiente escalón más barato (1), y después no queda otra que pagar 10. 0 → 2 → 4 cuesta 11.",
+          "c": "Los escalones 1 y 4 cuestan 1 cada uno, pero desde el 1 no llegas al 4: los movimientos son de 1 o 2 escalones.",
+          "d": "También pisas el escalón 4, que cuesta 1: 10 + 1 = 11."
+        },
+        "explanation": "dp[i] = c[i] + min(dp[i−1], dp[i−2]) da dp = [0, 1, 10, 11, 11]. El primer escalón barato parece bueno por sí solo, pero lleva a uno caro; la DP compara las dos formas de llegar."
+      }
+    },
+    {
+      "type": "diagram",
+      "key": "cheapest-steps",
+      "kind": "dp-1d",
+      "data": {
+        "size": 5,
+        "base": {
+          "0": 0
+        },
+        "recurrence": {
+          "op": "min",
+          "offsets": [
+            1,
+            2
+          ],
+          "cellCost": [
+            0,
+            1,
+            10,
+            10,
+            1
+          ]
+        }
+      },
+      "caption": "dp[i] = the cheapest total to land on step i, with c = [0, 1, 10, 10, 1]: dp[i] = c[i] + min(dp[i−1], dp[i−2]).",
+      "es": {
+        "caption": "dp[i] = el total más barato para pisar el escalón i, con c = [0, 1, 10, 10, 1]: dp[i] = c[i] + min(dp[i−1], dp[i−2])."
+      }
+    },
+    {
+      "type": "idea",
+      "key": "two-ways",
+      "md": "**Memo: never compute the same state twice.** Write `fib(n) = fib(n−1) + fib(n−2)` as a plain recursion and it asks for the same values again and again: `fib(5)` calls `fib(4)` and `fib(3)`, but `fib(4)` calls `fib(3)` again, so `fib(3)` is computed twice and `fib(2)` three times. The repeats pile up with every level.\n\nA **memo** is a table where the function stores each result the first time it computes it; every later call just returns it. That's what makes it a DP: each state is computed once.\n\n**Two ways to write a DP:**\n\n- **Top-down:** the recursion plus a memo. Easy to write, and it only visits the states it reaches. If the recursion would go about 10⁶ levels deep, switch to bottom-up.\n- **Bottom-up:** loops from the base cases toward the answer, in an order where every state is ready before it's used (for the stairs, `i` from 1 upward). Fast, and it can keep only the rows it still needs.\n\nEither way, **cost = #states × the cost of one transition**: n positions, each looking back k, is O(n·k).",
+      "es": "**Memo: nunca calcules el mismo estado dos veces.** Si escribes `fib(n) = fib(n−1) + fib(n−2)` como una recursión simple, pide los mismos valores una y otra vez: `fib(5)` llama a `fib(4)` y a `fib(3)`, pero `fib(4)` vuelve a llamar a `fib(3)`, así que `fib(3)` se calcula dos veces y `fib(2)` tres. Las repeticiones se acumulan con cada nivel.\n\nUn **memo** es una tabla donde la función guarda cada resultado la primera vez que lo calcula; cada llamada siguiente solo lo devuelve. Eso es lo que la vuelve una DP: cada estado se calcula una vez.\n\n**Dos formas de escribir una DP:**\n\n- **Top-down:** la recursión más un memo. Es fácil de escribir y solo visita los estados a los que llega. Si la recursión llegaría a unos 10⁶ niveles, pásate a bottom-up.\n- **Bottom-up:** loops desde los casos base hacia la respuesta, en un orden en el que cada estado esté listo antes de usarse (en la escalera, `i` de 1 hacia arriba). Es rápida y puede guardar solo las filas que todavía necesita.\n\nDe cualquiera de las dos formas, **costo = cantidad de estados × costo de una transición**: n posiciones, cada una mirando k hacia atrás, es O(n·k)."
+    },
+    {
       "type": "question",
       "key": "memo",
       "prompt": "You write `fib(n) = fib(n−1) + fib(n−2)` as a plain recursion, with no memo, and call `fib(50)`. What happens?",
@@ -179,43 +387,10 @@
       }
     },
     {
-      "type": "question",
-      "key": "cheapest-climb",
-      "prompt": "You start on step 0 and want to reach step 4, moving 1 or 2 steps at a time. Landing on step i costs `c[i]`, with `c = [0, 1, 10, 10, 1]`. What's the cheapest total?",
-      "options": [
-        {
-          "id": "a",
-          "text": "11"
-        },
-        {
-          "id": "b",
-          "text": "12",
-          "why": "That's the greedy walk: the cheapest next step first (1), and then you're stuck paying 10. 0 → 2 → 4 costs 11."
-        },
-        {
-          "id": "c",
-          "text": "2",
-          "why": "Steps 1 and 4 cost 1 each, but from step 1 you can't reach step 4: moves are 1 or 2 steps."
-        },
-        {
-          "id": "d",
-          "text": "10",
-          "why": "You also land on step 4, which costs 1: 10 + 1 = 11."
-        }
-      ],
-      "accepted": [
-        "a"
-      ],
-      "explanation": "dp[i] = c[i] + min(dp[i−1], dp[i−2]) gives dp = [0, 1, 10, 11, 11]. The cheap first step looks good on its own but leads to an expensive one; the DP compares both ways in.",
-      "es": {
-        "prompt": "Empiezas en el escalón 0 y quieres llegar al 4, avanzando 1 o 2 escalones a la vez. Pisar el escalón i cuesta `c[i]`, con `c = [0, 1, 10, 10, 1]`. ¿Cuál es el costo total mínimo?",
-        "why": {
-          "b": "Ese es el recorrido greedy: primero el siguiente escalón más barato (1), y después no queda otra que pagar 10. 0 → 2 → 4 cuesta 11.",
-          "c": "Los escalones 1 y 4 cuestan 1 cada uno, pero desde el 1 no llegas al 4: los movimientos son de 1 o 2 escalones.",
-          "d": "También pisas el escalón 4, que cuesta 1: 10 + 1 = 11."
-        },
-        "explanation": "dp[i] = c[i] + min(dp[i−1], dp[i−2]) da dp = [0, 1, 10, 11, 11]. El primer escalón barato parece bueno por sí solo, pero lleva a uno caro; la DP compara las dos formas de llegar."
-      }
+      "type": "idea",
+      "key": "remember-more",
+      "md": "**When `dp[i]` isn't enough, add what you need to remember.** If the rule for the next choice depends on something the state doesn't know, put it in the state.\n\nExample: count the 8-digit numbers made only of odd digits, where consecutive digits differ by exactly 2. Knowing how many x-digit numbers there are doesn't tell you which digit may come next, so use `g[x][k]` = the number of x-digit numbers that **end in k**: `g[x][k] = g[x−1][k−2] + g[x−1][k+2]`. The answer is the sum of `g[8][k]` over every k. It's still a line, with a small second dimension.",
+      "es": "**Cuando `dp[i]` no es suficiente, agrega lo que necesitas recordar.** Si la regla para la próxima elección depende de algo que el estado no sabe, ponlo en el estado.\n\nEjemplo: contar los números de 8 cifras hechos solo con dígitos impares, en los que dos dígitos seguidos difieren exactamente en 2. Saber cuántos números de x cifras hay no te dice qué dígito puede venir después, así que usa `g[x][k]` = la cantidad de números de x cifras que **terminan en k**: `g[x][k] = g[x−1][k−2] + g[x−1][k+2]`. La respuesta es la suma de `g[8][k]` sobre todos los k. Sigue siendo una línea, con una segunda dimensión pequeña."
     },
     {
       "type": "question",

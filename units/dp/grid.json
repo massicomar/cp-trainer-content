@@ -7,7 +7,7 @@
   ],
   "status": "draft",
   "author": "massicomar",
-  "notes": "The diagram's grid is our own, not Grid Paths' sample. The BFS contrast is the dp.grid ⇄ graphs.bfs interchange. Only one grid problem in the bank for the apply step. Aligned with the TTPS 2026 cheatsheet: \"four directions is no longer a DAG → BFS / Dijkstra\", and C(R+C−2, R−1) paths without obstacles.",
+  "notes": "The diagram's grid is our own, not Grid Paths' sample. The BFS contrast is the dp.grid ⇄ graphs.bfs interchange. Only one grid problem in the bank for the apply step. Aligned with the TTPS 2026 cheatsheet: \"four directions is no longer a DAG → BFS / Dijkstra\", and C(R+C−2, R−1) paths without obstacles. Teach, then check (D-128): each question comes right after the card it needs.",
   "cards": [
     {
       "type": "idea",
@@ -33,12 +33,6 @@
       "es": {
         "caption": "Caminos desde la esquina superior izquierda moviéndose a la derecha o hacia abajo; las celdas * están bloqueadas. Cada celda suma la de arriba y la de su izquierda."
       }
-    },
-    {
-      "type": "idea",
-      "key": "not-a-graph",
-      "md": "**Why not BFS?** Grid DP works because the moves never come back: the cells form a **DAG** (no cycles), so one pass in the right order settles every cell. If you can move in **all four directions**, a cell can be reached from cells that come after it, and no fill order works. Then the grid is a graph: BFS for the fewest steps, Dijkstra if cells have costs.",
-      "es": "**¿Por qué no BFS?** La DP en grilla funciona porque los movimientos nunca vuelven: las celdas forman un **DAG** (sin ciclos), así que una pasada en el orden correcto resuelve cada celda. Si puedes moverte en **las cuatro direcciones**, a una celda se puede llegar desde celdas que vienen después, y ningún orden de llenado funciona. Entonces la grilla es un grafo: BFS para la menor cantidad de pasos, Dijkstra si las celdas tienen costo."
     },
     {
       "type": "question",
@@ -77,6 +71,45 @@
           "d": "Llena la tabla: la fila del medio es 1, 0, 1 y la última es 1, 1, 2."
         },
         "explanation": "Tabla: 1 1 1 / 1 0 1 / 1 1 2. Solo sobreviven los caminos por el borde: todo a la derecha y después abajo, o todo abajo y después a la derecha."
+      }
+    },
+    {
+      "type": "question",
+      "key": "cheapest-path",
+      "prompt": "Cheapest path from the top-left to the bottom-right, moving right or down and paying every cell you enter, the first and last included:\n\n```\n1 3 1\n1 5 1\n4 2 1\n```",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "why": "That's going down first: 1 + 1 + 4 + 2 + 1. Along the top row and then down costs 1 + 3 + 1 + 1 + 1 = 7."
+        },
+        {
+          "id": "c",
+          "text": "6",
+          "why": "6 is the cell above the corner; you still pay the corner's 1."
+        },
+        {
+          "id": "d",
+          "text": "5",
+          "why": "Every path enters 5 cells, but they don't all cost 1: the cheapest adds up to 7."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "dp[i][j] = cost[i][j] + min(above, left) gives 1 4 5 / 2 7 6 / 6 8 7.",
+      "es": {
+        "prompt": "Camino más barato desde la esquina superior izquierda hasta la inferior derecha, moviéndote a la derecha o hacia abajo y pagando cada celda en la que entras, incluidas la primera y la última:\n\n```\n1 3 1\n1 5 1\n4 2 1\n```",
+        "why": {
+          "b": "Eso es bajar primero: 1 + 1 + 4 + 2 + 1. Por la fila de arriba y después hacia abajo cuesta 1 + 3 + 1 + 1 + 1 = 7.",
+          "c": "6 es la celda de arriba de la esquina; todavía pagas el 1 de la esquina.",
+          "d": "Todo camino entra en 5 celdas, pero no todas cuestan 1: el más barato suma 7."
+        },
+        "explanation": "dp[i][j] = costo[i][j] + min(arriba, izquierda) da 1 4 5 / 2 7 6 / 6 8 7."
       }
     },
     {
@@ -125,43 +158,10 @@
       }
     },
     {
-      "type": "question",
-      "key": "cheapest-path",
-      "prompt": "Cheapest path from the top-left to the bottom-right, moving right or down and paying every cell you enter, the first and last included:\n\n```\n1 3 1\n1 5 1\n4 2 1\n```",
-      "options": [
-        {
-          "id": "a",
-          "text": "7"
-        },
-        {
-          "id": "b",
-          "text": "9",
-          "why": "That's going down first: 1 + 1 + 4 + 2 + 1. Along the top row and then down costs 1 + 3 + 1 + 1 + 1 = 7."
-        },
-        {
-          "id": "c",
-          "text": "6",
-          "why": "6 is the cell above the corner; you still pay the corner's 1."
-        },
-        {
-          "id": "d",
-          "text": "5",
-          "why": "Every path enters 5 cells, but they don't all cost 1: the cheapest adds up to 7."
-        }
-      ],
-      "accepted": [
-        "a"
-      ],
-      "explanation": "dp[i][j] = cost[i][j] + min(above, left) gives 1 4 5 / 2 7 6 / 6 8 7.",
-      "es": {
-        "prompt": "Camino más barato desde la esquina superior izquierda hasta la inferior derecha, moviéndote a la derecha o hacia abajo y pagando cada celda en la que entras, incluidas la primera y la última:\n\n```\n1 3 1\n1 5 1\n4 2 1\n```",
-        "why": {
-          "b": "Eso es bajar primero: 1 + 1 + 4 + 2 + 1. Por la fila de arriba y después hacia abajo cuesta 1 + 3 + 1 + 1 + 1 = 7.",
-          "c": "6 es la celda de arriba de la esquina; todavía pagas el 1 de la esquina.",
-          "d": "Todo camino entra en 5 celdas, pero no todas cuestan 1: el más barato suma 7."
-        },
-        "explanation": "dp[i][j] = costo[i][j] + min(arriba, izquierda) da 1 4 5 / 2 7 6 / 6 8 7."
-      }
+      "type": "idea",
+      "key": "not-a-graph",
+      "md": "**Why not BFS?** Grid DP works because the moves never come back: the cells form a **DAG** (no cycles), so one pass in the right order settles every cell. If you can move in **all four directions**, a cell can be reached from cells that come after it, and no fill order works. Then the grid is a graph: BFS for the fewest steps, Dijkstra if cells have costs.",
+      "es": "**¿Por qué no BFS?** La DP en grilla funciona porque los movimientos nunca vuelven: las celdas forman un **DAG** (sin ciclos), así que una pasada en el orden correcto resuelve cada celda. Si puedes moverte en **las cuatro direcciones**, a una celda se puede llegar desde celdas que vienen después, y ningún orden de llenado funciona. Entonces la grilla es un grafo: BFS para la menor cantidad de pasos, Dijkstra si las celdas tienen costo."
     },
     {
       "type": "question",

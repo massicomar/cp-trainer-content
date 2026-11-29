@@ -122,10 +122,10 @@ Drills are the short "quick questions" between problems. They live in `drills/`:
 
 ## Lessons (Lecciones)
 
-Lessons teach one technique at a time. The app doesn't show them yet (that's L3); for now they're content only.
+Lessons teach one technique at a time. The app plays them at `/aprender/<subject>`; drafts only when it runs with `CONTENT_INCLUDE_DRAFTS=true`, so you can play yours while you write it.
 
 - **`courses/<subject>.json`** orders a subject's lessons into sections (`basico`, later `intermedio`, `avanzado`). The order is a suggestion: nothing is ever locked. Every unit is in exactly one course.
-- **`units/<subject>/<name>.json`** is one lesson, with id `<subject>.<name>` (usually its technique id, e.g. `dp.coin-change`). It's a list of cards, in this order: `idea` (1–3, plus a `diagram`), 3–5 `question` or `drill` cards, `signals` and one question about them, `apply`, `recap`. A lesson takes 5–12 minutes.
+- **`units/<subject>/<name>.json`** is one lesson, with id `<subject>.<name>` (usually its technique id, e.g. `dp.coin-change`). It's a list of cards: short blocks of an `idea`, maybe a `diagram`, then the 1–3 checks (`question`, `slots`, `drill`) that use it; then `signals` and one question about them, `apply`, `recap`. 3–5 checks in all. A lesson takes 5–12 minutes; a line's first lesson may run to about 15.
 
 ```json
 { "type": "question", "key": "coins-outside",
@@ -136,14 +136,30 @@ Lessons teach one technique at a time. The app doesn't show them yet (that's L3)
 ```
 
 - **Card `key`s are permanent,** like problem ids: attempts refer to them. Every card has one.
+- **Teach, then check.** A check never comes before the card that teaches what it needs: if a question relies on an idea (a memo, a start value, a new recurrence), a card before it says it. Teach the principle and let the question apply it, rather than giving the answer away. A diagram comes after the state and transition are explained; when a question brings in a new recurrence, a diagram after it can show it step by step.
+- **A line's first lesson starts with the vocabulary:** state, transition, base cases and where the answer is, with no problem yet. Its first example comes after ("Let's look at an example"). The other lessons can start from a problem.
 - **Questions make you use the idea, not repeat it.** Trace a small case, pick the state or the loop, spot a classic bug, recognize the idea in a different story, say the complexity. Not "what did the card say?". Every wrong option gets a `why`.
 - **Wrong options are near misses:** the right shape with one detail wrong. An offset off by one, the loop in the wrong direction, a wrong base case, min for max, the last move instead of the first, the same story with one rule changed. Keep the right option about as long as the others: if it's usually the longest, players learn to pick the longest. Shorten the right one rather than padding the wrong ones. Reviewers check this; CI doesn't.
+- **`slots`** sorts chips into labeled slots: you place each chip, then check. Each slot takes exactly one chip; a chip with `"slot": null` is a fakeout that belongs nowhere. Every chip has a `why`, shown when it's put in the wrong place. Use it to tell parts apart (state, transition, base case), with a near miss as the fakeout:
+
+```json
+{ "type": "slots", "key": "parts", "prompt": "Put each piece where it belongs; one belongs nowhere.",
+  "slots": [{ "id": "state", "label": "State" }, { "id": "transition", "label": "Transition" }, { "id": "base", "label": "Base case" }],
+  "chips": [{ "id": "a", "text": "`dp[i]` = …", "slot": "state", "why": "…" },
+            { "id": "b", "text": "`dp[i] = dp[i−1] + dp[i−3]`", "slot": "transition", "why": "…" },
+            { "id": "c", "text": "`dp[0] = 1`", "slot": "base", "why": "…" },
+            { "id": "d", "text": "`dp[n]`, read at the end", "slot": null, "why": "…" }],
+  "explanation": "…",
+  "es": { "prompt": "…", "slots": { "state": "Estado", "transition": "Transición", "base": "Caso base" },
+          "chips": { "a": "…" }, "why": { "a": "…" }, "explanation": "…" } }
+```
+
 - **`drill`** asks one algorithm from `drills/<subject>.json`, as `"algorithm": "dp:coin-combinations"`.
 - **`apply`** lists 1–2 bank problems whose intended technique is the lesson's. They're played without the subject question, so the extra layers are what's left to ask. The technique question offers only the techniques learned on the line, and it's skipped when that leaves one. A Spanish lesson shows the problem in Spanish, so before a lesson is `ready` its apply problems need the full `es` block (see Spanish below).
-- **`diagram`** cards give the input and the app computes the steps: `dp-1d` (a recurrence over offsets, ≤ 12 cells), `dp-2d` (`paths`, `lcs`, `knapsack`, ≤ 6 × 6), or hand-written `frames` (≤ 3 rows × 12 cells) for what the generators don't cover. `schema/unit.schema.json` has the exact fields. Use your own inputs, not the apply problems' samples.
+- **`diagram`** cards give the input and the app computes the steps: `dp-1d` (a recurrence over offsets, ≤ 12 cells, with an optional `cellCost` per cell, e.g. the price of each step), `dp-2d` (`paths`, `lcs`, `knapsack`, ≤ 6 × 6), or hand-written `frames` (≤ 3 rows × 12 cells) for what the generators don't cover. `schema/unit.schema.json` has the exact fields. Use your own inputs, not the apply problems' samples.
 - **Texts** take a small Markdown subset (paragraphs, **bold**, *italic*, `` `code` ``, lists, code blocks) and `$…$` for KaTeX. Options are one line.
 - **Spanish:** unlike problems, lessons are our own writing, so `es` translates everything: the card texts, prompts and options too. Same style as the problem `es` blocks.
-- CI checks the schemas, that every unit is in one course, unique card keys, real options in `accepted` and `es`, that drills and problems exist, that apply problems match the technique (and are ready and in Spanish if the unit is), and that diagram data fits its size.
+- CI checks the schemas, that every unit is in one course, unique card keys, real options in `accepted` and `es`, real slots and one chip per slot in `slots` cards, that drills and problems exist, that apply problems match the technique (and are ready and in Spanish if the unit is), and that diagram data fits its size (a `cellCost` has one number per cell).
 
 ## Taxonomy
 

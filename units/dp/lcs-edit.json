@@ -7,7 +7,7 @@
   ],
   "status": "draft",
   "author": "massicomar",
-  "notes": "The diagram shows LCS; edit distance is taught on the same table and checked with traces. Only one problem (Edit Distance) for the apply step. The palindrome question and the disguises in the signals come from the TTPS 2026 cheatsheet.",
+  "notes": "The diagram shows LCS; edit distance is taught on the same table and checked with traces. Only one problem (Edit Distance) for the apply step. The palindrome question and the disguises in the signals come from the TTPS 2026 cheatsheet. Teach, then check (D-128): each question comes right after the card it needs.",
   "cards": [
     {
       "type": "idea",
@@ -28,12 +28,6 @@
       "es": {
         "caption": "LCS de TRAIN (al costado) y RATIO (arriba). Una coincidencia toma la diagonal + 1; si no, el mayor entre la celda de arriba y la de la izquierda."
       }
-    },
-    {
-      "type": "idea",
-      "key": "edit-distance",
-      "md": "**Edit distance:** the fewest insertions, deletions and replacements that turn a into b. Same table, now with a min: `dp[i][j]` = the fewest edits that turn the first i characters of a into the first j of b.\n\n- If a_i = b_j, nothing to do: `dp[i][j] = dp[i−1][j−1]`.\n- Otherwise `1 +` the best of three: **delete** a_i (`dp[i−1][j]`), **insert** b_j (`dp[i][j−1]`), or **replace** a_i with b_j (`dp[i−1][j−1]`).\n\nBase case: `dp[i][0] = i` (delete everything) and `dp[0][j] = j` (insert everything).",
-      "es": "**Distancia de edición:** la menor cantidad de inserciones, borrados y reemplazos que convierten a en b. La misma tabla, ahora con un mínimo: `dp[i][j]` = la menor cantidad de ediciones que convierten los primeros i caracteres de a en los primeros j de b.\n\n- Si a_i = b_j, no hay nada que hacer: `dp[i][j] = dp[i−1][j−1]`.\n- Si no, `1 +` la mejor de tres: **borrar** a_i (`dp[i−1][j]`), **insertar** b_j (`dp[i][j−1]`) o **reemplazar** a_i por b_j (`dp[i−1][j−1]`).\n\nCaso base: `dp[i][0] = i` (borrar todo) y `dp[0][j] = j` (insertar todo)."
     },
     {
       "type": "question",
@@ -73,6 +67,54 @@
         },
         "explanation": "B, C, B: en ABCB son las posiciones 2, 3, 4; en BCAB, la 1, 2, 4. La última celda de la tabla es 3."
       }
+    },
+    {
+      "type": "question",
+      "key": "palindrome",
+      "prompt": "The longest **palindromic subsequence** of a string s (it reads the same both ways; letters can be skipped). How do you get its length?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LCS(s, reverse(s))"
+        },
+        {
+          "id": "b",
+          "text": "LCS(s, s)",
+          "why": "That's the whole string: every string is a common subsequence of itself."
+        },
+        {
+          "id": "c",
+          "text": "The longest palindromic substring, expanding around each center",
+          "why": "A substring is contiguous; a subsequence can skip letters, so it can be longer. In ABCA, ACA has length 3, but the longest palindromic substring has length 1."
+        },
+        {
+          "id": "d",
+          "text": "|s| − LCS(s, reverse(s))",
+          "why": "That's how many letters you'd delete to leave a palindrome, not the palindrome's length."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "A palindromic subsequence reads the same forwards and backwards, so it is a common subsequence of s and its reverse. Example: ABCA and ACBA have an LCS of 3 (ABA or ACA).",
+      "es": {
+        "prompt": "La **subsecuencia palíndroma** más larga de una cadena s (se lee igual en los dos sentidos; se pueden omitir letras). ¿Cómo obtienes su largo?",
+        "options": {
+          "c": "La subcadena palíndroma más larga, expandiendo alrededor de cada centro"
+        },
+        "why": {
+          "b": "Eso es la cadena entera: toda cadena es subsecuencia común de sí misma.",
+          "c": "Una subcadena es contigua; una subsecuencia puede omitir letras, así que puede ser más larga. En ABCA, ACA tiene largo 3, pero la subcadena palíndroma más larga tiene largo 1.",
+          "d": "Esa es la cantidad de letras que borrarías para dejar un palíndromo, no el largo del palíndromo."
+        },
+        "explanation": "Una subsecuencia palíndroma se lee igual de izquierda a derecha y al revés, así que es una subsecuencia común de s y de su reverso. Ejemplo: ABCA y ACBA tienen una LCS de 3 (ABA o ACA)."
+      }
+    },
+    {
+      "type": "idea",
+      "key": "edit-distance",
+      "md": "**Edit distance:** the fewest insertions, deletions and replacements that turn a into b. Same table, now with a min: `dp[i][j]` = the fewest edits that turn the first i characters of a into the first j of b.\n\n- If a_i = b_j, nothing to do: `dp[i][j] = dp[i−1][j−1]`.\n- Otherwise `1 +` the best of three: **delete** a_i (`dp[i−1][j]`), **insert** b_j (`dp[i][j−1]`), or **replace** a_i with b_j (`dp[i−1][j−1]`).\n\nBase case: `dp[i][0] = i` (delete everything) and `dp[0][j] = j` (insert everything).",
+      "es": "**Distancia de edición:** la menor cantidad de inserciones, borrados y reemplazos que convierten a en b. La misma tabla, ahora con un mínimo: `dp[i][j]` = la menor cantidad de ediciones que convierten los primeros i caracteres de a en los primeros j de b.\n\n- Si a_i = b_j, no hay nada que hacer: `dp[i][j] = dp[i−1][j−1]`.\n- Si no, `1 +` la mejor de tres: **borrar** a_i (`dp[i−1][j]`), **insertar** b_j (`dp[i][j−1]`) o **reemplazar** a_i por b_j (`dp[i−1][j−1]`).\n\nCaso base: `dp[i][0] = i` (borrar todo) y `dp[0][j] = j` (insertar todo)."
     },
     {
       "type": "question",
@@ -156,48 +198,6 @@
           "d": "Lo es, pero eso cuesta 2 ediciones; un reemplazo cuesta 1."
         },
         "explanation": "Sin 1 + dp[i−1][j−1] no hay movimiento de reemplazo, así que cambiar B por C cuesta un borrado más una inserción: 2 en lugar de 1."
-      }
-    },
-    {
-      "type": "question",
-      "key": "palindrome",
-      "prompt": "The longest **palindromic subsequence** of a string s (it reads the same both ways; letters can be skipped). How do you get its length?",
-      "options": [
-        {
-          "id": "a",
-          "text": "LCS(s, reverse(s))"
-        },
-        {
-          "id": "b",
-          "text": "LCS(s, s)",
-          "why": "That's the whole string: every string is a common subsequence of itself."
-        },
-        {
-          "id": "c",
-          "text": "The longest palindromic substring, expanding around each center",
-          "why": "A substring is contiguous; a subsequence can skip letters, so it can be longer. In ABCA, ACA has length 3, but the longest palindromic substring has length 1."
-        },
-        {
-          "id": "d",
-          "text": "|s| − LCS(s, reverse(s))",
-          "why": "That's how many letters you'd delete to leave a palindrome, not the palindrome's length."
-        }
-      ],
-      "accepted": [
-        "a"
-      ],
-      "explanation": "A palindromic subsequence reads the same forwards and backwards, so it is a common subsequence of s and its reverse. Example: ABCA and ACBA have an LCS of 3 (ABA or ACA).",
-      "es": {
-        "prompt": "La **subsecuencia palíndroma** más larga de una cadena s (se lee igual en los dos sentidos; se pueden omitir letras). ¿Cómo obtienes su largo?",
-        "options": {
-          "c": "La subcadena palíndroma más larga, expandiendo alrededor de cada centro"
-        },
-        "why": {
-          "b": "Eso es la cadena entera: toda cadena es subsecuencia común de sí misma.",
-          "c": "Una subcadena es contigua; una subsecuencia puede omitir letras, así que puede ser más larga. En ABCA, ACA tiene largo 3, pero la subcadena palíndroma más larga tiene largo 1.",
-          "d": "Esa es la cantidad de letras que borrarías para dejar un palíndromo, no el largo del palíndromo."
-        },
-        "explanation": "Una subsecuencia palíndroma se lee igual de izquierda a derecha y al revés, así que es una subsecuencia común de s y de su reverso. Ejemplo: ABCA y ACBA tienen una LCS de 3 (ABA o ACA)."
       }
     },
     {
