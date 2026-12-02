@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1458a",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Row GCD",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1458/A",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1600"
+  },
+  "summary": "You are given two positive integer sequences $a_1, \\ldots, a_n$ and $b_1, \\ldots, b_m$. For each $j = 1, \\ldots, m$ find the greatest common divisor of $a_1 + b_j, \\ldots, a_n + b_j$.\n\nInput\n\nThe first line contains two integers $n$ and $m$ ($1 \\leq n, m \\leq 2 \\cdot 10^5$).\n\nThe second line contains $n$ integers $a_1, \\ldots, a_n$ ($1 \\leq a_i \\leq 10^{18})$.\n\nThe third line contains $m$ integers $b_1, \\ldots, b_m$ ($1 \\leq b_j \\leq 10^{18})$.\n\nOutput\n\nPrint $m$ integers. The $j$-th of them should be equal to GCD$(a_1 + b_j, \\ldots, a_n + b_j)$.",
+  "constraints": {
+    "text": "n, m ≤ 2e5, a_i, b_j ≤ 1e18",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.gcd-lcm",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.ext-euclid",
+    "number-theory.crt"
+  ],
+  "explanation": "gcd(a_1 + b, a_2 + b, …, a_n + b) = gcd(a_1 + b, a_2 − a_1, …, a_n − a_1). The differences don't depend on b, so take their gcd once; each b_j then costs one more gcd.",
+  "traps": [
+    "Recomputing the gcd of all n sums for every b_j is O(n·m).",
+    "Differences can be negative: use absolute values. a_1 + b_j reaches 2e18, which still fits in a signed 64-bit integer."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "gcd(a_1 + b, a_2 + b, …, a_n + b) = gcd(a_1 + b, a_2 − a_1, …, a_n − a_1). Las diferencias no dependen de b, así que calculas su gcd una sola vez; cada b_j cuesta después un gcd más.",
+    "traps": [
+      "Recalcular el gcd de las n sumas para cada b_j es O(n·m).",
+      "Las diferencias pueden ser negativas: usa valores absolutos. a_1 + b_j llega a 2e18, que todavía entra en un entero de 64 bits con signo."
+    ]
+  }
+}

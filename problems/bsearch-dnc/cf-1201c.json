@@ -1,0 +1,219 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1201c",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Maximum Median",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1201/C",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "cf",
+    "value": "1400"
+  },
+  "summary": "You are given an array $a$ of $n$ integers, where $n$ is odd. You can make the following operation with it:\n\n- Choose one of the elements of the array (for example $a_i$) and increase it by $1$ (that is, replace it with $a_i + 1$).\n\nYou want to make the median of the array the largest possible using at most $k$ operations.\n\nThe median of the odd-sized array is the middle element after the array is sorted in non-decreasing order. For example, the median of the array $[1, 5, 2, 3, 5]$ is $3$.\n\nInput\n\nThe first line contains two integers $n$ and $k$ ($1 \\le n \\le 2 \\cdot 10^5$, $n$ is odd, $1 \\le k \\le 10^9$) — the number of elements in the array and the largest number of operations you can make.\n\nThe second line contains $n$ integers $a_1, a_2, \\ldots, a_n$ ($1 \\le a_i \\le 10^9$).\n\nOutput\n\nPrint a single integer — the maximum possible median after the operations.",
+  "constraints": {
+    "text": "n ≤ 2e5 (odd), k ≤ 1e9, a_i ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      },
+      {
+        "id": "other",
+        "role": "accepted"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.on-answer",
+        "role": "intended"
+      },
+      {
+        "id": "other.greedy",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "bsearch-dnc.sorted-array",
+    "dp.linear"
+  ],
+  "explanation": "Sort a. Reaching median ≥ x costs Σ max(0, x − a_i) over the upper half (the median and everything after it), which grows with x: binary search the largest x with cost ≤ k. (A greedy that raises the upper half level by level also works.)",
+  "traps": [
+    "Elements above the median count too: if they are below x, they must be raised as well.",
+    "x reaches 2e9 and the cost about 2e14: use 64-bit integers."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sort; the cost to reach x is Σ max(0, x − a_i) over the upper half; check cost ≤ k"
+        },
+        {
+          "id": "b",
+          "text": "Only raise the median element: check x − a_mid ≤ k",
+          "why": "Elements after the median that are below x must be raised too: [5, 5, 5] with k = 1 stays at 5."
+        },
+        {
+          "id": "c",
+          "text": "Simulate: k times, add 1 to the smallest element of the upper half",
+          "why": "Right idea, but k is up to 1e9 steps."
+        },
+        {
+          "id": "d",
+          "text": "A DP over how many operations each element gets",
+          "why": "k is up to 1e9, and nothing needs choosing: the cost of x is a direct sum."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "Only the upper half matters: the median ends at x exactly when every element from the median up is at least x. That cost is a sum, and it only grows with x."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "why": "Valid but loose: the median is already ≥ 1, so a few extra steps."
+        },
+        {
+          "id": "b",
+          "text": "k",
+          "why": "Too high: [1, 1, 1] with k = 1e9 gives 500000001."
+        },
+        {
+          "id": "c",
+          "text": "The current median a[n/2] (sorted)"
+        },
+        {
+          "id": "d",
+          "text": "max(a_i)",
+          "why": "Too high: [1, 1, 10] with k = 1 gives 2."
+        },
+        {
+          "id": "e",
+          "text": "min(a_i) + k",
+          "why": "Too high: [5, 5, 5] with k = 1 stays at 5, not 6."
+        }
+      ],
+      "accepted": [
+        "a",
+        "c"
+      ],
+      "explanation": "With 0 operations the median is a[n/2], so the answer is at least that. Anything lower is also safe, just slower."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a[n/2] + k / ((n + 1) / 2)",
+          "why": "Too low: the upper half needn't be raised evenly. [1, 1, 10] with k = 4 gives 5, not 3."
+        },
+        {
+          "id": "b",
+          "text": "k",
+          "why": "Too low: [1e9] with k = 1 gives 1e9 + 1."
+        },
+        {
+          "id": "c",
+          "text": "2e9",
+          "why": "Valid but loose: a_i + k ≤ 2e9. Use 64-bit for the cost."
+        },
+        {
+          "id": "d",
+          "text": "a[n/2] + k"
+        },
+        {
+          "id": "e",
+          "text": "max(a_i)",
+          "why": "Too low: [1] with k = 5 gives 6."
+        }
+      ],
+      "accepted": [
+        "c",
+        "d"
+      ],
+      "explanation": "Each operation raises the median by at most 1, so it ends at most k above where it starts."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Ordena a. Llevar la mediana a ≥ x cuesta Σ max(0, x − a_i) sobre la mitad de arriba (la mediana y todo lo que viene después), y crece con x: busca con búsqueda binaria el mayor x con costo ≤ k. (Un greedy que sube la mitad de arriba nivel por nivel también sirve.)",
+    "traps": [
+      "Los elementos por encima de la mediana también cuentan: si quedan debajo de x, hay que subirlos.",
+      "x llega a 2e9 y el costo a unos 2e14: usa enteros de 64 bits."
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Ordenar; el costo para llegar a x es Σ max(0, x − a_i) sobre la mitad de arriba; chequear costo ≤ k",
+          "b": "Subir solo el elemento del medio: chequear x − a_mid ≤ k",
+          "c": "Simular: k veces, sumar 1 al menor elemento de la mitad de arriba",
+          "d": "Una DP sobre cuántas operaciones recibe cada elemento"
+        },
+        "explanation": "Solo importa la mitad de arriba: la mediana termina en x exactamente cuando todos los elementos desde la mediana hacia arriba valen al menos x. Ese costo es una suma, y solo crece con x.",
+        "why": {
+          "b": "Los elementos después de la mediana que quedan debajo de x también hay que subirlos: [5, 5, 5] con k = 1 se queda en 5.",
+          "c": "La idea es correcta, pero son hasta 1e9 pasos.",
+          "d": "k llega a 1e9, y no hay nada que elegir: el costo de x es una suma directa."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "1",
+          "b": "k",
+          "c": "La mediana actual a[n/2] (ordenado)",
+          "d": "max(a_i)",
+          "e": "min(a_i) + k"
+        },
+        "explanation": "Con 0 operaciones la mediana es a[n/2], así que la respuesta es al menos eso. Cualquier valor más bajo también es seguro, solo más lento.",
+        "why": {
+          "a": "Válido pero holgado: la mediana ya es ≥ 1, así que son unos pasos más.",
+          "b": "Demasiado alto: [1, 1, 1] con k = 1e9 da 500000001.",
+          "d": "Demasiado alto: [1, 1, 10] con k = 1 da 2.",
+          "e": "Demasiado alto: [5, 5, 5] con k = 1 se queda en 5, no 6."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "a[n/2] + k / ((n + 1) / 2)",
+          "b": "k",
+          "c": "2e9",
+          "d": "a[n/2] + k",
+          "e": "max(a_i)"
+        },
+        "explanation": "Cada operación sube la mediana como mucho en 1, así que termina como mucho k por encima de donde empieza.",
+        "why": {
+          "a": "Demasiado bajo: la mitad de arriba no tiene que subir pareja. [1, 1, 10] con k = 4 da 5, no 3.",
+          "b": "Demasiado bajo: [1e9] con k = 1 da 1e9 + 1.",
+          "c": "Válido pero holgado: a_i + k ≤ 2e9. Usa 64 bits para el costo.",
+          "e": "Demasiado bajo: [1] con k = 5 da 6."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-updateit",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Update the array !",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/UPDATEIT/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "An array of $n$ elements starts with every element equal to $0$. First come $u$ updates: each gives $l$, $r$ and $val$, and adds $val$ to every element from position $l$ to position $r$ (positions start at $0$). After all the updates come the questions: each gives a position, and you print the element there.\n\nFor example, with $n = 5$ and the updates $(0, 2, 3)$ and $(1, 4, 2)$, the array becomes $[3, 5, 5, 2, 2]$, so the question for position $1$ has answer $5$.\n\nInput\n\nThe first line has the number of test cases. Each test case starts with $n$ and $u$, then $u$ lines with $l$, $r$ and $val$, then a line with the number of questions and one line per question with a position.\n\nOutput\n\nFor each question, the element at that position on its own line.",
+  "constraints": {
+    "text": "n ≤ 1e4, u ≤ 1e5",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.prefix-sums",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.fenwick-difference",
+        "role": "accepted"
+      },
+      {
+        "id": "segtree.segtree-lazy",
+        "role": "overkill"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.sparse-table",
+    "segtree.mo"
+  ],
+  "explanation": "All updates come before any question, so a plain difference array is enough: d[l] += val and d[r + 1] −= val for each update, then one prefix-sum pass gives every element. O(n + u + q). (A BIT on the difference array would also handle questions mixed with updates.)",
+  "traps": [
+    "Adding val to every element of each range is O(n·u).",
+    "Reset the arrays between test cases."
+  ],
+  "pairWith": [
+    "cses-1651"
+  ],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready. The limits were written from memory, and the number of queries is missing.",
+  "deprecated": false,
+  "es": {
+    "explanation": "Todas las actualizaciones llegan antes de cualquier pregunta, así que alcanza con un arreglo de diferencias: d[l] += val y d[r + 1] −= val por cada actualización, y una sola pasada de sumas prefijas da todos los elementos. O(n + u + q). (Un BIT sobre el arreglo de diferencias también aguantaría preguntas mezcladas con actualizaciones.)",
+    "traps": [
+      "Sumar val a cada elemento de cada rango es O(n·u).",
+      "Reinicia los arreglos entre casos de prueba."
+    ]
+  }
+}

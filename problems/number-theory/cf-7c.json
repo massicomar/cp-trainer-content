@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-7c",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Line",
@@ -16,7 +16,7 @@
     "scale": "cf",
     "value": "1800"
   },
-  "summary": "A line on the plane is described by an equation Ax + By + C = 0. You are to find any point on this line, whose coordinates are integer numbers from - 5·1018 to 5·1018 inclusive, or to find out that such points do not exist.\n\nInput\n\nThe first line contains three integers A, B and C ( - 2·109 ≤ A, B, C ≤ 2·109) — corresponding coefficients of the line equation. It is guaranteed that A2 + B2 > 0.\n\nOutput\n\nIf the required point exists, output its coordinates, otherwise output -1.",
+  "summary": "A line on the plane is described by an equation Ax + By + C = 0. You are to find any point on this line, whose coordinates are integer numbers from - 5·$10^{18}$ to 5·$10^{18}$ inclusive, or to find out that such points do not exist.\n\nInput\n\nThe first line contains three integers A, B and C ( - 2·$10^{9}$ ≤ A, B, C ≤ 2·$10^{9}$) — corresponding coefficients of the line equation. It is guaranteed that $A^{2}$ + $B^{2}$ > 0.\n\nOutput\n\nIf the required point exists, output its coordinates, otherwise output -1.",
   "constraints": {
     "text": "|A|, |B|, |C| ≤ 2e9",
     "verified": true

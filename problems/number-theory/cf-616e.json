@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-616e",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Sum of Remainders",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/616/E",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2200"
+  },
+  "summary": "Calculate the value of the sum: n mod 1 + n mod 2 + n mod 3 + ... + n mod m. As the result can be very large, you should print the value modulo $10^{9}$ + 7 (the remainder when divided by $10^{9}$ + 7).\n\nThe modulo operator a mod b stands for the remainder after dividing a by b. For example 10 mod 3 = 1.\n\nInput\n\nThe only line contains two integers n, m (1 ≤ n, m ≤ $10^{13}$) — the parameters of the sum.\n\nOutput\n\nPrint integer s — the value of the required sum modulo $10^{9}$ + 7.",
+  "constraints": {
+    "text": "n, m ≤ 1e13, answer mod 1e9+7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.floor-blocks",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.harmonic-loop",
+    "number-theory.trial-division"
+  ],
+  "explanation": "n mod i = n − i·⌊n/i⌋. ⌊n/i⌋ takes only O(√n) distinct values, and over a block where it stays the same, Σ i is an arithmetic series. For i > n the remainder is just n.",
+  "traps": [
+    "m can exceed n: for i > n the remainder is n itself.",
+    "Block sums reach about 1e26: reduce mod 1e9+7 before multiplying, and divide by 2 with the inverse of 2 (or halve before reducing)."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "n mod i = n − i·⌊n/i⌋. ⌊n/i⌋ toma solo O(√n) valores distintos, y en un bloque donde no cambia, Σ i es una serie aritmética. Para i > n el resto es simplemente n.",
+    "traps": [
+      "m puede ser mayor que n: para i > n el resto es n.",
+      "Las sumas de un bloque llegan a 1e26: reduce mod 1e9+7 antes de multiplicar, y divide por 2 con el inverso de 2 (o divide antes de reducir)."
+    ]
+  }
+}

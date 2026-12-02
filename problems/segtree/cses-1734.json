@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1734",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Distinct Values Queries",
@@ -52,12 +52,60 @@
     "Distinct counts don't merge from two halves."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of distinct values in its range",
+          "why": "Can't be merged: [1, 2] and [2, 3] have 2 each, but together 3."
+        },
+        {
+          "id": "b",
+          "text": "How many positions of its range hold the last occurrence (so far in the sweep) of their value"
+        },
+        {
+          "id": "c",
+          "text": "The set of values in its range",
+          "why": "Merging sets costs their size: O(n) per query."
+        },
+        {
+          "id": "d",
+          "text": "A count of each value in its range",
+          "why": "Up to 2e5 values per node."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "With the queries sorted by right end, keep a 1 only at each value's latest position. Every distinct value of [a, b] then has exactly one 1 inside it, so the answer is a range sum."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Ordena las consultas por extremo derecho; en un BIT, deja un 1 solo en la última aparición de cada valor; respuesta = suma en el rango.",
     "traps": [
       "Las cantidades de distintos no se combinan desde dos mitades."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La cantidad de valores distintos de su rango",
+          "b": "Cuántas posiciones de su rango tienen la última aparición (hasta ahora en el barrido) de su valor",
+          "c": "El conjunto de valores de su rango",
+          "d": "Una cantidad de cada valor de su rango"
+        },
+        "explanation": "Con las consultas ordenadas por extremo derecho, deja un 1 solo en la última posición de cada valor. Así cada valor distinto de [a, b] tiene exactamente un 1 adentro, y la respuesta es una suma en rango.",
+        "why": {
+          "a": "No se puede combinar: [1, 2] y [2, 3] tienen 2 cada uno, pero juntos 3.",
+          "c": "Combinar conjuntos cuesta su tamaño: O(n) por consulta.",
+          "d": "Hasta 2e5 valores por nodo."
+        }
+      }
+    }
   }
 }

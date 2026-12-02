@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1649",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Dynamic Range Minimum Queries",
@@ -19,7 +19,7 @@
   "summary": "Given an array of $n$ integers, your task is to process $q$ queries of the following types:\n\n1. update the value at position $k$ to $u$\n2. what is the minimum value in range $[a,b]$?\n\nInput\n\nThe first input line has two integers $n$ and $q$: the number of values and queries.\n\nThe second line has $n$ integers $x_1,x_2,\\dots,x_n$: the array values.\n\nFinally, there are $q$ lines describing the queries. Each line has three integers: either \"$1$ $k$ $u$\" or \"$2$ $a$ $b$\".\n\nOutput\n\nPrint the result of each query of type 2.",
   "constraints": {
     "text": "n, q ≤ 2e5, point updates",
-    "verified": false
+    "verified": true
   },
   "answers": {
     "subjects": [
@@ -46,12 +46,60 @@
   "pairWith": [
     "cses-1647"
   ],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sum of its range",
+          "why": "The queries ask for the minimum."
+        },
+        {
+          "id": "b",
+          "text": "The prefix minimum a_1..a_i",
+          "why": "min has no inverse, so prefixes can't answer [a, b]; and an update breaks many of them."
+        },
+        {
+          "id": "c",
+          "text": "The minimum of its range"
+        },
+        {
+          "id": "d",
+          "text": "The sorted values of its range",
+          "why": "An update would rewrite O(n) list entries."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "The minimum of a range is the minimum of its children's minimums; a point update recomputes one path."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Actualizaciones puntuales + mínimo en rango: un segment tree. Un BIT solo responde consultas de prefijo para operaciones invertibles.",
     "traps": [
       "Una sparse table no se puede actualizar."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La suma de su rango",
+          "b": "El mínimo prefijo a_1..a_i",
+          "c": "El mínimo de su rango",
+          "d": "Los valores ordenados de su rango"
+        },
+        "explanation": "El mínimo de un rango es el mínimo de los mínimos de sus hijos; una actualización puntual recalcula un camino.",
+        "why": {
+          "a": "Las consultas piden el mínimo.",
+          "b": "min no tiene inverso, así que los prefijos no responden [a, b]; y una actualización rompe muchos.",
+          "d": "Una actualización reescribiría O(n) entradas de las listas."
+        }
+      }
+    }
   }
 }

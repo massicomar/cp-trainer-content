@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1143",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Hotel Queries",
@@ -44,12 +44,60 @@
     "Scanning hotels left to right is O(n·m)."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The largest number of free rooms among its hotels"
+        },
+        {
+          "id": "b",
+          "text": "The first hotel in its range with enough rooms",
+          "why": "\"Enough\" depends on the group size, which changes with every group."
+        },
+        {
+          "id": "c",
+          "text": "The smallest number of free rooms among its hotels",
+          "why": "You need to know whether some hotel fits: that's the maximum."
+        },
+        {
+          "id": "d",
+          "text": "The total number of free rooms in its range",
+          "why": "A total ≥ r doesn't mean one hotel has r rooms: a group can't be split."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "With the max per node, walk down from the root: go left if the left child's max is ≥ r, otherwise right. Then lower that hotel and update the path."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Segment tree de máximo; baja hasta el primer hotel con suficientes habitaciones libres y después actualízalo puntualmente.",
     "traps": [
       "Recorrer los hoteles de izquierda a derecha es O(n·m)."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La mayor cantidad de habitaciones libres entre sus hoteles",
+          "b": "El primer hotel de su rango con suficientes habitaciones",
+          "c": "La menor cantidad de habitaciones libres entre sus hoteles",
+          "d": "La cantidad total de habitaciones libres de su rango"
+        },
+        "explanation": "Con el máximo por nodo, baja desde la raíz: ve a la izquierda si el máximo del hijo izquierdo es ≥ r, si no a la derecha. Después baja ese hotel y actualiza el camino.",
+        "why": {
+          "b": "\"Suficientes\" depende del tamaño del grupo, que cambia con cada grupo.",
+          "c": "Necesitas saber si algún hotel alcanza: eso es el máximo.",
+          "d": "Un total ≥ r no significa que un hotel tenga r habitaciones: un grupo no se puede dividir."
+        }
+      }
+    }
   }
 }

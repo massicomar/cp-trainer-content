@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-mkthnum",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "K-th Number",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/MKTHNUM/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "You are given an array $a_1, \\ldots, a_n$ of different integers and $m$ questions. Each question gives $i$, $j$ and $k$: sort $a_i, \\ldots, a_j$ and print the $k$-th smallest of them.\n\nFor example, in $[5, 1, 4, 2, 3]$ the question $(2, 4, 2)$ looks at $1, 4, 2$; sorted they are $1, 2, 4$, so the answer is $2$.\n\nInput\n\nThe first line has $n$ and $m$. The second line has the $n$ values. Each of the next $m$ lines has $i$, $j$ and $k$.\n\nOutput\n\nFor each question, the answer on its own line.",
+  "constraints": {
+    "text": "n ≤ 1e5, m ≤ 5000, |a_i| ≤ 1e9, all different",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.persistent",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.merge-sort-tree",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.sparse-table",
+    "segtree.fenwick"
+  ],
+  "explanation": "Compress the values and build a segment tree over them for every prefix: version i counts a_1..a_i by value, sharing unchanged nodes with version i − 1. Version j minus version i − 1 counts a_i..a_j; walk down, going left when the left count is ≥ k. O(log n) per question.",
+  "traps": [
+    "Sorting each range is O(n log n) per question: 5000 · 1e5 · 17 is too slow.",
+    "A persistent update creates O(log n) new nodes: size the node pool for about n · 20 nodes."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For one prefix a_1..a_i: how many of its values fall in the node's range of (compressed) values"
+        },
+        {
+          "id": "b",
+          "text": "The k-th smallest value of its range",
+          "why": "k changes with each question, and the k-th of two halves doesn't give the k-th of both."
+        },
+        {
+          "id": "c",
+          "text": "The minimum of its range",
+          "why": "Only answers k = 1."
+        },
+        {
+          "id": "d",
+          "text": "The sorted list of the values in its range of positions",
+          "why": "That's a merge sort tree: it works too, binary searching the answer (log³ n per question, fine for m = 5000)."
+        }
+      ],
+      "accepted": [
+        "a",
+        "d"
+      ],
+      "explanation": "Counts by value can be subtracted: version j minus version i − 1 counts exactly a_i..a_j. Those counts guide the walk down to the k-th value."
+    }
+  ],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready. The limits were written from memory.",
+  "deprecated": false,
+  "es": {
+    "explanation": "Comprime los valores y arma un segment tree sobre ellos para cada prefijo: la versión i cuenta a_1..a_i por valor, compartiendo con la versión i − 1 los nodos que no cambian. La versión j menos la versión i − 1 cuenta a_i..a_j; baja yendo a la izquierda cuando la cantidad izquierda es ≥ k. O(log n) por pregunta.",
+    "traps": [
+      "Ordenar cada rango es O(n log n) por pregunta: 5000 · 1e5 · 17 es demasiado lento.",
+      "Una actualización persistente crea O(log n) nodos nuevos: reserva lugar para unos n · 20 nodos."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Para un prefijo a_1..a_i: cuántos de sus valores caen en el rango de valores (comprimidos) del nodo",
+          "b": "El k-ésimo menor valor de su rango",
+          "c": "El mínimo de su rango",
+          "d": "La lista ordenada de los valores de su rango de posiciones"
+        },
+        "explanation": "Las cantidades por valor se pueden restar: la versión j menos la versión i − 1 cuenta exactamente a_i..a_j. Esas cantidades guían el descenso hasta el k-ésimo valor.",
+        "why": {
+          "b": "k cambia en cada pregunta, y el k-ésimo de dos mitades no da el k-ésimo de las dos juntas.",
+          "c": "Solo responde k = 1.",
+          "d": "Ese es un merge sort tree: también sirve, buscando la respuesta con búsqueda binaria (log³ n por pregunta, alcanza para m = 5000)."
+        }
+      }
+    }
+  }
+}

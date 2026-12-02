@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-1652",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Forest Queries",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/1652",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "You are given an $n \\times n$ grid representing the map of a forest. Each square is either empty or contains a tree. The upper-left square has coordinates $(1,1)$, and the lower-right square has coordinates $(n,n)$.\n\nYour task is to process $q$ queries of the form: how many trees are inside a given rectangle in the forest?\n\nInput\n\nThe first input line has two integers $n$ and $q$: the size of the forest and the number of queries.\n\nThen, there are $n$ lines describing the forest. Each line has $n$ characters: . is an empty square and * is a tree.\n\nFinally, there are $q$ lines describing the queries. Each line has four integers $y_1$, $x_1$, $y_2$, $x_2$ corresponding to the corners of a rectangle.\n\nOutput\n\nPrint the number of trees inside each rectangle.",
+  "constraints": {
+    "text": "n ≤ 1000, q ≤ 2e5",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.prefix-sums",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.2d",
+        "role": "overkill"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.sparse-table",
+    "segtree.mo"
+  ],
+  "explanation": "The forest never changes, so 2D prefix sums answer each rectangle in O(1): P[y2][x2] − P[y1−1][x2] − P[y2][x1−1] + P[y1−1][x1−1]. Building them is O(n²).",
+  "traps": [
+    "Add the corner back: inclusion–exclusion subtracts it twice.",
+    "Use a 1-based table with a row and column of zeros, so y1 − 1 and x1 − 1 never go out of range."
+  ],
+  "pairWith": [
+    "cses-1739"
+  ],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "El bosque nunca cambia, así que las sumas prefijas 2D responden cada rectángulo en O(1): P[y2][x2] − P[y1−1][x2] − P[y2][x1−1] + P[y1−1][x1−1]. Armarlas es O(n²).",
+    "traps": [
+      "Vuelve a sumar la esquina: inclusión–exclusión la resta dos veces.",
+      "Usa una tabla desde 1 con una fila y una columna de ceros, así y1 − 1 y x1 − 1 nunca se salen del rango."
+    ]
+  }
+}

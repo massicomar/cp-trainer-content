@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "atcoder-abc340-f",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "S = 1",
+  "source": "AtCoder",
+  "url": "https://atcoder.jp/contests/abc340/tasks/abc340_f",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "estimate",
+    "value": "M"
+  },
+  "summary": "You are given two integers $X$ and $Y$, not both zero. Find integers $A$ and $B$ with $-10^{18} \\le A, B \\le 10^{18}$ such that the triangle with corners $(0, 0)$, $(X, Y)$ and $(A, B)$ has area exactly $1$. If no such pair exists, print $-1$.\n\nFor example, with $X = 3$ and $Y = 1$ the point $(A, B) = (1, 1)$ works: the area is $|3 \\cdot 1 - 1 \\cdot 1| / 2 = 1$.\n\nInput\n\nOne line with $X$ and $Y$.\n\nOutput\n\n$A$ and $B$ separated by a space, or $-1$ if there is no such pair. If several pairs work, print any of them.",
+  "constraints": {
+    "text": "|X|, |Y| ≤ 1e17, (X, Y) ≠ (0, 0); |A|, |B| ≤ 1e18",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.ext-euclid",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.gcd-lcm",
+    "number-theory.mod-inverse"
+  ],
+  "explanation": "Twice the area is |X·B − Y·A|, so you need X·B − Y·A = ±2: a linear Diophantine equation. It has a solution exactly when g = gcd(X, Y) divides 2; extended Euclid gives one for g, then multiply it by 2/g.",
+  "traps": [
+    "Run extended Euclid on |X| and |Y|, then fix the signs.",
+    "If gcd(X, Y) > 2, print −1."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "El doble del área es |X·B − Y·A|, así que necesitas X·B − Y·A = ±2: una ecuación diofántica lineal. Tiene solución exactamente cuando g = gcd(X, Y) divide a 2; Euclides extendido da una para g, y después la multiplicas por 2/g.",
+    "traps": [
+      "Corre Euclides extendido sobre |X| y |Y|, y después arregla los signos.",
+      "Si gcd(X, Y) > 2, imprime −1."
+    ]
+  }
+}

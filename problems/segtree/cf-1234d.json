@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1234d",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Distinct Characters Queries",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1234/D",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1600"
+  },
+  "summary": "You are given a string $s$ consisting of lowercase Latin letters and $q$ queries for this string.\n\nRecall that the substring $s[l; r]$ of the string $s$ is the string $s_l s_{l + 1} \\dots s_r$. For example, the substrings of \"codeforces\" are \"code\", \"force\", \"f\", \"for\", but not \"coder\" and \"top\".\n\nThere are two types of queries:\n\n- $1~ pos~ c$ ($1 \\le pos \\le |s|$, $c$ is lowercase Latin letter): replace $s_{pos}$ with $c$ (set $s_{pos} := c$);\n- $2~ l~ r$ ($1 \\le l \\le r \\le |s|$): calculate the number of distinct characters in the substring $s[l; r]$.\n\nInput\n\nThe first line of the input contains one string $s$ consisting of no more than $10^5$ lowercase Latin letters.\n\nThe second line of the input contains one integer $q$ ($1 \\le q \\le 10^5$) — the number of queries.\n\nThe next $q$ lines contain queries, one per line. Each query is given in the format described in the problem statement. It is guaranteed that there is at least one query of the second type.\n\nOutput\n\nFor each query of the second type print the answer for it — the number of distinct characters in the required substring in this query.",
+  "constraints": {
+    "text": "|s| ≤ 1e5, q ≤ 1e5",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.segtree-point",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.fenwick",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.prefix-sums",
+    "segtree.sparse-table"
+  ],
+  "explanation": "Point updates and a range question about which letters appear: a segment tree whose nodes hold a 26-bit mask, merged with OR; the answer is the popcount of the range's mask. (Or 26 BITs, one per letter, asking each whether the range has one.)",
+  "traps": [
+    "Prefix counts per letter break on updates: one change rewrites O(n) prefix entries.",
+    "Store which letters appear, not how many distinct: two halves can share letters."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 26-bit mask of the letters in its range (merge with OR)"
+        },
+        {
+          "id": "b",
+          "text": "The number of distinct letters in its range",
+          "why": "Can't be merged: \"ab\" and \"bc\" have 2 each, but together 3, not 4."
+        },
+        {
+          "id": "c",
+          "text": "The sum of the letter codes in its range",
+          "why": "Different sets of letters can have the same sum."
+        },
+        {
+          "id": "d",
+          "text": "26 counters, one per letter (merge by adding)",
+          "why": "Works too: a merge costs 26 additions instead of one OR, still fast enough."
+        }
+      ],
+      "accepted": [
+        "a",
+        "d"
+      ],
+      "explanation": "A node must be computable from its two children. \"Which letters appear\" merges with OR; \"how many distinct\" doesn't merge at all."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Actualizaciones puntuales y una pregunta de rango sobre qué letras aparecen: un segment tree cuyos nodos guardan una máscara de 26 bits, combinada con OR; la respuesta es el popcount de la máscara del rango. (O 26 BITs, uno por letra, preguntando a cada uno si el rango tiene alguna.)",
+    "traps": [
+      "Las cantidades prefijas por letra se rompen con actualizaciones: un cambio reescribe O(n) entradas.",
+      "Guarda qué letras aparecen, no cuántas distintas hay: dos mitades pueden compartir letras."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Una máscara de 26 bits de las letras de su rango (se combina con OR)",
+          "b": "La cantidad de letras distintas de su rango",
+          "c": "La suma de los códigos de las letras de su rango",
+          "d": "26 contadores, uno por letra (se combinan sumando)"
+        },
+        "explanation": "Un nodo tiene que poder calcularse a partir de sus dos hijos. \"Qué letras aparecen\" se combina con OR; \"cuántas distintas\" no se combina.",
+        "why": {
+          "b": "No se puede combinar: \"ab\" y \"bc\" tienen 2 cada uno, pero juntos 3, no 4.",
+          "c": "Conjuntos distintos de letras pueden tener la misma suma.",
+          "d": "También sirve: combinar cuesta 26 sumas en vez de un OR, sigue siendo rápido."
+        }
+      }
+    }
+  }
+}

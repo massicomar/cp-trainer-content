@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-438d",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "The Child and Sequence",
@@ -16,7 +16,7 @@
     "scale": "cf",
     "value": "2300"
   },
-  "summary": "At the children's day, the child came to Picks's house, and messed his house up. Picks was angry at him. A lot of important things were lost, in particular the favorite sequence of Picks.\n\nFortunately, Picks remembers how to repair the sequence. Initially he should create an integer array a[1], a[2], ..., a[n]. Then he should perform a sequence of m operations. An operation can be one of the following:\n\n1. Print operation l, r. Picks should write down the value of [image].\n2. Modulo operation l, r, x. Picks should perform assignment a[i] = a[i] mod x for each i (l ≤ i ≤ r).\n3. Set operation k, x. Picks should set the value of a[k] to x (in other words perform an assignment a[k] = x).\n\nCan you help Picks to perform the whole sequence of operations?\n\nInput\n\nThe first line of input contains two integer: n, m (1 ≤ n, m ≤ 105). The second line contains n integers, separated by space: a[1], a[2], ..., a[n] (1 ≤ a[i] ≤ 109) — initial value of array elements.\n\nEach of the next m lines begins with a number type [image].\n\n- If type = 1, there will be two integers more in the line: l, r (1 ≤ l ≤ r ≤ n), which correspond the operation 1.\n- If type = 2, there will be three integers more in the line: l, r, x (1 ≤ l ≤ r ≤ n; 1 ≤ x ≤ 109), which correspond the operation 2.\n- If type = 3, there will be two integers more in the line: k, x (1 ≤ k ≤ n; 1 ≤ x ≤ 109), which correspond the operation 3.\n\nOutput\n\nFor each operation 1, please print a line containing the answer. Notice that the answer may exceed the 32-bit integer.",
+  "summary": "At the children's day, the child came to Picks's house, and messed his house up. Picks was angry at him. A lot of important things were lost, in particular the favorite sequence of Picks.\n\nFortunately, Picks remembers how to repair the sequence. Initially he should create an integer array a[1], a[2], ..., a[n]. Then he should perform a sequence of m operations. An operation can be one of the following:\n\n1. Print operation l, r. Picks should write down the value of $\\sum_{i=l}^{r} a[i]$.\n2. Modulo operation l, r, x. Picks should perform assignment a[i] = a[i] mod x for each i (l ≤ i ≤ r).\n3. Set operation k, x. Picks should set the value of a[k] to x (in other words perform an assignment a[k] = x).\n\nCan you help Picks to perform the whole sequence of operations?\n\nInput\n\nThe first line of input contains two integer: n, m (1 ≤ n, m ≤ $10^{5}$). The second line contains n integers, separated by space: a[1], a[2], ..., a[n] (1 ≤ a[i] ≤ $10^{9}$) — initial value of array elements.\n\nEach of the next m lines begins with a number type $(type \\in \\{1, 2, 3\\})$.\n\n- If type = 1, there will be two integers more in the line: l, r (1 ≤ l ≤ r ≤ n), which correspond the operation 1.\n- If type = 2, there will be three integers more in the line: l, r, x (1 ≤ l ≤ r ≤ n; 1 ≤ x ≤ $10^{9}$), which correspond the operation 2.\n- If type = 3, there will be two integers more in the line: k, x (1 ≤ k ≤ n; 1 ≤ x ≤ $10^{9}$), which correspond the operation 3.\n\nOutput\n\nFor each operation 1, please print a line containing the answer. Notice that the answer may exceed the 32-bit integer.",
   "constraints": {
     "text": "n, m ≤ 1e5, range mod, point assign, range sum",
     "verified": true
@@ -44,12 +44,60 @@
     "Trying to make 'mod' a lazy tag."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sum only",
+          "why": "Then you can't skip nodes where every value is already below x."
+        },
+        {
+          "id": "b",
+          "text": "The sum and the maximum of its range"
+        },
+        {
+          "id": "c",
+          "text": "The sum and the minimum",
+          "why": "The skip test is max < x: then mod x changes nothing."
+        },
+        {
+          "id": "d",
+          "text": "The sum and a lazy \"mod x\" tag",
+          "why": "Mod doesn't act on a sum: the sum of (a_i mod x) isn't computable from the sum."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "The sum answers the print query; the max lets a modulo skip nodes where max < x. Every effective mod at least halves a value, so the walks down add up to O((n + m) log n log C)."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "a_i mod x en un rango: omite un nodo si su máximo es < x; si no, haz recursión. Cada mod que hace efecto al menos parte un valor a la mitad, así que se amortiza.",
     "traps": [
       "Intentar que el “mod” sea un tag lazy."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Solo la suma",
+          "b": "La suma y el máximo de su rango",
+          "c": "La suma y el mínimo",
+          "d": "La suma y un tag lazy de \"mod x\""
+        },
+        "explanation": "La suma responde la consulta de impresión; el máximo deja que un módulo saltee nodos donde max < x. Cada mod que cambia algo al menos parte a la mitad un valor, así que los descensos suman O((n + m) log n log C).",
+        "why": {
+          "a": "Así no puedes saltear los nodos donde todos los valores ya están debajo de x.",
+          "c": "La prueba para saltear es max < x: ahí mod x no cambia nada.",
+          "d": "Mod no actúa sobre una suma: la suma de (a_i mod x) no se calcula a partir de la suma."
+        }
+      }
+    }
   }
 }

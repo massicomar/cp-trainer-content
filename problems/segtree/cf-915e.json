@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-915e",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Physical Education Lessons",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/915/E",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2300"
+  },
+  "summary": "This year Alex has finished school, and now he is a first-year student of Berland State University. For him it was a total surprise that even though he studies programming, he still has to attend physical education lessons. The end of the term is very soon, but, unfortunately, Alex still hasn't attended a single lesson!\n\nSince Alex doesn't want to get expelled, he wants to know the number of working days left until the end of the term, so he can attend physical education lessons during these days. But in BSU calculating the number of working days is a complicated matter:\n\nThere are n days left before the end of the term (numbered from 1 to n), and initially all of them are working days. Then the university staff sequentially publishes q orders, one after another. Each order is characterised by three numbers l, r and k:\n\n- If k = 1, then all days from l to r (inclusive) become non-working days. If some of these days are made working days by some previous order, then these days still become non-working days;\n- If k = 2, then all days from l to r (inclusive) become working days. If some of these days are made non-working days by some previous order, then these days still become working days.\n\nHelp Alex to determine the number of working days left after each order!\n\nInput\n\nThe first line contains one integer n, and the second line — one integer q (1 ≤ n ≤ $10^{9}$, 1 ≤ q ≤ 3·$10^{5}$) — the number of days left before the end of the term, and the number of orders, respectively.\n\nThen q lines follow, i-th line containing three integers $l_{i}$, $r_{i}$ and $k_{i}$ representing i-th order (1 ≤ $l_{i}$ ≤ $r_{i}$ ≤ n, 1 ≤ $k_{i}$ ≤ 2).\n\nOutput\n\nPrint q integers. i-th of them must be equal to the number of working days left until the end of the term after the first i orders are published.",
+  "constraints": {
+    "text": "n ≤ 1e9 days, q ≤ 3e5",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.dynamic",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.segtree-lazy",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.fenwick-difference",
+    "segtree.sparse-table"
+  ],
+  "explanation": "Range assign (working / non-working) and a count after each order, over 1e9 days. A segment tree with a lazy assign tag, creating nodes only when an order reaches them (dynamic), or built over the 2q compressed endpoints read offline.",
+  "traps": [
+    "An array of 1e9 days doesn't fit: create nodes on demand or compress.",
+    "A later order overrides earlier ones on the same days: the tag is an assignment, not an addition."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many working days are in its range of days"
+        },
+        {
+          "id": "b",
+          "text": "The list of orders that cover its range",
+          "why": "Only the latest order matters, and the list grows without bound."
+        },
+        {
+          "id": "c",
+          "text": "Whether its whole range is working",
+          "why": "You need the count, and a mixed range is neither."
+        },
+        {
+          "id": "d",
+          "text": "A bitset of which days are working",
+          "why": "n is 1e9 days."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "The answer is the root's count. Children's counts add up, and an assignment sets a count to its length or 0."
+    },
+    {
+      "key": "lazy-tag",
+      "kind": "lazy-tag",
+      "prompt": "What's the lazy tag, the pending update a node keeps for its children?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Make all working\", \"make all non-working\", or nothing pending"
+        },
+        {
+          "id": "b",
+          "text": "The number of orders applied to its range",
+          "why": "Only the last one matters, and you need to know which kind it was."
+        },
+        {
+          "id": "c",
+          "text": "A flag to flip every day",
+          "why": "An order with k = 1 makes every day non-working, whatever it was before."
+        },
+        {
+          "id": "d",
+          "text": "A +1 / −1 to add to every day",
+          "why": "Orders set days, they don't add: a day made non-working twice is still just non-working."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "A newer assignment replaces an older pending one, so the tag is just the latest value. Pushing it down sets each child's count to its length or 0."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Asignación en rango (laborable / no laborable) y una cuenta después de cada orden, sobre 1e9 días. Un segment tree con un lazy tag de asignación, creando nodos solo cuando una orden llega a ellos (dinámico), o armado sobre los 2q extremos comprimidos leídos offline.",
+    "traps": [
+      "Un arreglo de 1e9 días no entra: crea nodos a pedido o comprime.",
+      "Una orden posterior pisa a las anteriores en los mismos días: el tag es una asignación, no una suma."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Cuántos días laborables hay en su rango de días",
+          "b": "La lista de órdenes que cubren su rango",
+          "c": "Si todo su rango es laborable",
+          "d": "Un bitset de qué días son laborables"
+        },
+        "explanation": "La respuesta es la cantidad de la raíz. Las cantidades de los hijos se suman, y una asignación pone la cantidad en su largo o en 0.",
+        "why": {
+          "b": "Solo importa la orden más reciente, y la lista crece sin límite.",
+          "c": "Necesitas la cantidad, y un rango mezclado no es ni una cosa ni la otra.",
+          "d": "n son 1e9 días."
+        }
+      },
+      "lazy-tag": {
+        "prompt": "¿Cuál es el lazy tag, la actualización pendiente que un nodo guarda para sus hijos?",
+        "options": {
+          "a": "\"Hacer todo laborable\", \"hacer todo no laborable\", o nada pendiente",
+          "b": "La cantidad de órdenes aplicadas a su rango",
+          "c": "Una marca para invertir cada día",
+          "d": "Un +1 / −1 para sumar a cada día"
+        },
+        "explanation": "Una asignación nueva reemplaza a una pendiente más vieja, así que el tag es solo el último valor. Bajarlo pone la cantidad de cada hijo en su largo o en 0.",
+        "why": {
+          "b": "Solo importa la última, y necesitas saber de qué tipo era.",
+          "c": "Una orden con k = 1 hace no laborable cada día, sin importar lo que era antes.",
+          "d": "Las órdenes fijan los días, no suman: un día hecho no laborable dos veces sigue siendo solo no laborable."
+        }
+      }
+    }
+  }
+}

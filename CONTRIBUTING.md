@@ -14,7 +14,10 @@ Each problem is one JSON file: `problems/<intended subject>/<id>.json`. Start fr
 5. **Fill `answers`**: exactly one `intended` subject and one `intended` technique inside it. Add any other correct approach as `accepted`, and approaches that work but are heavier than needed as `overkill`.
 6. **Add `distractors`**: the techniques someone would plausibly but wrongly pick. These become the wrong options.
 7. **Write `explanation`, `traps` and `pairWith`.** `pairWith` lists problems with the same story but different constraints.
-8. For DP problems, add the **`dp-state`** and **`dp-transition`** layers.
+8. Add the layers for the subject (`/contribute` has a button for each, with the standard prompt):
+   - **DP:** `dp-state` and `dp-transition`.
+   - **Binary search on a value** (on the answer, on reals, k-th by counting, parallel): `bs-check`, `bs-lo` and `bs-hi`. Not for searching a sorted array.
+   - **Segment trees and BITs:** `node-stores`, plus `lazy-tag` when the intended solution uses lazy propagation. Not for prefix sums, sparse tables or Mo's algorithm, which have no nodes.
 9. Set `status` to `"ready"` when it's done. Drafts never appear in the app.
 
 To retire a problem, set `"deprecated": true`. CI fails if a file that exists on `main` is deleted.
@@ -82,7 +85,7 @@ What each source allows, with links to its terms, is in `THIRD-PARTY-NOTICES.md`
   - If the player picks an `accepted` subject in layer 1 and the file lists a technique for that subject, layer 2 asks about that subject instead.
 - **Layers 3+** come from `extraLayers`. They're asked when the session includes the problem's intended subject; a session that only reached the problem through an `accepted` subject skips them. Each layer has:
   - `key`: unique within the file, e.g. `dp-state`. `subject` and `technique` are reserved for layers 1 and 2.
-  - `kind`: one of `dp-state`, `dp-transition`, `complexity`, `observation`, `node-stores`, `trap`, `custom`.
+  - `kind`: one of `dp-state`, `dp-transition`, `bs-check`, `bs-bounds`, `node-stores`, `lazy-tag`, `complexity`, `observation`, `trap`, `custom`. The `bs-lo` and `bs-hi` layers both have kind `bs-bounds`.
   - `prompt`: the question shown to the player.
   - `options`: 2–6 entries, each with an `id` (a single letter), a `text`, and an optional `why`. The player sees `why` when they pick that option, so write it for the wrong options.
   - `accepted`: the ids of the correct options.
@@ -101,6 +104,38 @@ What each source allows, with links to its terms, is in `THIRD-PARTY-NOTICES.md`
   - a greedy shortcut;
   - a correct but too-slow recurrence (say so in its `why`).
 - When two states are both correct (for example `dp[i][t]` vs `dp[i][j]` in Sleeping Schedule), list both in `accepted`.
+
+## Writing good binary search layers
+
+Three layers, with the standard prompts from `/contribute`:
+
+| Key | Kind | Prompt |
+|---|---|---|
+| `bs-check` | `bs-check` | You binary search the answer. Which technique checks one candidate value? |
+| `bs-lo` | `bs-bounds` | What's lo (L), the low end of the range where the answer can be? |
+| `bs-hi` | `bs-bounds` | What's hi (R), the high end of the range where the answer can be? |
+
+- **The check.** The right option names the technique and what it computes ("Greedy: cut whenever the sum would go over S; check ≤ k parts"). Wrong options:
+  - a check that's **right but too slow** (BFS per query, a heap popped k times, simulating 1e9 steps); say so in its `why`;
+  - **a near miss**: the right check with one detail wrong (no cap at m in a row count, only raising the median element);
+  - a check that **answers a different question** (a sum where the problem asks for a maximum).
+- **lo and hi.** Bounds are about the range where the answer can be, so:
+  - **Accept every valid bound** among the options. A loose but safe one ("1e18", "1") is right; its `why` says it's valid but loose.
+  - A wrong bound **excludes the answer** (give a small counterexample in its `why`), **overflows** ("n·m in a 32-bit int"), or **breaks the check's domain** (a speed of 0, a greedy that assumes no element is bigger than S).
+  - Don't offer options that differ only by ±1 (0 vs 1, n vs n + 1): which one is right depends on how the loop is written, not on the problem.
+  - Say in the explanation why the right bound holds, and what to print when check(hi) fails (−1).
+
+## Writing good segment tree layers
+
+`node-stores` asks "What should each node store?"; `lazy-tag` asks "What's the lazy tag, the pending update a node keeps for its children?".
+
+- **node-stores.** The right option is what a node keeps, in words ("the sum and the maximum of its range"). For a BIT, describe its block. Good wrong options:
+  - something that **can't be merged** from two children ("the number of distinct letters": "ab" + "bc");
+  - something that **misses what an operation needs** (a sum without the max, so a range mod can't skip nodes);
+  - something **too big** (a bitset over 1e9 values, a count per value in every node);
+  - something that **depends on the query** (the k-th smallest, "how many are greater than k").
+  When a different structure also works (26 counters instead of a mask, a merge sort tree instead of a persistent tree), accept it and say why in its `why`.
+- **lazy-tag.** The question is how pending updates **compose**. The right option says what a new update does to a pending tag ("a new assign clears the pending add"). Good wrong options: the wrong kind of tag (add for an assignment), a tag that loses information (only a flip flag when sets exist), the right tags applied in the wrong order, and no tag at all (O(n) per update).
 
 ## Spanish (`es`)
 

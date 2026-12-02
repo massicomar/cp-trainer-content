@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1093e",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Intersection of Permutations",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1093/E",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2400"
+  },
+  "summary": "You are given two permutations $a$ and $b$, both consisting of $n$ elements. Permutation of $n$ elements is such a integer sequence that each value from $1$ to $n$ appears exactly once in it.\n\nYou are asked to perform two types of queries with them:\n\n- $1~l_a~r_a~l_b~r_b$ — calculate the number of values which appear in both segment $[l_a; r_a]$ of positions in permutation $a$ and segment $[l_b; r_b]$ of positions in permutation $b$;\n- $2~x~y$ — swap values on positions $x$ and $y$ in permutation $b$.\n\nPrint the answer for each query of the first type.\n\nIt is guaranteed that there will be at least one query of the first type in the input.\n\nInput\n\nThe first line contains two integers $n$ and $m$ ($2 \\le n \\le 2 \\cdot 10^5$, $1 \\le m \\le 2 \\cdot 10^5$) — the number of elements in both permutations and the number of queries.\n\nThe second line contains $n$ integers $a_1, a_2, \\dots, a_n$ ($1 \\le a_i \\le n$) — permutation $a$. It is guaranteed that each value from $1$ to $n$ appears in $a$ exactly once.\n\nThe third line contains $n$ integers $b_1, b_2, \\dots, b_n$ ($1 \\le b_i \\le n$) — permutation $b$. It is guaranteed that each value from $1$ to $n$ appears in $b$ exactly once.\n\nEach of the next $m$ lines contains the description of a certain query. These are either:\n\n- $1~l_a~r_a~l_b~r_b$ ($1 \\le l_a \\le r_a \\le n$, $1 \\le l_b \\le r_b \\le n$);\n- $2~x~y$ ($1 \\le x, y \\le n$, $x \\ne y$).\n\nOutput\n\nPrint the answers for the queries of the first type, each answer in the new line — the number of values which appear in both segment $[l_a; r_a]$ of positions in permutation $a$ and segment $[l_b; r_b]$ of positions in permutation $b$.",
+  "constraints": {
+    "text": "n, m ≤ 2e5",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      },
+      {
+        "id": "segtree",
+        "role": "accepted"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.cdq",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.2d",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.persistent",
+    "bsearch-dnc.two-pointers"
+  ],
+  "explanation": "Make value v the point (position in a, position in b). A query counts the points in a rectangle, and a swap in b moves two points. Offline, divide and conquer over time (CDQ): updates from the first half answer queries of the second half with a sweep and a BIT. O((n + m) log² n). A 2D BIT with offline compression also works.",
+  "traps": [
+    "A swap is four point updates: remove both points, then add them back moved.",
+    "A full n × n 2D array is 4e10 cells: compress, or go offline."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Haz del valor v el punto (posición en a, posición en b). Una consulta cuenta los puntos de un rectángulo, y un swap en b mueve dos puntos. Offline, divide y vencerás sobre el tiempo (CDQ): las actualizaciones de la primera mitad responden consultas de la segunda con un barrido y un BIT. O((n + m) log² n). Un BIT 2D con compresión offline también sirve.",
+    "traps": [
+      "Un swap son cuatro actualizaciones de puntos: quitar los dos puntos y volver a agregarlos movidos.",
+      "Un arreglo 2D completo de n × n son 4e10 celdas: comprime, o hazlo offline."
+    ]
+  }
+}

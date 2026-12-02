@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-339d",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Xenia and Bit Operations",
@@ -16,7 +16,7 @@
     "scale": "cf",
     "value": "1700"
   },
-  "summary": "Xenia the beginner programmer has a sequence a, consisting of 2n non-negative integers: a1, a2, ..., a2n. Xenia is currently studying bit operations. To better understand how they work, Xenia decided to calculate some value v for a.\n\nNamely, it takes several iterations to calculate value v. At the first iteration, Xenia writes a new sequence a1 or a2, a3 or a4, ..., a2n - 1 or a2n, consisting of 2n - 1 elements. In other words, she writes down the bit-wise OR of adjacent elements of sequence a. At the second iteration, Xenia writes the bitwise exclusive OR of adjacent elements of the sequence obtained after the first iteration. At the third iteration Xenia writes the bitwise OR of the adjacent elements of the sequence obtained after the second iteration. And so on; the operations of bitwise exclusive OR and bitwise OR alternate. In the end, she obtains a sequence consisting of one element, and that element is v.\n\nLet's consider an example. Suppose that sequence a = (1, 2, 3, 4). Then let's write down all the transformations (1, 2, 3, 4) → (1 or 2 = 3, 3 or 4 = 7) → (3 xor 7 = 4). The result is v = 4.\n\nYou are given Xenia's initial sequence. But to calculate value v for a given sequence would be too easy, so you are given additional m queries. Each query is a pair of integers p, b. Query p, b means that you need to perform the assignment ap = b. After each query, you need to print the new value v for the new sequence a.\n\nInput\n\nThe first line contains two integers n and m (1 ≤ n ≤ 17, 1 ≤ m ≤ 105). The next line contains 2n integers a1, a2, ..., a2n (0 ≤ ai < 230). Each of the next m lines contains queries. The i-th line contains integers pi, bi (1 ≤ pi ≤ 2n, 0 ≤ bi < 230) — the i-th query.\n\nOutput\n\nPrint m integers — the i-th integer denotes value v for sequence a after the i-th query.",
+  "summary": "Xenia the beginner programmer has a sequence a, consisting of $2^{n}$ non-negative integers: $a_{1}$, $a_{2}$, ..., $a_{2^{n}}$. Xenia is currently studying bit operations. To better understand how they work, Xenia decided to calculate some value v for a.\n\nNamely, it takes several iterations to calculate value v. At the first iteration, Xenia writes a new sequence $a_{1}$ or $a_{2}$, $a_{3}$ or $a_{4}$, ..., $a_{2^{n} - 1}$ or $a_{2^{n}}$, consisting of $2^{n - 1}$ elements. In other words, she writes down the bit-wise OR of adjacent elements of sequence a. At the second iteration, Xenia writes the bitwise exclusive OR of adjacent elements of the sequence obtained after the first iteration. At the third iteration Xenia writes the bitwise OR of the adjacent elements of the sequence obtained after the second iteration. And so on; the operations of bitwise exclusive OR and bitwise OR alternate. In the end, she obtains a sequence consisting of one element, and that element is v.\n\nLet's consider an example. Suppose that sequence a = (1, 2, 3, 4). Then let's write down all the transformations (1, 2, 3, 4) → (1 or 2 = 3, 3 or 4 = 7) → (3 xor 7 = 4). The result is v = 4.\n\nYou are given Xenia's initial sequence. But to calculate value v for a given sequence would be too easy, so you are given additional m queries. Each query is a pair of integers p, b. Query p, b means that you need to perform the assignment $a_{p}$ = b. After each query, you need to print the new value v for the new sequence a.\n\nInput\n\nThe first line contains two integers n and m (1 ≤ n ≤ 17, 1 ≤ m ≤ $10^{5}$). The next line contains $2^{n}$ integers $a_{1}$, $a_{2}$, ..., $a_{2^{n}}$ (0 ≤ $a_{i}$ < $2^{30}$). Each of the next m lines contains queries. The i-th line contains integers $p_{i}$, $b_{i}$ (1 ≤ $p_{i}$ ≤ $2^{n}$, 0 ≤ $b_{i}$ < $2^{30}$) — the i-th query.\n\nOutput\n\nPrint m integers — the i-th integer denotes value v for sequence a after the i-th query.",
   "constraints": {
     "text": "2^17 elements, m ≤ 1e5 point updates",
     "verified": true
@@ -42,9 +42,57 @@
   "explanation": "The whole process is a segment tree whose merge alternates OR and XOR by level; point update, read the root.",
   "traps": [],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The process's result on its range: OR of its two children one level, XOR the next, alternating (OR just above the leaves)"
+        },
+        {
+          "id": "b",
+          "text": "The XOR of all values in its range",
+          "why": "The operations alternate by level."
+        },
+        {
+          "id": "c",
+          "text": "The OR of all values in its range",
+          "why": "The operations alternate by level."
+        },
+        {
+          "id": "d",
+          "text": "Both the OR and the XOR of its range",
+          "why": "The process mixes them level by level; whole-range OR and XOR don't combine into that."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "The process itself is a segment tree: each node is its children combined with the operation of its level. A point update recomputes one path to the root."
+    }
+  ],
   "deprecated": false,
   "es": {
-    "explanation": "Todo el proceso es un segment tree cuyo merge alterna OR y XOR según el nivel; actualización puntual y lees la raíz."
+    "explanation": "Todo el proceso es un segment tree cuyo merge alterna OR y XOR según el nivel; actualización puntual y lees la raíz.",
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "El resultado del proceso en su rango: OR de sus dos hijos en un nivel, XOR en el siguiente, alternando (OR justo encima de las hojas)",
+          "b": "El XOR de todos los valores de su rango",
+          "c": "El OR de todos los valores de su rango",
+          "d": "El OR y el XOR de su rango"
+        },
+        "explanation": "El proceso en sí es un segment tree: cada nodo son sus hijos combinados con la operación de su nivel. Una actualización puntual recalcula un camino hasta la raíz.",
+        "why": {
+          "b": "Las operaciones alternan por nivel.",
+          "c": "Las operaciones alternan por nivel.",
+          "d": "El proceso los mezcla nivel por nivel; el OR y el XOR de todo el rango no se combinan en eso."
+        }
+      }
+    }
   }
 }

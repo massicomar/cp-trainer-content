@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1203c",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Common Divisors",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1203/C",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "cf",
+    "value": "1300"
+  },
+  "summary": "You are given an array $a$ consisting of $n$ integers.\n\nYour task is to say the number of such positive integers $x$ such that $x$ divides each number from the array. In other words, you have to find the number of common divisors of all elements in the array.\n\nFor example, if the array $a$ will be $[2, 4, 6, 2, 10]$, then $1$ and $2$ divide each number from the array (so the answer for this test is $2$).\n\nInput\n\nThe first line of the input contains one integer $n$ ($1 \\le n \\le 4 \\cdot 10^5$) — the number of elements in $a$.\n\nThe second line of the input contains $n$ integers $a_1, a_2, \\dots, a_n$ ($1 \\le a_i \\le 10^{12}$), where $a_i$ is the $i$-th element of $a$.\n\nOutput\n\nPrint one integer — the number of such positive integers $x$ such that $x$ divides each number from the given array (in other words, the answer is the number of common divisors of all elements in the array).",
+  "constraints": {
+    "text": "n ≤ 4e5, a_i ≤ 1e12",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.gcd-lcm",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.trial-division",
+        "role": "accepted"
+      },
+      {
+        "id": "number-theory.divisor-functions",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.sieve",
+    "number-theory.harmonic-loop"
+  ],
+  "explanation": "x divides every a_i exactly when x divides g = gcd(a_1, …, a_n). So the answer is the number of divisors of g: try every d ≤ √g (at most 1e6).",
+  "traps": [
+    "A sieve up to 1e12 is impossible; only √g matters.",
+    "When d = √g, count it once."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "x divide a todos los a_i exactamente cuando x divide a g = gcd(a_1, …, a_n). Así que la respuesta es la cantidad de divisores de g: prueba cada d ≤ √g (como mucho 1e6).",
+    "traps": [
+      "Una criba hasta 1e12 es imposible; solo importa √g.",
+      "Cuando d = √g, cuéntalo una sola vez."
+    ]
+  }
+}

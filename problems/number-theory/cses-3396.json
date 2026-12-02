@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-3396",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Next Prime",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/3396",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "estimate",
+    "value": "M"
+  },
+  "summary": "Given a positive integer $n$, find the next prime number after it.\n\nInput\n\nThe first line has an integer $t$: the number of tests.\n\nAfter that, each line has a positive integer $n$.\n\nOutput\n\nFor each test, print the next prime after $n$.",
+  "constraints": {
+    "text": "t ≤ 20, n ≤ 1e12",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.miller-rabin",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.trial-division",
+        "role": "accepted"
+      },
+      {
+        "id": "number-theory.segmented-sieve",
+        "role": "overkill"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.sieve",
+    "number-theory.spf-sieve"
+  ],
+  "explanation": "Gaps between primes below 1e12 are at most a few hundred, so test n + 1, n + 2, … until one is prime. With n ≤ 1e12, trial division up to √n = 1e6 is fast enough (most candidates fail on a small factor); deterministic Miller–Rabin is the robust choice.",
+  "traps": [
+    "A sieve up to 1e12 is impossible.",
+    "In Miller–Rabin, a·b mod n needs 128-bit multiplication once n passes about 3e9."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Los saltos entre primos por debajo de 1e12 son de unos cientos como mucho, así que prueba n + 1, n + 2, … hasta que uno sea primo. Con n ≤ 1e12, la división de prueba hasta √n = 1e6 es suficientemente rápida (casi todos los candidatos caen con un factor chico); Miller–Rabin determinístico es la opción segura.",
+    "traps": [
+      "Una criba hasta 1e12 es imposible.",
+      "En Miller–Rabin, a·b mod n necesita multiplicar en 128 bits cuando n pasa de unos 3e9."
+    ]
+  }
+}

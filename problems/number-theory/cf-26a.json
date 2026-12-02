@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-26a",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Almost Prime",
@@ -39,12 +39,12 @@
     "number-theory.trial-division",
     "number-theory.miller-rabin"
   ],
-  "explanation": "Sieve that counts distinct prime divisors of every number up to n.",
+  "explanation": "A sieve that counts the distinct prime divisors of every number up to n; the answer is how many of them have exactly two.",
   "traps": [],
   "pairWith": [],
   "extraLayers": [],
   "deprecated": false,
   "es": {
-    "explanation": "Una criba que cuenta los divisores primos distintos de cada número hasta n."
+    "explanation": "Una criba que cuenta los divisores primos distintos de cada número hasta n; la respuesta es cuántos tienen exactamente dos."
   }
 }

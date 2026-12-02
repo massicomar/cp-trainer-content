@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "atcoder-arc117-c",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Tricolor Pyramid",
+  "source": "AtCoder",
+  "url": "https://atcoder.jp/contests/arc117/tasks/arc117_c",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "There are $N$ blocks in a row, each blue, white or red, given as a string of the letters B, W and R. On top of them you build a pyramid: the next row has $N - 1$ blocks, the one after that $N - 2$, and so on, up to a single block at the top. Each new block sits on two neighbouring blocks of the row below. If those two have the same colour, the new block gets that colour too; if they differ, it gets the third colour, the one neither of them has. Which colour is the block at the top?\n\nFor example, from BRW the next row is WB (B and R give W, R and W give B), and the top block is R.\n\nInput\n\n$N$ on the first line, and the string of $N$ letters on the second.\n\nOutput\n\nOne letter: B, W or R.",
+  "constraints": {
+    "text": "2 ≤ N ≤ 4e5",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.lucas",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.binomial-mod",
+    "number-theory.mod-inverse"
+  ],
+  "explanation": "Map B, W, R to 0, 1, 2. The rule \"same stays, different gives the third\" is c = −(a + b) mod 3. So the top is (−1)^(N−1)·Σ C(N−1, i)·c_i mod 3, and C(N−1, i) mod 3 comes from Lucas' theorem on the base-3 digits.",
+  "traps": [
+    "Factorials mod 3 are 0 from 3! on, so the usual factorials-and-inverses binomial breaks.",
+    "Don't forget the sign (−1)^(N−1)."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Asigna B, W, R a 0, 1, 2. La regla \"igual queda, distinto da el tercero\" es c = −(a + b) mod 3. Así que la cima es (−1)^(N−1)·Σ C(N−1, i)·c_i mod 3, y C(N−1, i) mod 3 sale del teorema de Lucas con los dígitos en base 3.",
+    "traps": [
+      "Los factoriales mod 3 son 0 a partir de 3!, así que el binomial de siempre con factoriales e inversos se rompe.",
+      "No te olvides del signo (−1)^(N−1)."
+    ]
+  }
+}

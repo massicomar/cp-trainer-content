@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1648",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Dynamic Range Sum Queries",
@@ -19,7 +19,7 @@
   "summary": "Given an array of $n$ integers, your task is to process $q$ queries of the following types:\n\n1. update the value at position $k$ to $u$\n2. what is the sum of values in range $[a,b]$?\n\nInput\n\nThe first input line has two integers $n$ and $q$: the number of values and queries.\n\nThe second line has $n$ integers $x_1,x_2,\\dots,x_n$: the array values.\n\nFinally, there are $q$ lines describing the queries. Each line has three integers: either \"$1$ $k$ $u$\" or \"$2$ $a$ $b$\".\n\nOutput\n\nPrint the result of each query of type 2.",
   "constraints": {
     "text": "n, q ≤ 2e5, point updates",
-    "verified": false
+    "verified": true
   },
   "answers": {
     "subjects": [
@@ -50,12 +50,60 @@
   "pairWith": [
     "cses-1646"
   ],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The value a_i itself",
+          "why": "Then a range sum costs O(n)."
+        },
+        {
+          "id": "b",
+          "text": "The maximum of its range",
+          "why": "The queries ask for sums."
+        },
+        {
+          "id": "c",
+          "text": "The prefix sum a_1 + … + a_i",
+          "why": "One update would change up to n entries."
+        },
+        {
+          "id": "d",
+          "text": "The sum of its range (in a BIT, node i holds the sum of the last lowbit(i) values up to i)"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "Each node covers a block, so an update touches O(log n) blocks and a prefix sum adds O(log n) of them."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Actualizaciones puntuales + sumas en rango: un Fenwick tree (o un segment tree).",
     "traps": [
       "Reconstruir las sumas de prefijos después de cada actualización es O(n·q)."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "El valor a_i en sí",
+          "b": "El máximo de su rango",
+          "c": "La suma prefija a_1 + … + a_i",
+          "d": "La suma de su rango (en un BIT, el nodo i guarda la suma de los últimos lowbit(i) valores hasta i)"
+        },
+        "explanation": "Cada nodo cubre un bloque, así que una actualización toca O(log n) bloques y una suma prefija suma O(log n) de ellos.",
+        "why": {
+          "a": "Así una suma en rango cuesta O(n).",
+          "b": "Las consultas piden sumas.",
+          "c": "Una actualización cambiaría hasta n entradas."
+        }
+      }
+    }
   }
 }

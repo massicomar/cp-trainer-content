@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-803f",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Coprime Subsequences",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/803/F",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2000"
+  },
+  "summary": "Let's call a non-empty sequence of positive integers $a_{1}$, $a_{2}$... $a_{k}$ coprime if the greatest common divisor of all elements of this sequence is equal to 1.\n\nGiven an array a consisting of n positive integers, find the number of its coprime subsequences. Since the answer may be very large, print it modulo $10^{9}$ + 7.\n\nNote that two subsequences are considered different if chosen indices are different. For example, in the array [1, 1] there are 3 different subsequences: [1], [1] and [1, 1].\n\nInput\n\nThe first line contains one integer number n (1 ≤ n ≤ 100000).\n\nThe second line contains n integer numbers $a_{1}$, $a_{2}$... $a_{n}$ (1 ≤ $a_{i}$ ≤ 100000).\n\nOutput\n\nPrint the number of coprime subsequences of a modulo $10^{9}$ + 7.",
+  "constraints": {
+    "text": "n ≤ 1e5, a_i ≤ 1e5, answer mod 1e9+7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.mobius",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.inclusion-exclusion",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.totient",
+    "dp.bitmask"
+  ],
+  "explanation": "Let cnt_d be how many a_i are multiples of d (a harmonic loop). Subsequences whose elements are all divisible by d: 2^cnt_d − 1. The coprime ones are Σ_d μ(d)·(2^cnt_d − 1), by Möbius inversion.",
+  "traps": [
+    "Precompute the powers of 2 mod 1e9+7 up to n.",
+    "Subsequences go by position: equal values at different positions count separately."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Sea cnt_d la cantidad de a_i que son múltiplos de d (un bucle armónico). Las subsecuencias con todos sus elementos divisibles por d son 2^cnt_d − 1. Las coprimas son Σ_d μ(d)·(2^cnt_d − 1), por inversión de Möbius.",
+    "traps": [
+      "Precalcula las potencias de 2 mod 1e9+7 hasta n.",
+      "Las subsecuencias van por posición: valores iguales en posiciones distintas cuentan por separado."
+    ]
+  }
+}

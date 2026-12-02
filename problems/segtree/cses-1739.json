@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-1739",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Forest Queries II",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/1739",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "estimate",
+    "value": "M"
+  },
+  "summary": "You are given an $n \\times n$ grid representing the map of a forest. Each square is either empty or has a tree. Your task is to process $q$ queries of the following types:\n\n1. Change the state (empty/tree) of a square.\n2. How many trees are inside a rectangle in the forest?\n\nInput\n\nThe first input line has two integers $n$ and $q$: the size of the forest and the number of queries.\n\nThen, there are $n$ lines describing the forest. Each line has $n$ characters: . is an empty square and * is a tree.\n\nFinally, there are $q$ lines describing the queries. The format of each line is either \"$1$ $y$ $x$\" or \"2 $y_1$ $x_1$ $y_2$ $x_2$\".\n\nOutput\n\nPrint the answer to each query of the second type.",
+  "constraints": {
+    "text": "n ≤ 1000, q ≤ 2e5",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.2d",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.prefix-sums",
+    "segtree.mo"
+  ],
+  "explanation": "Cells change, so static prefix sums would need O(n²) rebuilding per change. A 2D BIT does both a toggle and a prefix rectangle in O(log² n); a rectangle is four prefix rectangles by inclusion–exclusion.",
+  "traps": [
+    "A toggle adds +1 or −1 depending on the current cell: keep the grid to know which.",
+    "Rebuilding 2D prefix sums after every change is 2e5 · 1e6 steps."
+  ],
+  "pairWith": [
+    "cses-1652"
+  ],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether its block has any tree",
+          "why": "You need counts, not yes or no."
+        },
+        {
+          "id": "b",
+          "text": "The number of trees in its block of cells (a BIT over rows whose nodes are BITs over columns)"
+        },
+        {
+          "id": "c",
+          "text": "The sorted coordinates of the trees in its block",
+          "why": "Inserting into and removing from sorted lists costs O(n) per change."
+        },
+        {
+          "id": "d",
+          "text": "A 2D prefix-sum table of its rows",
+          "why": "One change would rewrite O(n²) entries."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "Counts add up, so a BIT over rows of BITs over columns keeps them: a change touches O(log² n) nodes."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Las celdas cambian, así que las sumas prefijas estáticas necesitarían rearmarse en O(n²) por cambio. Un BIT 2D hace tanto un cambio como un rectángulo prefijo en O(log² n); un rectángulo son cuatro rectángulos prefijos por inclusión–exclusión.",
+    "traps": [
+      "Un cambio suma +1 o −1 según la celda actual: guarda la grilla para saber cuál.",
+      "Rearmar las sumas prefijas 2D después de cada cambio son 2e5 · 1e6 pasos."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Si su bloque tiene algún árbol",
+          "b": "La cantidad de árboles de su bloque de celdas (un BIT sobre filas cuyos nodos son BITs sobre columnas)",
+          "c": "Las coordenadas ordenadas de los árboles de su bloque",
+          "d": "Una tabla de sumas prefijas 2D de sus filas"
+        },
+        "explanation": "Las cantidades se suman, así que un BIT sobre filas de BITs sobre columnas las mantiene: un cambio toca O(log² n) nodos.",
+        "why": {
+          "a": "Necesitas cantidades, no sí o no.",
+          "c": "Insertar y borrar en listas ordenadas cuesta O(n) por cambio.",
+          "d": "Un cambio reescribiría O(n²) entradas."
+        }
+      }
+    }
+  }
+}

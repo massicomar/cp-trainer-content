@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1228c",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Primes and Multiplication",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1228/C",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1700"
+  },
+  "summary": "Let's introduce some definitions that will be needed later.\n\nLet $prime(x)$ be the set of prime divisors of $x$. For example, $prime(140) = \\{ 2, 5, 7 \\}$, $prime(169) = \\{ 13 \\}$.\n\nLet $g(x, p)$ be the maximum possible integer $p^k$ where $k$ is an integer such that $x$ is divisible by $p^k$. For example:\n\n- $g(45, 3) = 9$ ($45$ is divisible by $3^2=9$ but not divisible by $3^3=27$),\n- $g(63, 7) = 7$ ($63$ is divisible by $7^1=7$ but not divisible by $7^2=49$).\n\nLet $f(x, y)$ be the product of $g(y, p)$ for all $p$ in $prime(x)$. For example:\n\n- $f(30, 70) = g(70, 2) \\cdot g(70, 3) \\cdot g(70, 5) = 2^1 \\cdot 3^0 \\cdot 5^1 = 10$,\n- $f(525, 63) = g(63, 3) \\cdot g(63, 5) \\cdot g(63, 7) = 3^2 \\cdot 5^0 \\cdot 7^1 = 63$.\n\nYou have integers $x$ and $n$. Calculate $f(x, 1) \\cdot f(x, 2) \\cdot \\ldots \\cdot f(x, n) \\bmod{(10^{9} + 7)}$.\n\nInput\n\nThe only line contains integers $x$ and $n$ ($2 \\le x \\le 10^{9}$, $1 \\le n \\le 10^{18}$) — the numbers used in formula.\n\nOutput\n\nPrint the answer.",
+  "constraints": {
+    "text": "x ≤ 1e9, n ≤ 1e18, answer mod 1e9+7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.trial-division",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.pollard-rho",
+        "role": "overkill"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.sieve",
+    "number-theory.spf-sieve"
+  ],
+  "explanation": "Only the primes of x matter, so factor x by trial division up to √x. For each prime p, the product of g(k, p) over k ≤ n is p^(⌊n/p⌋ + ⌊n/p²⌋ + …) (Legendre's formula); compute each power with fast exponentiation.",
+  "traps": [
+    "While you raise p^k toward n, p^k·p can overflow: divide n by p instead.",
+    "A sieve up to x = 1e9 doesn't fit; √x ≈ 31623 is enough."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Solo importan los primos de x, así que factoriza x con división de prueba hasta √x. Para cada primo p, el producto de g(k, p) para k ≤ n es p^(⌊n/p⌋ + ⌊n/p²⌋ + …) (fórmula de Legendre); cada potencia sale con exponenciación rápida.",
+    "traps": [
+      "Mientras subes p^k hacia n, p^k·p puede desbordar: divide n por p en su lugar.",
+      "Una criba hasta x = 1e9 no entra; alcanza con √x ≈ 31623."
+    ]
+  }
+}

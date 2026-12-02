@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1190",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Subarray Sum Queries",
@@ -45,13 +45,61 @@
     "64-bit sums."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its best subarray sum only",
+          "why": "The best subarray can cross the middle: that needs the left's best suffix plus the right's best prefix."
+        },
+        {
+          "id": "b",
+          "text": "Its best subarray sum and its total sum",
+          "why": "Crossing the middle still needs the best suffix and the best prefix."
+        },
+        {
+          "id": "c",
+          "text": "Its best prefix and best suffix sums only",
+          "why": "The merged prefix needs the left's total, and the best subarray can sit strictly inside."
+        },
+        {
+          "id": "d",
+          "text": "Its sum, best prefix sum, best suffix sum and best subarray sum"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "Merging: sum = L.sum + R.sum; prefix = max(L.prefix, L.sum + R.prefix); suffix = max(R.suffix, R.sum + L.suffix); best = max(L.best, R.best, L.suffix + R.prefix). Four numbers close under merging."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Cada nodo guarda (suma, mejor prefijo, mejor sufijo, mejor subarreglo); la raíz tiene la respuesta después de cada actualización.",
     "traps": [
       "Volver a correr Kadane después de cada actualización es O(n·m).",
       "Sumas de 64 bits."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Solo su mejor suma de subarreglo",
+          "b": "Su mejor suma de subarreglo y su suma total",
+          "c": "Solo sus mejores sumas prefija y sufija",
+          "d": "Su suma, mejor suma prefija, mejor suma sufija y mejor suma de subarreglo"
+        },
+        "explanation": "Combinar: sum = L.sum + R.sum; prefix = max(L.prefix, L.sum + R.prefix); suffix = max(R.suffix, R.sum + L.suffix); best = max(L.best, R.best, L.suffix + R.prefix). Cuatro números alcanzan para combinar.",
+        "why": {
+          "a": "El mejor subarreglo puede cruzar el medio: eso necesita el mejor sufijo de la izquierda más el mejor prefijo de la derecha.",
+          "b": "Cruzar el medio sigue necesitando el mejor sufijo y el mejor prefijo.",
+          "c": "El prefijo combinado necesita el total de la izquierda, y el mejor subarreglo puede quedar estrictamente adentro."
+        }
+      }
+    }
   }
 }

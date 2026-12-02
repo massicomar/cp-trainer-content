@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-1749",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "List Removals",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/1749",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "estimate",
+    "value": "M"
+  },
+  "summary": "You are given a list consisting of $n$ integers. Your task is to remove elements from the list at given positions, and report the removed elements.\n\nInput\n\nThe first input line has an integer $n$: the initial size of the list. During the process, the elements are numbered $1,2,\\dots,k$ where $k$ is the current size of the list.\n\nThe second line has $n$ integers $x_1,x_2,\\dots,x_n$: the contents of the list.\n\nThe last line has $n$ integers $p_1,p_2,\\dots,p_n$: the positions of the elements to be removed.\n\nOutput\n\nPrint the elements in the order they are removed.",
+  "constraints": {
+    "text": "n ≤ 2e5, x_i ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.segtree-descent",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.fenwick",
+        "role": "accepted"
+      },
+      {
+        "id": "segtree.segtree-point",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.prefix-sums",
+    "segtree.sparse-table"
+  ],
+  "explanation": "Keep a 1 for every element still in the list. The element at position p is the p-th 1: walk down from the root, going left if the left child holds at least p ones, otherwise subtract them and go right. Then set it to 0. O(log n) per removal.",
+  "traps": [
+    "Erasing from an array or a vector shifts everything after it: O(n) per removal.",
+    "A binary search over prefix sums also works, but each step is a query: O(log² n)."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The values x_i of its range",
+          "why": "You search by position among the survivors; values say nothing about positions."
+        },
+        {
+          "id": "b",
+          "text": "The smallest index still in the list in its range",
+          "why": "That finds the first survivor, not the p-th one."
+        },
+        {
+          "id": "c",
+          "text": "How many elements of its range are still in the list"
+        },
+        {
+          "id": "d",
+          "text": "The sum of the values still in the list",
+          "why": "Values don't tell positions."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "Counts of survivors let you walk down to the p-th one: the left child's count says whether it is on the left."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Guarda un 1 por cada elemento que sigue en la lista. El elemento en la posición p es el p-ésimo 1: baja desde la raíz, yendo a la izquierda si el hijo izquierdo tiene al menos p unos, y si no, réstalos y ve a la derecha. Después ponlo en 0. O(log n) por eliminación.",
+    "traps": [
+      "Borrar de un arreglo o un vector corre todo lo que viene después: O(n) por eliminación.",
+      "Una búsqueda binaria sobre sumas prefijas también sirve, pero cada paso es una consulta: O(log² n)."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Los valores x_i de su rango",
+          "b": "El menor índice que sigue en la lista dentro de su rango",
+          "c": "Cuántos elementos de su rango siguen en la lista",
+          "d": "La suma de los valores que siguen en la lista"
+        },
+        "explanation": "Las cantidades de los que quedan te dejan bajar hasta el p-ésimo: la cantidad del hijo izquierdo dice si está a la izquierda.",
+        "why": {
+          "a": "Buscas por posición entre los que quedan; los valores no dicen nada de las posiciones.",
+          "b": "Eso encuentra al primero que queda, no al p-ésimo.",
+          "d": "Los valores no dicen posiciones."
+        }
+      }
+    }
+  }
+}

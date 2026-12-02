@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-1295d",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Same GCDs",
@@ -41,7 +41,7 @@
   ],
   "explanation": "gcd(a + x, m) = gcd(a, m) = g means (a + x)/g is coprime to m/g over a full period: the answer is φ(m/g), by trial division.",
   "traps": [
-    "Iterating over x up to 1e10."
+    "Trying every x up to 1e10 is far too slow: count them with φ instead."
   ],
   "pairWith": [],
   "extraLayers": [],
@@ -49,7 +49,7 @@
   "es": {
     "explanation": "gcd(a + x, m) = gcd(a, m) = g significa que (a + x)/g es coprimo con m/g a lo largo de un período completo: la respuesta es φ(m/g), probando divisores.",
     "traps": [
-      "Iterar sobre x hasta 1e10."
+      "Probar cada x hasta 1e10 es demasiado lento: cuéntalos con φ."
     ]
   }
 }

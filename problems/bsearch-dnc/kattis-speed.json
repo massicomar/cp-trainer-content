@@ -1,0 +1,207 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "kattis-speed",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Need for Speed",
+  "source": "Kattis",
+  "url": "https://open.kattis.com/problems/speed",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "kattis",
+    "value": "3.0"
+  },
+  "summary": "Sheila drove a trip in $n$ segments. On segment $i$ she covered $d_i$ miles, and her speedometer showed the same reading $s_i$ the whole time. The speedometer is off by a constant: her true speed was always $s_i + c$ for one unknown real number $c$. She also knows the trip took $t$ hours in total. Find $c$.\n\nFor example, if she drove $10$ miles with a reading of $4$ and then $6$ miles with a reading of $2$, in $4$ hours in total, then $c = 1$: the true speeds were $5$ and $3$, and $10 / 5 + 6 / 3 = 4$.\n\nInput\n\nThe first line has $n$ and $t$. Each of the next $n$ lines has $d_i$ and $s_i$. Her true speed on every segment was positive.\n\nOutput\n\nThe value of $c$ (absolute or relative error at most $10^{-6}$).",
+  "constraints": {
+    "text": "n ≤ 1000, t ≤ 1e6, d_i ≤ 1000, |s_i| ≤ 1000, answer within 1e-6",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.on-reals",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "bsearch-dnc.ternary",
+    "bsearch-dnc.sorted-array"
+  ],
+  "explanation": "The total time T(c) = Σ d_i / (s_i + c) only decreases as c grows (for c > −min s_i). Binary search the real c with T(c) = t: about 100 halvings.",
+  "traps": [
+    "c can be negative: the speedometer may read too high.",
+    "Keep c above −min s_i: at −min s_i some true speed is 0 and the time is infinite."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the average speed Σ d_i / t with the average reading plus c",
+          "why": "Each segment's time depends on its own speed: the average reading doesn't give the total time."
+        },
+        {
+          "id": "b",
+          "text": "Solve Σ d_i / (s_i + c) = t as a polynomial in c",
+          "why": "Clearing the denominators gives a degree-n polynomial: no formula for n = 1000."
+        },
+        {
+          "id": "c",
+          "text": "Compute T(c) = Σ d_i / (s_i + c) and compare it with t: more than t means c is too small"
+        },
+        {
+          "id": "d",
+          "text": "Compare Σ d_i / s_i + c with t",
+          "why": "c is added to each speed, not to the time."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "Raising c makes every true speed bigger and the total time smaller. So comparing T(c) with t says on which side of the answer c is."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "min(s_i)",
+          "why": "Too high: c can be smaller than the readings, e.g. c = 1 with readings 4 and 2."
+        },
+        {
+          "id": "b",
+          "text": "−min(s_i)",
+          "why": "Right at the edge: there one true speed is 0. Bisection only evaluates midpoints, so it never divides by 0 there."
+        },
+        {
+          "id": "c",
+          "text": "0",
+          "why": "Too high: c can be negative. Readings 4 and 2 with true speeds 3 and 1 give c = −1."
+        },
+        {
+          "id": "d",
+          "text": "−1000",
+          "why": "Usually below −min(s_i): there some s_i + c is 0 or negative, T(c) is no longer the time and the check breaks."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "Every true speed s_i + c must be positive, so c > −min(s_i). That is the low end, and also where the check stops making sense."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1e7",
+          "why": "Valid but loose: Σ d_i / t + max |s_i| ≤ 1e6 + 1000."
+        },
+        {
+          "id": "b",
+          "text": "t",
+          "why": "Unrelated: a short time needs a big c (t = 1, d = 1000, s = 0 gives c = 1000)."
+        },
+        {
+          "id": "c",
+          "text": "1000",
+          "why": "Too low: ten 1000-mile segments at reading 0 in t = 1 hour give c = 10000."
+        },
+        {
+          "id": "d",
+          "text": "Σ d_i / t + max |s_i|",
+          "why": "There every true speed is at least Σ d_i / t, so the trip takes at most t."
+        },
+        {
+          "id": "e",
+          "text": "Σ d_i / t",
+          "why": "Too low with negative readings: d = 1000, s = −1000, t = 1 gives c = 2000."
+        }
+      ],
+      "accepted": [
+        "a",
+        "d"
+      ],
+      "explanation": "hi must make the trip take at most t. Once every true speed is at least Σ d_i / t, it does."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "El tiempo total T(c) = Σ d_i / (s_i + c) solo baja a medida que c crece (para c > −min s_i). Busca con búsqueda binaria el c real con T(c) = t: unas 100 mitades.",
+    "traps": [
+      "c puede ser negativo: el velocímetro puede marcar de más.",
+      "Mantén c por encima de −min s_i: en −min s_i alguna velocidad real es 0 y el tiempo es infinito."
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Comparar la velocidad promedio Σ d_i / t con la lectura promedio más c",
+          "b": "Resolver Σ d_i / (s_i + c) = t como un polinomio en c",
+          "c": "Calcular T(c) = Σ d_i / (s_i + c) y compararlo con t: más que t significa que c es muy chico",
+          "d": "Comparar Σ d_i / s_i + c con t"
+        },
+        "explanation": "Subir c hace más grande cada velocidad real y más chico el tiempo total. Así que comparar T(c) con t dice de qué lado de la respuesta está c.",
+        "why": {
+          "a": "El tiempo de cada tramo depende de su propia velocidad: la lectura promedio no da el tiempo total.",
+          "b": "Sacar los denominadores da un polinomio de grado n: no hay fórmula para n = 1000.",
+          "d": "c se suma a cada velocidad, no al tiempo."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "min(s_i)",
+          "b": "−min(s_i)",
+          "c": "0",
+          "d": "−1000"
+        },
+        "explanation": "Cada velocidad real s_i + c tiene que ser positiva, así que c > −min(s_i). Ese es el extremo bajo, y también donde el chequeo deja de tener sentido.",
+        "why": {
+          "a": "Demasiado alto: c puede ser menor que las lecturas, por ejemplo c = 1 con lecturas 4 y 2.",
+          "b": "Justo en el borde: ahí una velocidad real es 0. La bisección solo evalúa puntos medios, así que nunca divide por 0 ahí.",
+          "c": "Demasiado alto: c puede ser negativo. Lecturas 4 y 2 con velocidades reales 3 y 1 dan c = −1.",
+          "d": "Suele quedar debajo de −min(s_i): ahí algún s_i + c es 0 o negativo, T(c) deja de ser el tiempo y el chequeo se rompe."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "1e7",
+          "b": "t",
+          "c": "1000",
+          "d": "Σ d_i / t + max |s_i|",
+          "e": "Σ d_i / t"
+        },
+        "explanation": "hi tiene que hacer que el viaje dure como mucho t. Cuando cada velocidad real es al menos Σ d_i / t, lo cumple.",
+        "why": {
+          "a": "Válido pero holgado: Σ d_i / t + max |s_i| ≤ 1e6 + 1000.",
+          "b": "No tiene relación: un tiempo corto necesita un c grande (t = 1, d = 1000, s = 0 da c = 1000).",
+          "c": "Demasiado bajo: diez tramos de 1000 millas con lectura 0 en t = 1 hora dan c = 10000.",
+          "d": "Ahí cada velocidad real es al menos Σ d_i / t, así que el viaje dura como mucho t.",
+          "e": "Demasiado bajo con lecturas negativas: d = 1000, s = −1000, t = 1 da c = 2000."
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1735",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Range Updates and Sums",
@@ -44,12 +44,105 @@
     "Composing tags in the wrong order."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of updates covering it",
+          "why": "Updates have different values."
+        },
+        {
+          "id": "b",
+          "text": "The sum of its range"
+        },
+        {
+          "id": "c",
+          "text": "The prefix sums of its range",
+          "why": "Every update would rewrite them."
+        },
+        {
+          "id": "d",
+          "text": "The maximum of its range",
+          "why": "The queries ask for sums."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "Both updates act on a sum directly: adding x adds x·length; assigning x makes it x·length."
+    },
+    {
+      "key": "lazy-tag",
+      "kind": "lazy-tag",
+      "prompt": "What's the lazy tag, the pending update a node keeps for its children?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A pending add and a pending assign, applying the add first and then the assign when pushing down",
+          "why": "An add that came after the assign would be lost: assign 5 then add 1 must give 6."
+        },
+        {
+          "id": "b",
+          "text": "A pending add only",
+          "why": "Type 2 queries assign values."
+        },
+        {
+          "id": "c",
+          "text": "A pending assign (or none) and a pending add. A new assign clears the add; a new add goes on top of what is pending."
+        },
+        {
+          "id": "d",
+          "text": "A list of all pending updates",
+          "why": "It grows without bound; tags must compose into constant size."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "Read the tag as \"assign (if any), then add\". Assign after anything is just that assign; an add after it stays on top. Pushing down applies them in that order."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Segment tree lazy con dos tags compuestos; una asignación tiene que borrar las sumas pendientes.",
     "traps": [
       "Componer los tags en el orden equivocado."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La cantidad de actualizaciones que lo cubren",
+          "b": "La suma de su rango",
+          "c": "Las sumas prefijas de su rango",
+          "d": "El máximo de su rango"
+        },
+        "explanation": "Las dos actualizaciones actúan directo sobre una suma: sumar x suma x·largo; asignar x la vuelve x·largo.",
+        "why": {
+          "a": "Las actualizaciones tienen valores distintos.",
+          "c": "Cada actualización las reescribiría.",
+          "d": "Las consultas piden sumas."
+        }
+      },
+      "lazy-tag": {
+        "prompt": "¿Cuál es el lazy tag, la actualización pendiente que un nodo guarda para sus hijos?",
+        "options": {
+          "a": "Un add pendiente y un assign pendiente, aplicando primero el add y después el assign al bajar",
+          "b": "Solo un add pendiente",
+          "c": "Un assign pendiente (o ninguno) y un add pendiente. Un assign nuevo borra el add; un add nuevo se suma a lo pendiente.",
+          "d": "Una lista de todas las actualizaciones pendientes"
+        },
+        "explanation": "Lee el tag como \"asignar (si hay), después sumar\". Un assign después de cualquier cosa es solo ese assign; un add después queda encima. Al bajar se aplican en ese orden.",
+        "why": {
+          "a": "Un add que llegó después del assign se perdería: asignar 5 y después sumar 1 tiene que dar 6.",
+          "b": "Las consultas de tipo 2 asignan valores.",
+          "d": "Crece sin límite; los tags tienen que componerse en tamaño constante."
+        }
+      }
+    }
   }
 }

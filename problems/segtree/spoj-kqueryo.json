@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-kqueryo",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "K-Query Online",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/KQUERYO/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "You are given an array $a_1, \\ldots, a_n$ and $q$ questions. Each question asks how many of $a_i, \\ldots, a_j$ are greater than $k$.\n\nThe questions are encoded, so you must answer them in order. You read three numbers $x$, $y$ and $z$, and then $i = x \\oplus last$, $j = y \\oplus last$ and $k = z \\oplus last$, where $\\oplus$ is bitwise XOR and $last$ is the answer to the previous question ($0$ for the first one). If $i < 1$, use $i = 1$; if $j > n$, use $j = n$; if $i > j$, the answer is $0$.\n\nFor example, in $[5, 1, 2, 3, 4]$ the first question with $x = 2$, $y = 4$, $z = 1$ asks about $1, 2, 3$ and $k = 1$, so the answer is $2$.\n\nInput\n\nThe first line has $n$. The second line has the $n$ values. The third line has $q$, and each of the next $q$ lines has $x$, $y$ and $z$.\n\nOutput\n\nFor each question, its answer on its own line.",
+  "constraints": {
+    "text": "n ≤ 3e4, q ≤ 2e5, a_i, k ≤ 1e9",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.merge-sort-tree",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.persistent",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.offline-sweep-bit",
+    "segtree.mo"
+  ],
+  "explanation": "The XOR with the last answer forces you to answer online, so sorting the questions (the offline sweep) is out. A merge sort tree keeps each node's values sorted: split [i, j] into O(log n) nodes and binary search k in each. O(log² n) per question. (A persistent segment tree over values also works.)",
+  "traps": [
+    "Decode with the previous answer, then clamp i and j before using them.",
+    "Offline tricks (sort by k, sweep) don't work: you only learn the next question after answering this one."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum of its range",
+          "why": "Says whether something is > k, not how many."
+        },
+        {
+          "id": "b",
+          "text": "The sorted list of the values in its range of positions"
+        },
+        {
+          "id": "c",
+          "text": "For one prefix a_1..a_i, how many of its values fall in the node's range of values (one version per prefix)",
+          "why": "That's the persistent tree: it also works, in O(log n) per question."
+        },
+        {
+          "id": "d",
+          "text": "How many values in its range are greater than k",
+          "why": "k changes with every question: you can't store it in advance."
+        }
+      ],
+      "accepted": [
+        "b",
+        "c"
+      ],
+      "explanation": "With each node's values sorted, one binary search per node counts the values > k. That works for any k, so the questions can come one by one."
+    }
+  ],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready. The limits were written from memory.",
+  "deprecated": false,
+  "es": {
+    "explanation": "El XOR con la última respuesta te obliga a responder online, así que ordenar las preguntas (el barrido offline) queda descartado. Un merge sort tree guarda los valores de cada nodo ordenados: parte [i, j] en O(log n) nodos y busca k con búsqueda binaria en cada uno. O(log² n) por pregunta. (Un segment tree persistente sobre los valores también sirve.)",
+    "traps": [
+      "Decodifica con la respuesta anterior y después ajusta i y j antes de usarlos.",
+      "Los trucos offline (ordenar por k, barrer) no sirven: recién conoces la siguiente pregunta después de responder esta."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "El máximo de su rango",
+          "b": "La lista ordenada de los valores de su rango de posiciones",
+          "c": "Para un prefijo a_1..a_i, cuántos de sus valores caen en el rango de valores del nodo (una versión por prefijo)",
+          "d": "Cuántos valores de su rango son mayores que k"
+        },
+        "explanation": "Con los valores de cada nodo ordenados, una búsqueda binaria por nodo cuenta los valores > k. Eso sirve para cualquier k, así que las preguntas pueden llegar de a una.",
+        "why": {
+          "a": "Dice si hay algo > k, no cuántos.",
+          "c": "Ese es el árbol persistente: también sirve, en O(log n) por pregunta.",
+          "d": "k cambia en cada pregunta: no se puede guardar de antemano."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-617e",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "XOR and Favorite Number",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/617/E",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2200"
+  },
+  "summary": "Bob has a favorite number k and $a_{i}$ of length n. Now he asks you to answer m queries. Each query is given by a pair $l_{i}$ and $r_{i}$ and asks you to count the number of pairs of integers i and j, such that l ≤ i ≤ j ≤ r and the xor of the numbers $a_{i}$, $a_{i + 1}$, ..., $a_{j}$ is equal to k.\n\nInput\n\nThe first line of the input contains integers n, m and k (1 ≤ n, m ≤ 100 000, 0 ≤ k ≤ 1 000 000) — the length of the array, the number of queries and Bob's favorite number respectively.\n\nThe second line contains n integers $a_{i}$ (0 ≤ $a_{i}$ ≤ 1 000 000) — Bob's array.\n\nThen m lines follow. The i-th line contains integers $l_{i}$ and $r_{i}$ (1 ≤ $l_{i}$ ≤ $r_{i}$ ≤ n) — the parameters of the i-th query.\n\nOutput\n\nPrint m lines, answer the queries in the order they appear in the input.",
+  "constraints": {
+    "text": "n, m ≤ 1e5, k, a_i ≤ 1e6",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.mo",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.offline-sweep-bit",
+    "segtree.fenwick"
+  ],
+  "explanation": "With prefix XORs p, a subarray (i, j) has XOR k exactly when p[j] XOR p[i − 1] = k. Moving a window end in Mo's order adds or removes one prefix value and changes the count by how many prefixes so far equal it XOR k. O((n + m) √n).",
+  "traps": [
+    "XORs of values ≤ 1e6 can reach 2^20 − 1: size the count array 1 << 20.",
+    "The answer can reach about 5e9: use 64-bit integers."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Con los XOR prefijos p, un subarreglo (i, j) tiene XOR k exactamente cuando p[j] XOR p[i − 1] = k. Mover un extremo de la ventana en el orden de Mo agrega o saca un valor prefijo y cambia la cuenta según cuántos prefijos hasta ahora valen él XOR k. O((n + m) √n).",
+    "traps": [
+      "Los XOR de valores ≤ 1e6 pueden llegar a 2^20 − 1: el arreglo de cantidades tiene que medir 1 << 20.",
+      "La respuesta puede llegar a unos 5e9: usa enteros de 64 bits."
+    ]
+  }
+}

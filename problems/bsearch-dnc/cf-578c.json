@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-578c",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Weakness and Poorness",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/578/C",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2000"
+  },
+  "summary": "You are given a sequence of n integers $a_{1}$, $a_{2}$, ..., $a_{n}$.\n\nDetermine a real number x such that the weakness of the sequence $a_{1}$ - x, $a_{2}$ - x, ..., $a_{n}$ - x is as small as possible.\n\nThe weakness of a sequence is defined as the maximum value of the poorness over all segments (contiguous subsequences) of a sequence.\n\nThe poorness of a segment is defined as the absolute value of sum of the elements of segment.\n\nInput\n\nThe first line contains one integer n (1 ≤ n ≤ 200 000), the length of a sequence.\n\nThe second line contains n integers $a_{1}$, $a_{2}$, ..., $a_{n}$ (|$a_{i}$| ≤ 10 000).\n\nOutput\n\nOutput a real number denoting the minimum possible weakness of $a_{1}$ - x, $a_{2}$ - x, ..., $a_{n}$ - x. Your answer will be considered correct if its relative or absolute error doesn't exceed $10^{- 6}$.",
+  "constraints": {
+    "text": "n ≤ 2e5, |a_i| ≤ 1e4, answer within 1e-6",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.ternary",
+        "role": "intended"
+      },
+      {
+        "id": "bsearch-dnc.on-reals",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "bsearch-dnc.classic-dnc",
+    "bsearch-dnc.two-pointers"
+  ],
+  "explanation": "For a fixed x, the weakness is max(best subarray sum, −worst subarray sum) of a_i − x: two Kadane passes. As a function of x it is a maximum of linear functions, so it is convex: ternary search x in [min a, max a]. (Or binary search where the two Kadane values cross.)",
+  "traps": [
+    "Use a fixed number of iterations (about 100), not a loop until hi − lo < ε: doubles may never get there.",
+    "The poorness is an absolute value: check both the largest and the smallest subarray sum."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Para un x fijo, la debilidad es max(mejor suma de subarreglo, −peor suma de subarreglo) de a_i − x: dos pasadas de Kadane. Como función de x es un máximo de funciones lineales, así que es convexa: búsqueda ternaria de x en [min a, max a]. (O búsqueda binaria donde se cruzan los dos valores de Kadane.)",
+    "traps": [
+      "Usa una cantidad fija de iteraciones (unas 100), no un ciclo hasta hi − lo < ε: los doubles pueden no llegar nunca.",
+      "La pobreza es un valor absoluto: revisa la mayor y la menor suma de subarreglo."
+    ]
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-1117c",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Magic Ship",
@@ -44,12 +44,146 @@
     "Upper bound too small; the answer can exceed 1e9."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wind shift after d days from one cycle's prefix sums (full cycles × total + a prefix); reachable if the Manhattan distance left is ≤ d"
+        },
+        {
+          "id": "b",
+          "text": "BFS over (x, y, day mod n)",
+          "why": "Coordinates reach 1e9."
+        },
+        {
+          "id": "c",
+          "text": "Simulate day by day, moving toward the target",
+          "why": "The answer can be about 2e14 days."
+        },
+        {
+          "id": "d",
+          "text": "Only try whole cycles: d a multiple of n",
+          "why": "The answer can end in the middle of a cycle."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "The wind and the ship's own moves add up independently. So apply all d days of wind first, then ask whether d moves of your own cover the Manhattan distance left. More days never hurt: you can always stay put."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "The Manhattan distance from start to target",
+          "why": "Too high: a helpful wind adds a step each day, so you can arrive in about half that."
+        },
+        {
+          "id": "c",
+          "text": "n",
+          "why": "Too high: you can arrive before the wind string repeats."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "The start and the target differ, so it takes at least one day."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n",
+          "why": "Too low: it can take many cycles."
+        },
+        {
+          "id": "b",
+          "text": "1e18",
+          "why": "Valid but loose: positions stay near 1e18, still inside 64-bit."
+        },
+        {
+          "id": "c",
+          "text": "2e9",
+          "why": "Too low: a wind that mostly pushes you back can make you need many cycles."
+        },
+        {
+          "id": "d",
+          "text": "3e14",
+          "why": "Enough: if the target is reachable at all, every full cycle before arriving shrinks (distance left − days) by at least 1, and it starts at most 2e9. So at most 2e9 cycles of n ≤ 1e5 days, plus a partial one."
+        }
+      ],
+      "accepted": [
+        "b",
+        "d"
+      ],
+      "explanation": "hi must be at least the answer whenever one exists; if check(hi) is false, print −1."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Después de d días, el viento te desplaza una cantidad que se puede calcular; puedes llegar al objetivo si y solo si la distancia Manhattan es ≤ d. Es monótono en d → búsqueda binaria (d hasta ~2e14).",
     "traps": [
       "Una cota superior demasiado chica; la respuesta puede pasar 1e9."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Desplazamiento del viento después de d días con las sumas prefijas de un ciclo (ciclos completos × total + un prefijo); se llega si la distancia Manhattan que queda es ≤ d",
+          "b": "BFS sobre (x, y, día mod n)",
+          "c": "Simular día por día, moviéndose hacia el destino",
+          "d": "Probar solo ciclos completos: d múltiplo de n"
+        },
+        "explanation": "El viento y los movimientos propios del barco se suman por separado. Así que aplica primero los d días de viento y después pregunta si d movimientos propios cubren la distancia Manhattan que queda. Más días nunca empeoran: siempre puedes quedarte quieto.",
+        "why": {
+          "b": "Las coordenadas llegan a 1e9.",
+          "c": "La respuesta puede ser de unos 2e14 días.",
+          "d": "La respuesta puede terminar en medio de un ciclo."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "1",
+          "b": "La distancia Manhattan del inicio al destino",
+          "c": "n"
+        },
+        "explanation": "El inicio y el destino son distintos, así que hace falta al menos un día.",
+        "why": {
+          "b": "Demasiado alto: un viento a favor suma un paso por día, así que puedes llegar en más o menos la mitad.",
+          "c": "Demasiado alto: puedes llegar antes de que el viento se repita."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "n",
+          "b": "1e18",
+          "c": "2e9",
+          "d": "3e14"
+        },
+        "explanation": "hi tiene que ser al menos la respuesta cuando existe; si check(hi) da falso, imprime −1.",
+        "why": {
+          "a": "Demasiado bajo: puede llevar muchos ciclos.",
+          "b": "Válido pero holgado: las posiciones quedan cerca de 1e18, todavía dentro de 64 bits.",
+          "c": "Demasiado bajo: un viento que casi siempre te empuja para atrás puede hacer que necesites muchos ciclos.",
+          "d": "Alcanza: si se puede llegar, cada ciclo completo antes de llegar achica (distancia que queda − días) en al menos 1, y eso empieza en como mucho 2e9. Así que como mucho 2e9 ciclos de n ≤ 1e5 días, más uno parcial."
+        }
+      }
+    }
   }
 }

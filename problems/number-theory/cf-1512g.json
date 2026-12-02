@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1512g",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Short Task",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1512/G",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1700"
+  },
+  "summary": "Let us denote by $d(n)$ the sum of all divisors of the number $n$, i.e. $d(n) = \\sum\\limits_{k | n} k$.\n\nFor example, $d(1) = 1$, $d(4) = 1+2+4=7$, $d(6) = 1+2+3+6=12$.\n\nFor a given number $c$, find the minimum $n$ such that $d(n) = c$.\n\nInput\n\nThe first line contains one integer $t$ ($1 \\le t \\le 10^4$). Then $t$ test cases follow.\n\nEach test case is characterized by one integer $c$ ($1 \\le c \\le 10^7$).\n\nOutput\n\nFor each test case, output:\n\n- \"-1\" if there is no such $n$ that $d(n) = c$;\n- $n$, otherwise.",
+  "constraints": {
+    "text": "t ≤ 1e4, c ≤ 1e7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.harmonic-loop",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.spf-sieve",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.trial-division",
+    "number-theory.floor-blocks"
+  ],
+  "explanation": "Precompute d(n) for every n ≤ 1e7 by adding each k to all its multiples (n log n). Then ans[d(n)] = the smallest n with that sum, for sums ≤ 1e7. Each query is a lookup.",
+  "traps": [
+    "d(n) ≥ n + 1 for n > 1, so only n < 1e7 matter, and sums above 1e7 can be skipped.",
+    "Searching per query (trial division of candidates) is far too slow for 1e4 queries."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Precalcula d(n) para cada n ≤ 1e7 sumando cada k a todos sus múltiplos (n log n). Después ans[d(n)] = el menor n con esa suma, para sumas ≤ 1e7. Cada consulta es una búsqueda en la tabla.",
+    "traps": [
+      "d(n) ≥ n + 1 para n > 1, así que solo importan los n < 1e7 y las sumas mayores a 1e7 se descartan.",
+      "Buscar en cada consulta (división de prueba de candidatos) es demasiado lento para 1e4 consultas."
+    ]
+  }
+}

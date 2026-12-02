@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-1679d",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Toss a Coin to Your Graph...",
@@ -52,12 +52,154 @@
     "k ≤ 1e18 but path lengths cap at n unless there's a cycle."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check that at least k vertices have a_i ≤ x",
+          "why": "They may not form a path, and a cycle lets you repeat vertices."
+        },
+        {
+          "id": "b",
+          "text": "Dijkstra minimizing the largest a_i on the path",
+          "why": "That finds cheap paths between vertices; it doesn't control how many moves you make."
+        },
+        {
+          "id": "c",
+          "text": "Keep the vertices with a_i ≤ x: a cycle means yes; otherwise toposort and check the longest path has ≥ k vertices"
+        },
+        {
+          "id": "d",
+          "text": "BFS from every vertex for k − 1 steps",
+          "why": "k is up to 1e18."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "A walk only through vertices ≤ x can be as long as you like if that subgraph has a cycle. Without one it's a DAG, and its longest path decides whether k vertices fit."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "min(a_i)"
+        },
+        {
+          "id": "b",
+          "text": "a_1",
+          "why": "Too high: the coin can start at any vertex."
+        },
+        {
+          "id": "c",
+          "text": "k",
+          "why": "k is a number of vertices, not a value: k can be 1e18."
+        },
+        {
+          "id": "d",
+          "text": "1",
+          "why": "Valid but loose: every a_i is at least 1."
+        }
+      ],
+      "accepted": [
+        "a",
+        "d"
+      ],
+      "explanation": "The walk visits at least one vertex, so the answer is at least the smallest a_i."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "max(a_i)",
+          "why": "If even max(a_i) fails, print −1."
+        },
+        {
+          "id": "b",
+          "text": "k",
+          "why": "k counts vertices: k = 1 with a = [1e9] gives 1e9."
+        },
+        {
+          "id": "c",
+          "text": "n",
+          "why": "Too low: values reach 1e9."
+        },
+        {
+          "id": "d",
+          "text": "1e9",
+          "why": "Valid but loose: the largest possible a_i."
+        }
+      ],
+      "accepted": [
+        "a",
+        "d"
+      ],
+      "explanation": "The answer is one of the a_i, so max(a_i) covers it. If check(max a_i) is false, no walk exists: print −1."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Búsqueda binaria sobre el valor máximo permitido; en el subgrafo de vértices permitidos, un ciclo o un camino más largo de DAG ≥ k lo hace factible.",
     "traps": [
       "k ≤ 1e18, pero los largos de camino se topan en n salvo que haya un ciclo."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Chequear que al menos k vértices tengan a_i ≤ x",
+          "b": "Dijkstra minimizando el mayor a_i del camino",
+          "c": "Quedarse con los vértices con a_i ≤ x: un ciclo significa que sí; si no, orden topológico y chequear que el camino más largo tenga ≥ k vértices",
+          "d": "BFS desde cada vértice durante k − 1 pasos"
+        },
+        "explanation": "Un recorrido solo por vértices ≤ x puede ser tan largo como quieras si ese subgrafo tiene un ciclo. Si no lo tiene es un DAG, y su camino más largo decide si entran k vértices.",
+        "why": {
+          "a": "Pueden no formar un camino, y un ciclo te deja repetir vértices.",
+          "b": "Eso encuentra caminos baratos entre vértices; no controla cuántos movimientos haces.",
+          "d": "k llega a 1e18."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "min(a_i)",
+          "b": "a_1",
+          "c": "k",
+          "d": "1"
+        },
+        "explanation": "El recorrido visita al menos un vértice, así que la respuesta es al menos el menor a_i.",
+        "why": {
+          "b": "Demasiado alto: la moneda puede empezar en cualquier vértice.",
+          "c": "k es una cantidad de vértices, no un valor: k puede ser 1e18.",
+          "d": "Válido pero holgado: cada a_i es al menos 1."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "max(a_i)",
+          "b": "k",
+          "c": "n",
+          "d": "1e9"
+        },
+        "explanation": "La respuesta es uno de los a_i, así que max(a_i) la cubre. Si check(max a_i) da falso, no hay recorrido: imprime −1.",
+        "why": {
+          "a": "Si incluso max(a_i) falla, imprime −1.",
+          "b": "k cuenta vértices: k = 1 con a = [1e9] da 1e9.",
+          "c": "Demasiado bajo: los valores llegan a 1e9.",
+          "d": "Válido pero holgado: el mayor a_i posible."
+        }
+      }
+    }
   }
 }

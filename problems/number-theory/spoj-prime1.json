@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-prime1",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Prime Generator",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/PRIME1/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "estimate",
+    "value": "M"
+  },
+  "summary": "For each test case you get two numbers $m$ and $n$. Print every prime $p$ with $m \\le p \\le n$, one per line, in increasing order. Leave an empty line between the outputs of two consecutive test cases.\n\nFor example, for $m = 10$ and $n = 20$ the primes are $11$, $13$, $17$ and $19$.\n\nInput\n\nThe first line has $t$, the number of test cases. Each of the next $t$ lines has $m$ and $n$.\n\nOutput\n\nFor each test case, the primes between $m$ and $n$, one per line, and an empty line after each test case.",
+  "constraints": {
+    "text": "t ≤ 10, 1 ≤ m ≤ n ≤ 1e9, n − m ≤ 1e5",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.segmented-sieve",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.sieve",
+    "number-theory.trial-division"
+  ],
+  "explanation": "n reaches 1e9, too far to sieve, but each window is only 1e5 long. Sieve the primes up to √n ≈ 31623 once, then for each window cross out their multiples inside [m, n].",
+  "traps": [
+    "1 is not prime: skip it when m = 1.",
+    "Start crossing out at max(p², the first multiple of p that is ≥ m), so p itself stays."
+  ],
+  "pairWith": [
+    "spoj-print"
+  ],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready.",
+  "deprecated": false,
+  "es": {
+    "explanation": "n llega a 1e9, demasiado lejos para cribar, pero cada ventana mide solo 1e5. Criba una vez los primos hasta √n ≈ 31623 y después, en cada ventana, tacha sus múltiplos dentro de [m, n].",
+    "traps": [
+      "1 no es primo: sáltalo cuando m = 1.",
+      "Empieza a tachar en max(p², el primer múltiplo de p que sea ≥ m), así p mismo queda."
+    ]
+  }
+}

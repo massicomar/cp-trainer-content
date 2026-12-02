@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-813e",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Army Creation",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/813/E",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2200"
+  },
+  "summary": "As you might remember from our previous rounds, Vova really likes computer games. Now he is playing a strategy game known as Rage of Empires.\n\nIn the game Vova can hire n different warriors; ith warrior has the type $a_{i}$. Vova wants to create a balanced army hiring some subset of warriors. An army is called balanced if for each type of warrior present in the game there are not more than k warriors of this type in the army. Of course, Vova wants his army to be as large as possible.\n\nTo make things more complicated, Vova has to consider q different plans of creating his army. ith plan allows him to hire only warriors whose numbers are not less than $l_{i}$ and not greater than $r_{i}$.\n\nHelp Vova to determine the largest size of a balanced army for each plan.\n\nBe aware that the plans are given in a modified way. See input section for details.\n\nInput\n\nThe first line contains two integers n and k (1 ≤ n, k ≤ 100000).\n\nThe second line contains n integers $a_{1}$, $a_{2}$, ... $a_{n}$ (1 ≤ $a_{i}$ ≤ 100000).\n\nThe third line contains one integer q (1 ≤ q ≤ 100000).\n\nThen q lines follow. ith line contains two numbers $x_{i}$ and $y_{i}$ which represent ith plan (1 ≤ $x_{i}$, $y_{i}$ ≤ n).\n\nYou have to keep track of the answer to the last plan (let's call it last). In the beginning last = 0. Then to restore values of $l_{i}$ and $r_{i}$ for the ith plan, you have to do the following:\n\n1. $l_{i}$ = (($x_{i}$ + last) mod n) + 1;\n2. $r_{i}$ = (($y_{i}$ + last) mod n) + 1;\n3. If $l_{i}$ > $r_{i}$, swap $l_{i}$ and $r_{i}$.\n\nOutput\n\nPrint q numbers. ith number must be equal to the maximum size of a balanced army when considering ith plan.",
+  "constraints": {
+    "text": "n, k, q ≤ 1e5, a_i ≤ 1e5, online (decoded with the last answer)",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.merge-sort-tree",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.persistent",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.mo",
+    "segtree.offline-sweep-bit"
+  ],
+  "explanation": "Let b_i be the position of the k-th earlier warrior of the same type as i (0 if there isn't one). Inside [l, r], warrior i is hired exactly when b_i < l. So the answer is how many i in [l, r] have b_i < l: a merge sort tree over b, online, O(log² n) per plan. (Or a persistent tree.)",
+  "traps": [
+    "Plans depend on the previous answer: no sorting them offline.",
+    "b_i uses the k-th previous occurrence of the type, not the previous one."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sorted list of the types a_i in its range",
+          "why": "Types don't tell you whether a warrior is past the limit of k."
+        },
+        {
+          "id": "b",
+          "text": "A count per type in its range",
+          "why": "Up to 1e5 types per node: too much memory, and too slow to merge."
+        },
+        {
+          "id": "c",
+          "text": "The number of different types in its range",
+          "why": "The limit is k per type, not 1."
+        },
+        {
+          "id": "d",
+          "text": "The sorted list of b_i (where the k-th earlier warrior of the same type is) for the positions in its range"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "Warrior i counts in [l, r] exactly when b_i < l. Each node keeps its b values sorted, so one binary search per node counts them."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Sea b_i la posición del k-ésimo guerrero anterior del mismo tipo que i (0 si no hay). Dentro de [l, r], el guerrero i entra exactamente cuando b_i < l. Así que la respuesta es cuántos i de [l, r] tienen b_i < l: un merge sort tree sobre b, online, O(log² n) por plan. (O un árbol persistente.)",
+    "traps": [
+      "Los planes dependen de la respuesta anterior: no se pueden ordenar offline.",
+      "b_i usa la k-ésima aparición anterior del tipo, no la anterior."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La lista ordenada de los tipos a_i de su rango",
+          "b": "Una cantidad por tipo en su rango",
+          "c": "La cantidad de tipos distintos de su rango",
+          "d": "La lista ordenada de b_i (dónde está el k-ésimo guerrero anterior del mismo tipo) para las posiciones de su rango"
+        },
+        "explanation": "El guerrero i cuenta en [l, r] exactamente cuando b_i < l. Cada nodo guarda sus valores b ordenados, así que una búsqueda binaria por nodo los cuenta.",
+        "why": {
+          "a": "Los tipos no dicen si un guerrero pasa el límite de k.",
+          "b": "Hasta 1e5 tipos por nodo: demasiada memoria, y demasiado lento para combinar.",
+          "c": "El límite es k por tipo, no 1."
+        }
+      }
+    }
+  }
+}

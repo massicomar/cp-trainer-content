@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "kattis-modulararithmetic",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Modular Arithmetic",
+  "source": "Kattis",
+  "url": "https://open.kattis.com/problems/modulararithmetic",
+  "license": {
+    "id": "cc-by-sa-3.0",
+    "author": "Per Austrin",
+    "contest": "KTH CSC Popup 2005"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "kattis",
+    "value": "2.3"
+  },
+  "summary": "Input\n\nThere are several test cases. Each test case begins with a line containing two integers $n, t$, where $1 \\leq n \\leq 10^{18}$, and $0 \\leq t \\leq 100$.\n\nThen follow $t$ operations to perform, each of the form $x\\ \\mbox{op}\\ y$. Here, $0 \\leq x, y < n$ are integers, and op is one of ’$+$’, ’$-$’, ’$*$’, ’$/$’, indicating an operation to perform. Division, $x / y$ is defined to be $xy^{-1}$.\n\nInput is terminated by a case where $n = 0$ and $t = 0$, which should not be processed.\n\nOutput\n\nFor each operation in each test case, output the result of performing the indicated operation modulo $n$. If the operations is not possible (e.g. because of division by zero), output $-1$.",
+  "constraints": {
+    "text": "n ≤ 1e18, t ≤ 100 operations per case, several cases",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.mod-inverse",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.ext-euclid",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.fast-pow",
+    "number-theory.crt"
+  ],
+  "explanation": "x / y is x·y⁻¹ mod n. n isn't necessarily prime, so get y⁻¹ with extended Euclid: it exists only when gcd(y, n) = 1, otherwise print −1.",
+  "traps": [
+    "n reaches 1e18, so x·y overflows 64 bits: multiply in 128 bits (or with a mulmod).",
+    "Fermat's y^(n−2) only gives the inverse when n is prime; here it often isn't."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "x / y es x·y⁻¹ mod n. n no tiene por qué ser primo, así que y⁻¹ sale de Euclides extendido: existe solo si gcd(y, n) = 1, y si no imprimes −1.",
+    "traps": [
+      "n llega a 1e18, así que x·y desborda 64 bits: multiplica en 128 bits (o con un mulmod).",
+      "y^(n−2) de Fermat solo da el inverso cuando n es primo; acá muchas veces no lo es."
+    ]
+  }
+}

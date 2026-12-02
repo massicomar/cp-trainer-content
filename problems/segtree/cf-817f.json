@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-817f",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "MEX Queries",
@@ -16,7 +16,7 @@
     "scale": "cf",
     "value": "2300"
   },
-  "summary": "You are given a set of integer numbers, initially it is empty. You should perform n queries.\n\nThere are three different types of queries:\n\n- 1 l r — Add all missing numbers from the interval [l, r]\n- 2 l r — Remove all present numbers from the interval [l, r]\n- 3 l r — Invert the interval [l, r] — add all missing and remove all present numbers from the interval [l, r]\n\nAfter each query you should output MEX of the set — the smallest positive (MEX ≥ 1) integer number which is not presented in the set.\n\nInput\n\nThe first line contains one integer number n (1 ≤ n ≤ 105).\n\nNext n lines contain three integer numbers t, l, r (1 ≤ t ≤ 3, 1 ≤ l ≤ r ≤ 1018) — type of the query, left and right bounds.\n\nOutput\n\nPrint MEX of the set after each query.",
+  "summary": "You are given a set of integer numbers, initially it is empty. You should perform n queries.\n\nThere are three different types of queries:\n\n- 1 l r — Add all missing numbers from the interval [l, r]\n- 2 l r — Remove all present numbers from the interval [l, r]\n- 3 l r — Invert the interval [l, r] — add all missing and remove all present numbers from the interval [l, r]\n\nAfter each query you should output MEX of the set — the smallest positive (MEX ≥ 1) integer number which is not presented in the set.\n\nInput\n\nThe first line contains one integer number n (1 ≤ n ≤ $10^{5}$).\n\nNext n lines contain three integer numbers t, l, r (1 ≤ t ≤ 3, 1 ≤ l ≤ r ≤ $10^{18}$) — type of the query, left and right bounds.\n\nOutput\n\nPrint MEX of the set after each query.",
   "constraints": {
     "text": "query endpoints up to 1e18",
     "verified": true
@@ -52,12 +52,105 @@
     "Forgetting to add r + 1 and 1 to the compressed coordinates."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many of its (compressed) points are in the set"
+        },
+        {
+          "id": "b",
+          "text": "The MEX of its range",
+          "why": "After a flip you'd need the smallest number that was in the set, which a MEX doesn't keep."
+        },
+        {
+          "id": "c",
+          "text": "The smallest number of the set in its range",
+          "why": "The MEX looks for the first missing number, not the first present one."
+        },
+        {
+          "id": "d",
+          "text": "A bitset of the numbers in the set",
+          "why": "Numbers reach 1e18."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "A count shows whether a range is full (count = number of points). The MEX is the first point not in the set: descend into the left child whenever it isn't full."
+    },
+    {
+      "key": "lazy-tag",
+      "kind": "lazy-tag",
+      "prompt": "What's the lazy tag, the pending update a node keeps for its children?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of: set all to 1, set all to 0, flip. A new set replaces whatever is pending; a flip turns a pending set into the other set, and two flips cancel."
+        },
+        {
+          "id": "b",
+          "text": "A value to set only (1 or 0)",
+          "why": "Type 3 queries flip, which isn't a set."
+        },
+        {
+          "id": "c",
+          "text": "A set value and a flip flag, applying the flip before the set when pushing down",
+          "why": "A flip that came after the set must happen after it: set to 1 then flip gives 0, not 1."
+        },
+        {
+          "id": "d",
+          "text": "A flip flag only",
+          "why": "Types 1 and 2 set values whatever they were."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "The three operations must compose into one tag: set after anything is that set; flip after a set is the opposite set; flip after flip is nothing."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Comprime los extremos (l, r + 1 y 1); asignación + inversión lazy; baja hasta el primer cero para el MEX.",
     "traps": [
       "Olvidarse de agregar r + 1 y 1 a las coordenadas comprimidas."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Cuántos de sus puntos (comprimidos) están en el conjunto",
+          "b": "El MEX de su rango",
+          "c": "El menor número del conjunto en su rango",
+          "d": "Un bitset de los números del conjunto"
+        },
+        "explanation": "Una cantidad muestra si un rango está lleno (cantidad = cantidad de puntos). El MEX es el primer punto que no está: baja al hijo izquierdo siempre que no esté lleno.",
+        "why": {
+          "b": "Después de una inversión necesitarías el menor número que estaba en el conjunto, y un MEX no lo guarda.",
+          "c": "El MEX busca el primer número que falta, no el primero que está.",
+          "d": "Los números llegan a 1e18."
+        }
+      },
+      "lazy-tag": {
+        "prompt": "¿Cuál es el lazy tag, la actualización pendiente que un nodo guarda para sus hijos?",
+        "options": {
+          "a": "Uno de: poner todo en 1, poner todo en 0, invertir. Un set nuevo reemplaza lo que esté pendiente; una inversión cambia un set pendiente por el otro, y dos inversiones se cancelan.",
+          "b": "Solo un valor para poner (1 o 0)",
+          "c": "Un valor de set y una marca de inversión, aplicando la inversión antes del set al bajar",
+          "d": "Solo una marca de inversión"
+        },
+        "explanation": "Las tres operaciones tienen que componerse en un tag: un set después de cualquier cosa es ese set; una inversión después de un set es el set contrario; inversión después de inversión es nada.",
+        "why": {
+          "b": "Las consultas de tipo 3 invierten, y eso no es un set.",
+          "c": "Una inversión que llegó después del set tiene que aplicarse después: poner en 1 y después invertir da 0, no 1.",
+          "d": "Los tipos 1 y 2 fijan los valores sin importar cuáles eran."
+        }
+      }
+    }
   }
 }

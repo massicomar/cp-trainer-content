@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-fact1",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Integer Factorization (20 digits)",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/FACT1/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "Each line of the input has one integer $N > 1$ with at most $20$ digits; a line with $0$ ends the input. For each $N$, print its prime factorization: the primes in increasing order, each written with its exponent as p^e, separated by spaces.\n\nFor example, $360$ is printed as 2^3 3^2 5^1.\n\nInput\n\nOne $N$ per line, ending with $0$.\n\nOutput\n\nFor each $N$, its factorization on one line.",
+  "constraints": {
+    "text": "N < 1e20",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.pollard-rho",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.trial-division",
+    "number-theory.spf-sieve"
+  ],
+  "explanation": "N has up to 20 digits, so √N reaches 1e10: too many divisions. Pollard's rho finds a factor in about N^(1/4) steps, Miller–Rabin says when a part is prime, and you recurse on the parts.",
+  "traps": [
+    "1e20 doesn't fit in 64 bits: you need 128-bit numbers, and multiplication mod N needs even more care.",
+    "Remove the small primes by trial division first; rho is slow on factors like 2 and 3."
+  ],
+  "pairWith": [
+    "spoj-fact2"
+  ],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready.",
+  "deprecated": false,
+  "es": {
+    "explanation": "N tiene hasta 20 dígitos, así que √N llega a 1e10: demasiadas divisiones. Pollard rho encuentra un factor en unos N^(1/4) pasos, Miller–Rabin dice cuándo una parte es prima, y repites sobre las partes.",
+    "traps": [
+      "1e20 no entra en 64 bits: necesitas números de 128 bits, y la multiplicación mod N necesita todavía más cuidado.",
+      "Saca primero los primos chicos con división de prueba; rho es lento con factores como 2 y 3."
+    ]
+  }
+}

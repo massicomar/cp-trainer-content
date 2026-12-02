@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-920f",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "SUM and REPLACE",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/920/F",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2000"
+  },
+  "summary": "Let D(x) be the number of positive divisors of a positive integer x. For example, D(2) = 2 (2 is divisible by 1 and 2), D(6) = 4 (6 is divisible by 1, 2, 3 and 6).\n\nYou are given an array a of n integers. You have to process two types of queries:\n\n1. REPLACE l r — for every $i \\in [l, r]$ replace $a_{i}$ with D($a_{i}$);\n2. SUM l r — calculate $\\sum_{i=l}^{r} a_i$.\n\nPrint the answer for each SUM query.\n\nInput\n\nThe first line contains two integers n and m (1 ≤ n, m ≤ 3·$10^{5}$) — the number of elements in the array and the number of queries to process, respectively.\n\nThe second line contains n integers $a_{1}$, $a_{2}$, ..., $a_{n}$ (1 ≤ $a_{i}$ ≤ $10^{6}$) — the elements of the array.\n\nThen m lines follow, each containing 3 integers $t_{i}$, $l_{i}$, $r_{i}$ denoting i-th query. If $t_{i}$ = 1, then i-th query is REPLACE $l_{i}$ $r_{i}$, otherwise it's SUM $l_{i}$ $r_{i}$ (1 ≤ $t_{i}$ ≤ 2, 1 ≤ $l_{i}$ ≤ $r_{i}$ ≤ n).\n\nThere is at least one SUM query.\n\nOutput\n\nFor each SUM query print the answer to it.",
+  "constraints": {
+    "text": "n, m ≤ 3e5, a_i ≤ 1e6",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.beats",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.fenwick",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.segtree-lazy",
+    "segtree.mo"
+  ],
+  "explanation": "D(1) = 1 and D(2) = 2, and every other value drops to 1 or 2 after a handful of REPLACEs (about 6 from 1e6). So a segment tree with sum and max skips any node whose max is ≤ 2 and walks down to the rest: each element changes only a few times. Precompute D with a sieve-like loop. (A BIT for sums plus a \"next element > 2\" pointer works too.)",
+  "traps": [
+    "There is no lazy tag for \"apply D\": D of a sum isn't the sum of D's.",
+    "Sums reach 3e5 · 1e6 = 3e11: use 64-bit integers."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum only",
+          "why": "SUM queries need sums."
+        },
+        {
+          "id": "b",
+          "text": "The sum and a lazy count of pending REPLACEs",
+          "why": "Applying D several times has no formula on a sum: the tag can't be applied to a node."
+        },
+        {
+          "id": "c",
+          "text": "The sum only",
+          "why": "Then you can't tell when a node is all 1s and 2s, and every REPLACE walks down to every leaf."
+        },
+        {
+          "id": "d",
+          "text": "The sum and the maximum of its range"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "The sum answers SUM; the max tells REPLACE when to stop: a node whose max is ≤ 2 never changes again."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "D(1) = 1 y D(2) = 2, y cualquier otro valor baja a 1 o 2 después de unos pocos REPLACE (unos 6 desde 1e6). Así que un segment tree con suma y máximo saltea cualquier nodo cuyo máximo sea ≤ 2 y baja a los demás: cada elemento cambia solo unas pocas veces. Precalcula D con un ciclo tipo criba. (Un BIT para las sumas más un puntero al \"siguiente elemento > 2\" también sirve.)",
+    "traps": [
+      "No hay lazy tag para \"aplicar D\": D de una suma no es la suma de los D.",
+      "Las sumas llegan a 3e5 · 1e6 = 3e11: usa enteros de 64 bits."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Solo el máximo",
+          "b": "La suma y una cantidad lazy de REPLACE pendientes",
+          "c": "Solo la suma",
+          "d": "La suma y el máximo de su rango"
+        },
+        "explanation": "La suma responde SUM; el máximo le dice a REPLACE cuándo parar: un nodo cuyo máximo es ≤ 2 nunca vuelve a cambiar.",
+        "why": {
+          "a": "Las consultas SUM necesitan sumas.",
+          "b": "Aplicar D varias veces no tiene fórmula sobre una suma: el tag no se puede aplicar a un nodo.",
+          "c": "Así no puedes saber cuándo un nodo es todo 1 y 2, y cada REPLACE baja hasta cada hoja."
+        }
+      }
+    }
+  }
+}

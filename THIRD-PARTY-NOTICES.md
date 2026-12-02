@@ -18,7 +18,9 @@ The app shows the same credit under every statement, without the problem's title
 
 | Problem | Author | Source | License |
 |---|---|---|---|
+| [Chinese Remainder Theorem (non-relatively prime moduli)](https://open.kattis.com/problems/generalchineseremainder) (`kattis-generalchineseremainder`) | Per Austrin | KTH CSC Popup 2005 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Convex Hull](https://open.kattis.com/problems/convexhull) (`kattis-convexhull`) | Per Austrin | KTH CSC Popup 2005 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Modular Arithmetic](https://open.kattis.com/problems/modulararithmetic) (`kattis-modulararithmetic`) | Per Austrin | KTH CSC Popup 2005 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Point in Polygon](https://open.kattis.com/problems/pointinpolygon) (`kattis-pointinpolygon`) | Per Austrin | KTH CSC Popup 2005 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Polygon Area](https://open.kattis.com/problems/polygonarea) (`kattis-polygonarea`) | Per Austrin | KTH CSC Popup 2005 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Robert Hood](https://open.kattis.com/problems/roberthood) (`kattis-roberthood`) | Daniel Espling | NCPC 2013 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |

@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1620",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Factory Machines",
@@ -44,12 +44,154 @@
     "The sum overflows 64-bit unless you cap it at t."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A priority queue that gives each next product to the machine that finishes first",
+          "why": "Right answer, but t is up to 1e9 pops."
+        },
+        {
+          "id": "b",
+          "text": "Simulate second by second",
+          "why": "The answer can be about 1e18 seconds."
+        },
+        {
+          "id": "c",
+          "text": "Products by time T: Σ ⌊T / k_i⌋ (stop once it reaches t); check ≥ t"
+        },
+        {
+          "id": "d",
+          "text": "Σ T · k_i ≥ t",
+          "why": "A machine makes T / k_i products by time T, not T · k_i."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "Machine i finishes ⌊T / k_i⌋ products by time T, and the total only grows with T."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "max(k_i)",
+          "why": "Too high: k = [1, 100] with t = 1 takes 1; the slow machine needn't work."
+        },
+        {
+          "id": "b",
+          "text": "min(k_i)",
+          "why": "Tighter, also valid: the first product takes at least that long."
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "t",
+          "why": "Too high: k = [1, 1] with t = 4 takes 2."
+        }
+      ],
+      "accepted": [
+        "b",
+        "c"
+      ],
+      "explanation": "Any product takes at least one second, so the answer is at least 1 (in fact at least min(k_i))."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "min(k_i) · t",
+          "why": "The fastest machine alone is enough by then. It's at most 1e18, and with it Σ ⌊T / k_i⌋ stays below 2e14."
+        },
+        {
+          "id": "b",
+          "text": "Σ k_i",
+          "why": "Too low: k = [1] with t = 10 takes 10."
+        },
+        {
+          "id": "c",
+          "text": "t",
+          "why": "Too low: k = [5] with t = 2 takes 10."
+        },
+        {
+          "id": "d",
+          "text": "max(k_i) · t",
+          "why": "Valid but loose (still ≤ 1e18). Then Σ ⌊T / k_i⌋ can overflow at big midpoints: stop summing once it reaches t."
+        }
+      ],
+      "accepted": [
+        "a",
+        "d"
+      ],
+      "explanation": "If only the fastest machine worked, it would finish t products by min(k_i) · t. More machines can only help."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Los productos hechos hasta el tiempo T son Σ⌊T/k_i⌋, monótono en T: búsqueda binaria sobre el tiempo mínimo (hasta 1e18).",
     "traps": [
       "La suma desborda 64 bits salvo que la topes en t."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Una cola de prioridad que le da cada producto siguiente a la máquina que termina primero",
+          "b": "Simular segundo a segundo",
+          "c": "Productos en el tiempo T: Σ ⌊T / k_i⌋ (cortar cuando llega a t); chequear ≥ t",
+          "d": "Σ T · k_i ≥ t"
+        },
+        "explanation": "La máquina i termina ⌊T / k_i⌋ productos en el tiempo T, y el total solo crece con T.",
+        "why": {
+          "a": "Da bien, pero t llega a 1e9 extracciones.",
+          "b": "La respuesta puede ser de unos 1e18 segundos.",
+          "d": "Una máquina hace T / k_i productos en el tiempo T, no T · k_i."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "max(k_i)",
+          "b": "min(k_i)",
+          "c": "1",
+          "d": "t"
+        },
+        "explanation": "Cualquier producto tarda al menos un segundo, así que la respuesta es al menos 1 (de hecho al menos min(k_i)).",
+        "why": {
+          "a": "Demasiado alto: k = [1, 100] con t = 1 tarda 1; la máquina lenta no tiene que trabajar.",
+          "b": "Más ajustado, también válido: el primer producto tarda al menos eso.",
+          "d": "Demasiado alto: k = [1, 1] con t = 4 tarda 2."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "min(k_i) · t",
+          "b": "Σ k_i",
+          "c": "t",
+          "d": "max(k_i) · t"
+        },
+        "explanation": "Si solo trabajara la máquina más rápida, terminaría t productos en min(k_i) · t. Más máquinas solo pueden ayudar.",
+        "why": {
+          "a": "La máquina más rápida sola alcanza para entonces. Es como mucho 1e18, y con eso Σ ⌊T / k_i⌋ queda debajo de 2e14.",
+          "b": "Demasiado bajo: k = [1] con t = 10 tarda 10.",
+          "c": "Demasiado bajo: k = [5] con t = 2 tarda 10.",
+          "d": "Válido pero holgado (sigue siendo ≤ 1e18). Así Σ ⌊T / k_i⌋ se puede desbordar en puntos medios grandes: corta la suma cuando llega a t."
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-1660",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Subarray Sums I",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/1660",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "Given an array of $n$ positive integers, your task is to count the number of subarrays having sum $x$.\n\nInput\n\nThe first input line has two integers $n$ and $x$: the size of the array and the target sum $x$.\n\nThe next line has $n$ integers $a_1,a_2,\\dots,a_n$: the contents of the array.\n\nOutput\n\nPrint one integer: the required number of subarrays.",
+  "constraints": {
+    "text": "n ≤ 2e5, x, a_i ≤ 1e9 (all positive)",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      },
+      {
+        "id": "segtree",
+        "role": "accepted"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.two-pointers",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.prefix-sums",
+        "role": "accepted"
+      },
+      {
+        "id": "bsearch-dnc.sorted-array",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "dp.linear",
+    "bsearch-dnc.on-answer"
+  ],
+  "explanation": "All values are positive, so moving the right end only grows the sum and moving the left end only shrinks it: a sliding window counts the subarrays with sum x in O(n). (Prefix sums are strictly increasing too, so a binary search or a hash map of prefix sums also works.)",
+  "traps": [
+    "The window only works because the values are positive; with negatives (Subarray Sums II) use prefix sums and a map.",
+    "Sums reach 2e14: use 64-bit integers."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Todos los valores son positivos, así que mover el extremo derecho solo agranda la suma y mover el izquierdo solo la achica: una ventana deslizante cuenta los subarreglos con suma x en O(n). (Las sumas prefijas también son estrictamente crecientes, así que una búsqueda binaria o un mapa de sumas prefijas también sirve.)",
+    "traps": [
+      "La ventana solo funciona porque los valores son positivos; con negativos (Subarray Sums II) usa sumas prefijas y un mapa.",
+      "Las sumas llegan a 2e14: usa enteros de 64 bits."
+    ]
+  }
+}

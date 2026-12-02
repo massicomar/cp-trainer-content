@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1651",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Range Update Queries",
@@ -19,7 +19,7 @@
   "summary": "Given an array of $n$ integers, your task is to process $q$ queries of the following types:\n\n1. increase each value in range $[a,b]$ by $u$\n2. what is the value at position $k$?\n\nInput\n\nThe first input line has two integers $n$ and $q$: the number of values and queries.\n\nThe second line has $n$ integers $x_1,x_2,\\dots,x_n$: the array values.\n\nFinally, there are $q$ lines describing the queries. The format of each line is either \"$1$ $a$ $b$ $u$\" or \"$2$ $k$\".\n\nOutput\n\nPrint the result of each query of type 2.",
   "constraints": {
     "text": "n, q ≤ 2e5, range add + point query",
-    "verified": false
+    "verified": true
   },
   "answers": {
     "subjects": [
@@ -45,10 +45,60 @@
   ],
   "explanation": "Range add with only point reads: a BIT over the difference array — no lazy propagation needed.",
   "traps": [],
-  "pairWith": [],
-  "extraLayers": [],
+  "pairWith": [
+    "spoj-updateit"
+  ],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sums of the difference array d (d[a] += u, d[b + 1] −= u), so the value at k is the prefix sum of d up to k"
+        },
+        {
+          "id": "b",
+          "text": "The sum of the values of its range",
+          "why": "Then a range add needs lazy propagation; point reads only need the difference array."
+        },
+        {
+          "id": "c",
+          "text": "The current value of each element",
+          "why": "A range update would touch every element of the range."
+        },
+        {
+          "id": "d",
+          "text": "The number of updates covering it",
+          "why": "Updates add different u: you need their sum."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "A range add is two point changes in the difference array, and a point value is a prefix sum of it: exactly what a BIT does."
+    }
+  ],
   "deprecated": false,
   "es": {
-    "explanation": "Suma en rango con lecturas solo puntuales: un BIT sobre el arreglo de diferencias, sin necesidad de lazy propagation."
+    "explanation": "Suma en rango con lecturas solo puntuales: un BIT sobre el arreglo de diferencias, sin necesidad de lazy propagation.",
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "Sumas del arreglo de diferencias d (d[a] += u, d[b + 1] −= u), así el valor en k es la suma prefija de d hasta k",
+          "b": "La suma de los valores de su rango",
+          "c": "El valor actual de cada elemento",
+          "d": "La cantidad de actualizaciones que lo cubren"
+        },
+        "explanation": "Una suma en rango son dos cambios puntuales en el arreglo de diferencias, y el valor de un punto es una suma prefija de él: justo lo que hace un BIT.",
+        "why": {
+          "b": "Así una suma en rango necesita propagación lazy; leer un punto solo necesita el arreglo de diferencias.",
+          "c": "Una actualización en rango tocaría cada elemento del rango.",
+          "d": "Las actualizaciones suman u distintos: necesitas su suma."
+        }
+      }
+    }
   }
 }

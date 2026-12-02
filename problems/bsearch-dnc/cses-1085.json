@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1085",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Array Division",
@@ -44,12 +44,159 @@
     "The lower bound must be max(x_i)."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Greedy: start a new subarray whenever adding the next value would go over S; check it uses ≤ k subarrays"
+        },
+        {
+          "id": "b",
+          "text": "A DP over (position, subarrays used)",
+          "why": "n·k is up to 4e10 states, and a cap S makes the greedy exact anyway."
+        },
+        {
+          "id": "c",
+          "text": "Prefix sums and two pointers to find k parts with equal sums",
+          "why": "The parts don't need equal sums; the question is whether each one fits under S."
+        },
+        {
+          "id": "d",
+          "text": "Sort the values and deal them round-robin into k groups",
+          "why": "Subarrays must be contiguous: sorting breaks that."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "Filling each subarray as much as possible before cutting never uses more cuts than any other split. So the greedy count tells whether S is enough."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Σ x_i",
+          "why": "Too high: that's the answer for k = 1 only."
+        },
+        {
+          "id": "b",
+          "text": "max(max x_i, ⌈Σ x_i / k⌉)",
+          "why": "Tighter, also valid: some subarray has at least the average sum."
+        },
+        {
+          "id": "c",
+          "text": "min(x_i)",
+          "why": "Below max(x_i) the simple greedy breaks: for [1, 5], k = 2, S = 3 it puts 5 alone and says yes. Start at max(x_i) or make the check reject x_i > S."
+        },
+        {
+          "id": "d",
+          "text": "max(x_i)"
+        }
+      ],
+      "accepted": [
+        "b",
+        "d"
+      ],
+      "explanation": "The subarray holding the biggest element sums to at least max(x_i). Starting there also keeps the greedy check honest: no single value is ever bigger than S."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Σ x_i in a 32-bit int",
+          "why": "The sum reaches 2e14 and overflows."
+        },
+        {
+          "id": "b",
+          "text": "Σ x_i"
+        },
+        {
+          "id": "c",
+          "text": "max(x_i)",
+          "why": "Too low: [5, 1, 1] with k = 1 needs 7."
+        },
+        {
+          "id": "d",
+          "text": "2e14",
+          "why": "Valid but loose: n · max x_i. Use 64-bit."
+        },
+        {
+          "id": "e",
+          "text": "Σ x_i / k",
+          "why": "Too low: [5, 1, 1] with k = 2 gives 5, not 3.5."
+        }
+      ],
+      "accepted": [
+        "b",
+        "d"
+      ],
+      "explanation": "With S = Σ x_i everything fits in one subarray, and splitting it further never raises the maximum."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Minimizar la máxima suma de una parte: búsqueda binaria sobre el tope S, y chequeo con cortes greedy.",
     "traps": [
       "La cota inferior tiene que ser max(x_i)."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Greedy: empezar un subarreglo nuevo cada vez que sumar el siguiente valor pasaría de S; chequear que use ≤ k subarreglos",
+          "b": "Una DP sobre (posición, subarreglos usados)",
+          "c": "Sumas prefijas y dos punteros para encontrar k partes de igual suma",
+          "d": "Ordenar los valores y repartirlos en ronda en k grupos"
+        },
+        "explanation": "Llenar cada subarreglo lo más posible antes de cortar nunca usa más cortes que otra división. Así que la cuenta del greedy dice si S alcanza.",
+        "why": {
+          "b": "n·k llega a 4e10 estados, y con un tope S el greedy ya es exacto.",
+          "c": "Las partes no necesitan sumas iguales; la pregunta es si cada una entra debajo de S.",
+          "d": "Los subarreglos tienen que ser contiguos: ordenar lo rompe."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "Σ x_i",
+          "b": "max(max x_i, ⌈Σ x_i / k⌉)",
+          "c": "min(x_i)",
+          "d": "max(x_i)"
+        },
+        "explanation": "El subarreglo que tiene el elemento más grande suma al menos max(x_i). Empezar ahí también mantiene correcto el greedy: ningún valor solo es mayor que S.",
+        "why": {
+          "a": "Demasiado alto: esa es la respuesta solo para k = 1.",
+          "b": "Más ajustado, también válido: algún subarreglo tiene al menos la suma promedio.",
+          "c": "Debajo de max(x_i) el greedy simple se rompe: para [1, 5], k = 2, S = 3 deja el 5 solo y dice que sí. Empieza en max(x_i) o haz que el chequeo rechace x_i > S."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "Σ x_i en un int de 32 bits",
+          "b": "Σ x_i",
+          "c": "max(x_i)",
+          "d": "2e14",
+          "e": "Σ x_i / k"
+        },
+        "explanation": "Con S = Σ x_i todo entra en un solo subarreglo, y partirlo más nunca sube el máximo.",
+        "why": {
+          "a": "La suma llega a 2e14 y se desborda.",
+          "c": "Demasiado bajo: [5, 1, 1] con k = 1 necesita 7.",
+          "d": "Válido pero holgado: n · max x_i. Usa 64 bits.",
+          "e": "Demasiado bajo: [5, 1, 1] con k = 2 da 5, no 3.5."
+        }
+      }
+    }
   }
 }

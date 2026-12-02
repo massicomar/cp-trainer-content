@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1430e",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "String Reversal",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1430/E",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1900"
+  },
+  "summary": "You are given a string $s$. You have to reverse it — that is, the first letter should become equal to the last letter before the reversal, the second letter should become equal to the second-to-last letter before the reversal — and so on. For example, if your goal is to reverse the string \"abddea\", you should get the string \"aeddba\". To accomplish your goal, you can swap the neighboring elements of the string.\n\nYour task is to calculate the minimum number of swaps you have to perform to reverse the given string.\n\nInput\n\nThe first line contains one integer $n$ ($2 \\le n \\le 200\\,000$) — the length of $s$.\n\nThe second line contains $s$ — a string consisting of $n$ lowercase Latin letters.\n\nOutput\n\nPrint one integer — the minimum number of swaps of neighboring elements you have to perform to reverse the string.",
+  "constraints": {
+    "text": "n ≤ 2e5, lowercase letters",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      },
+      {
+        "id": "segtree",
+        "role": "accepted"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.merge-sort-inversions",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.fenwick",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "bsearch-dnc.two-pointers",
+    "dp.lcs-edit"
+  ],
+  "explanation": "Send the j-th occurrence of each letter in s to the position of its j-th occurrence in the reversed string; keeping equal letters in order never costs extra. The minimum number of adjacent swaps is the number of inversions of that permutation: merge sort or a BIT, O(n log n).",
+  "traps": [
+    "Equal letters must keep their relative order (j-th to j-th); any other matching adds swaps.",
+    "The answer can reach about 2e10: use 64-bit integers."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Manda la j-ésima aparición de cada letra en s a la posición de su j-ésima aparición en el string invertido; mantener las letras iguales en orden nunca cuesta de más. La mínima cantidad de swaps adyacentes es la cantidad de inversiones de esa permutación: merge sort o un BIT, O(n log n).",
+    "traps": [
+      "Las letras iguales tienen que mantener su orden relativo (j-ésima con j-ésima); cualquier otro emparejamiento suma swaps.",
+      "La respuesta puede llegar a unos 2e10: usa enteros de 64 bits."
+    ]
+  }
+}

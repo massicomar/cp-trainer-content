@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-935d",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Fafa and Ancient Alphabet",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/935/D",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1900"
+  },
+  "summary": "Ancient Egyptians are known to have used a large set of symbols $\\Sigma$ to write on the walls of the temples. Fafa and Fifa went to one of the temples and found two non-empty words $S_{1}$ and $S_{2}$ of equal lengths on the wall of temple written one below the other. Since this temple is very ancient, some symbols from the words were erased. The symbols in the set $\\Sigma$ have equal probability for being in the position of any erased symbol.\n\nFifa challenged Fafa to calculate the probability that $S_{1}$ is lexicographically greater than $S_{2}$. Can you help Fafa with this task?\n\nYou know that $|\\Sigma| = m$, i. e. there were m distinct characters in Egyptians' alphabet, in this problem these characters are denoted by integers from 1 to m in alphabet order. A word x is lexicographically greater than a word y of the same length, if the words are same up to some position, and then the word x has a larger character, than the word y.\n\nWe can prove that the probability equals to some fraction $P / Q$, where P and Q are coprime integers, and $Q \\not\\equiv 0 \\pmod{10^9+7}$. Print as the answer the value $R = P \\cdot Q^{-1} \\bmod (10^9+7)$, i. e. such a non-negative integer less than $10^{9}$ + 7, such that $R \\cdot Q \\equiv P \\pmod{10^9+7}$, where $a \\equiv b \\pmod{m}$ means that a and b give the same remainders when divided by m.\n\nInput\n\nThe first line contains two integers n and m (1 ≤ n, m ≤ $10^{5}$) — the length of each of the two words and the size of the alphabet $\\Sigma$, respectively.\n\nThe second line contains n integers $a_{1}$, $a_{2}$, ..., $a_{n}$ (0 ≤ $a_{i}$ ≤ m) — the symbols of $S_{1}$. If $a_{i}$ = 0, then the symbol at position i was erased.\n\nThe third line contains n integers representing $S_{2}$ with the same format as $S_{1}$.\n\nOutput\n\nPrint the value $R$, where P and Q are coprime and $P/Q$ is the answer to the problem.",
+  "constraints": {
+    "text": "n, m ≤ 1e5, answer mod 1e9+7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.mod-inverse",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.binomial-mod",
+    "dp.probability"
+  ],
+  "explanation": "Scan the positions left to right keeping P(equal so far). At each position add P(equal so far)·P(S1 > S2 here), then multiply P(equal so far) by P(equal here). With erased symbols those are counts over m or m², so every division is a multiplication by the inverse of m (or 2m).",
+  "traps": [
+    "Stop once both symbols are fixed and different.",
+    "Both erased: P(S1 > S2 here) is (m − 1)/(2m), not 1/2."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Recorre las posiciones de izquierda a derecha guardando P(iguales hasta acá). En cada posición suma P(iguales hasta acá)·P(S1 > S2 acá) y después multiplica P(iguales hasta acá) por P(iguales acá). Con símbolos borrados son cantidades sobre m o m², así que cada división es una multiplicación por el inverso de m (o de 2m).",
+    "traps": [
+      "Corta cuando los dos símbolos están fijos y son distintos.",
+      "Los dos borrados: P(S1 > S2 acá) es (m − 1)/(2m), no 1/2."
+    ]
+  }
+}

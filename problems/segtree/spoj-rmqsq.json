@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-rmqsq",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Range Minimum Query",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/RMQSQ/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "You are given an array of $N$ integers, numbered from $0$. Answer $Q$ questions: each gives two positions $i \\le j$, and you print the smallest value among positions $i$ to $j$, both included.\n\nFor example, in the array $[5, 2, 7, 1, 8]$ the question $i = 0$, $j = 2$ has answer $2$.\n\nInput\n\nThe first line has $N$. The second line has the $N$ values. The third line has $Q$, and each of the next $Q$ lines has $i$ and $j$.\n\nOutput\n\nFor each question, the smallest value in the range on its own line.",
+  "constraints": {
+    "text": "N ≤ 1e5, Q ≤ 1e4, 0 ≤ i ≤ j < N",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.sparse-table",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.segtree-point",
+        "role": "overkill"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.prefix-sums",
+    "segtree.fenwick"
+  ],
+  "explanation": "The array never changes and min is idempotent (overlapping ranges don't hurt), so a sparse table answers each question in O(1) after O(N log N) preprocessing: min of the two power-of-two blocks that cover [i, j].",
+  "traps": [
+    "Prefix minimums can't answer a range: min has no inverse to subtract the part before i.",
+    "Positions start at 0."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready. The limits were written from memory.",
+  "deprecated": false,
+  "es": {
+    "explanation": "El arreglo nunca cambia y min es idempotente (los rangos que se solapan no molestan), así que una sparse table responde cada pregunta en O(1) después de un preproceso O(N log N): el mínimo de los dos bloques de potencia de dos que cubren [i, j].",
+    "traps": [
+      "Los mínimos prefijos no responden un rango: min no tiene inverso para restar la parte antes de i.",
+      "Las posiciones empiezan en 0."
+    ]
+  }
+}

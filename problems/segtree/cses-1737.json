@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-1737",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Range Queries and Copies",
@@ -44,12 +44,60 @@
     "Copying the array per query is O(n·q)."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sum of its range in every version, as a list",
+          "why": "A copy would extend every list: O(n) per copy."
+        },
+        {
+          "id": "b",
+          "text": "One full copy of the array per version",
+          "why": "Up to 2e5 copies of 2e5 values."
+        },
+        {
+          "id": "c",
+          "text": "The difference from the previous version",
+          "why": "A query on an old version would need all its ancestors."
+        },
+        {
+          "id": "d",
+          "text": "The sum of its range in one version of the array; versions share the nodes that didn't change"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "An update rebuilds only the O(log n) nodes on one path and points to the old nodes for the rest. A copy is just another root pointer."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "“Hacer una copia del arreglo k” → segment tree persistente: cada actualización crea O(log n) nodos nuevos y cada copia es un puntero a una raíz.",
     "traps": [
       "Copiar el arreglo en cada consulta es O(n·q)."
-    ]
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La suma de su rango en cada versión, como lista",
+          "b": "Una copia completa del arreglo por versión",
+          "c": "La diferencia con la versión anterior",
+          "d": "La suma de su rango en una versión del arreglo; las versiones comparten los nodos que no cambiaron"
+        },
+        "explanation": "Una actualización rearma solo los O(log n) nodos de un camino y apunta a los nodos viejos para el resto. Una copia es solo otro puntero a una raíz.",
+        "why": {
+          "a": "Una copia extendería cada lista: O(n) por copia.",
+          "b": "Hasta 2e5 copias de 2e5 valores.",
+          "c": "Una consulta sobre una versión vieja necesitaría todos sus antecesores."
+        }
+      }
+    }
   }
 }

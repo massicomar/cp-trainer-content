@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1750d",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Count GCD",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1750/D",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1800"
+  },
+  "summary": "You are given two integers $n$ and $m$ and an array $a$ of $n$ integers. For each $1 \\le i \\le n$ it holds that $1 \\le a_i \\le m$.\n\nYour task is to count the number of different arrays $b$ of length $n$ such that:\n\n- $1 \\le b_i \\le m$ for each $1 \\le i \\le n$, and\n- $\\gcd(b_1,b_2,b_3,...,b_i) = a_i$ for each $1 \\le i \\le n$.\n\nHere $\\gcd(a_1,a_2,\\dots,a_i)$ denotes the greatest common divisor (GCD) of integers $a_1,a_2,\\ldots,a_i$.\n\nSince this number can be too large, print it modulo $998\\,244\\,353$.\n\nInput\n\nEach test consist of multiple test cases. The first line contains a single integer $t$ ($1 \\le t \\le 100$) — the number of test cases. The description of test cases follows.\n\nThe first line of each test case contains two integers $n$ and $m$ ($1 \\le n \\le 2 \\cdot 10^5$, $1 \\le m \\le 10^9$) — the length of the array $a$ and the maximum possible value of the element.\n\nThe second line of each test case contains $n$ integers $a_1, a_2, \\ldots, a_n$ ($1 \\le a_i \\le m$) — the elements of the array $a$.\n\nIt is guaranteed that the sum of $n$ across all test cases doesn't exceed $2 \\cdot 10^5$.\n\nOutput\n\nFor each test case, print a single integer — the number of different arrays satisfying the conditions above. Since this number can be large, print it modulo $998\\,244\\,353$.",
+  "constraints": {
+    "text": "t ≤ 100, n ≤ 2e5 (Σ n ≤ 2e5), m ≤ 1e9, answer mod 998244353",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.inclusion-exclusion",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.mobius",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.sieve",
+    "number-theory.totient"
+  ],
+  "explanation": "a_i must divide a_{i−1}, or the answer is 0. Then b_i = a_i·t with t ≤ m / a_i and gcd(a_{i−1}/a_i, t) = 1. a_{i−1}/a_i has at most 9 distinct primes, so inclusion–exclusion over their subsets (2^9) counts those t. Multiply the counts.",
+  "traps": [
+    "Factor a_1 once by trial division (√1e9) and reuse its primes: every later quotient divides a_1.",
+    "If some a_i doesn't divide a_{i−1}, print 0."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "a_i tiene que dividir a a_{i−1}, o la respuesta es 0. Después b_i = a_i·t con t ≤ m / a_i y gcd(a_{i−1}/a_i, t) = 1. a_{i−1}/a_i tiene como mucho 9 primos distintos, así que inclusión–exclusión sobre sus subconjuntos (2^9) cuenta esos t. Multiplica las cantidades.",
+    "traps": [
+      "Factoriza a_1 una vez con división de prueba (√1e9) y reutiliza sus primos: cada cociente posterior divide a a_1.",
+      "Si algún a_i no divide a a_{i−1}, imprime 0."
+    ]
+  }
+}

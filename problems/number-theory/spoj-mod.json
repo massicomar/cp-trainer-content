@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-mod",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Power Modulo Inverted",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/MOD/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "For each test case you get three numbers $x$, $z$ and $k$. Find the smallest non-negative integer $y$ such that $x^y \\equiv z \\pmod{k}$, or say that there is none.\n\nFor example, for $x = 2$, $z = 3$ and $k = 5$ the answer is $y = 3$, since $2^3 = 8$ leaves remainder $3$ when divided by $5$.\n\nInput\n\nOne test case per line, with $x$, $z$ and $k$; a line with three zeros ends the input.\n\nOutput\n\nFor each test case, $y$, or No Solution if there is none.",
+  "constraints": {
+    "text": "x, z, k ≤ 1e9",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.discrete-log",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.fast-pow",
+    "number-theory.mod-inverse"
+  ],
+  "explanation": "The smallest y with x^y ≡ z (mod k) is a discrete logarithm. Baby-step giant-step finds it in O(√k). k needn't be prime and x may share factors with k, so first divide out gcd(x, k) step by step (the extended version of BSGS).",
+  "traps": [
+    "Try the small y (say y < 30) by brute force before reducing by the gcd.",
+    "The product of two values below 1e9 overflows 32 bits: multiply in 64 bits."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready.",
+  "deprecated": false,
+  "es": {
+    "explanation": "El menor y con x^y ≡ z (mod k) es un logaritmo discreto. Baby-step giant-step lo encuentra en O(√k). k no tiene por qué ser primo y x puede compartir factores con k, así que primero sacas gcd(x, k) paso a paso (la versión extendida de BSGS).",
+    "traps": [
+      "Prueba los y chicos (por ejemplo y < 30) por fuerza bruta antes de reducir por el gcd.",
+      "El producto de dos valores menores a 1e9 desborda 32 bits: multiplica en 64 bits."
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-2182",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Divisor Analysis",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/2182",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "Given an integer, your task is to find the number, sum and product of its divisors. As an example, let us consider the number $12$:\n\n- the number of divisors is $6$ (they are $1$, $2$, $3$, $4$, $6$, $12$)\n- the sum of divisors is $1+2+3+4+6+12=28$\n- the product of divisors is $1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 6 \\cdot 12 = 1728$\n\nSince the input number may be large, it is given as a prime factorization.\n\nInput\n\nThe first line has an integer $n$: the number of parts in the prime factorization.\n\nAfter this, there are $n$ lines that describe the factorization. Each line has two numbers $x$ and $k$ where $x$ is a prime and $k$ is its power.\n\nOutput\n\nPrint three integers modulo $10^9+7$: the number, sum and product of the divisors.",
+  "constraints": {
+    "text": "n ≤ 1e5 primes x ≤ 1e6 (distinct), powers k ≤ 1e9, answers mod 1e9+7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.divisor-functions",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.harmonic-loop",
+    "number-theory.floor-blocks"
+  ],
+  "explanation": "With N = Π x_i^k_i: the count of divisors is Π (k_i + 1); the sum is Π (x_i^(k_i + 1) − 1)/(x_i − 1); the product is N^(count/2). Build the product one prime at a time: P ← P^(k+1) · (x^(k(k+1)/2))^(count so far), keeping exponents mod 1e9+6.",
+  "traps": [
+    "Exponents live mod 1e9+6 (Fermat), not mod 1e9+7.",
+    "You can't halve the count modulo 1e9+6 (it's even); build the product incrementally instead."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Con N = Π x_i^k_i: la cantidad de divisores es Π (k_i + 1); la suma es Π (x_i^(k_i + 1) − 1)/(x_i − 1); el producto es N^(cantidad/2). Arma el producto de a un primo: P ← P^(k+1) · (x^(k(k+1)/2))^(cantidad hasta ahora), con los exponentes mod 1e9+6.",
+    "traps": [
+      "Los exponentes van mod 1e9+6 (Fermat), no mod 1e9+7.",
+      "No puedes dividir la cantidad por 2 módulo 1e9+6 (es par); arma el producto de forma incremental."
+    ]
+  }
+}

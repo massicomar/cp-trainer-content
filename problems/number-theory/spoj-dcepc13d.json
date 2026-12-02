@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-dcepc13d",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "The Ultimate Riddle",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/DCEPC13D/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "For each test case you get three numbers $N$, $R$ and $M$. Print $\\binom{N}{R} \\bmod M$, the number of ways to choose $R$ items out of $N$, modulo $M$.\n\n$M$ is square-free (no prime divides it twice) and every prime factor of $M$ is less than $50$. $N$ and $R$ can be far too large for a table of factorials.\n\nFor example, for $N = 5$, $R = 2$ and $M = 6$ the answer is $10 \\bmod 6 = 4$.\n\nInput\n\nThe first line has $T$, the number of test cases. Each of the next $T$ lines has $N$, $R$ and $M$.\n\nOutput\n\nFor each test case, $\\binom{N}{R} \\bmod M$ on its own line.",
+  "constraints": {
+    "text": "M square-free, prime factors of M < 50",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.lucas",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.binomial-mod",
+    "number-theory.mod-inverse"
+  ],
+  "explanation": "M isn't prime, but it's square-free with small primes. For each prime p dividing M, compute C(N, R) mod p with Lucas' theorem (the base-p digits of N and R, small binomials from a p × p table), then combine the remainders with CRT.",
+  "traps": [
+    "Factorials and inverses mod M don't work: M isn't prime and N is huge.",
+    "Every p is below 50, so precompute C(a, b) mod p for all a, b < p."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready. The limits on T, N and R are missing from constraints: copy them from the page.",
+  "deprecated": false,
+  "es": {
+    "explanation": "M no es primo, pero no tiene cuadrados y sus primos son chicos. Para cada primo p que divide a M, calcula C(N, R) mod p con el teorema de Lucas (los dígitos de N y R en base p, binomiales chicos de una tabla p × p), y después combina los restos con CRT.",
+    "traps": [
+      "Factoriales e inversos mod M no sirven: M no es primo y N es enorme.",
+      "Cada p es menor que 50, así que precalcula C(a, b) mod p para todos los a, b < p."
+    ]
+  }
+}

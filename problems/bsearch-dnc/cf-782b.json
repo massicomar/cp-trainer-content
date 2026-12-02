@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cf-782b",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "The Meeting Place Cannot Be Changed",
@@ -16,7 +16,7 @@
     "scale": "cf",
     "value": "1600"
   },
-  "summary": "The main road in Bytecity is a straight line from south to north. Conveniently, there are coordinates measured in meters from the southernmost building in north direction.\n\nAt some points on the road there are n friends, and i-th of them is standing at the point xi meters and can move with any speed no greater than vi meters per second in any of the two directions along the road: south or north.\n\nYou are to compute the minimum time needed to gather all the n friends at some point on the road. Note that the point they meet at doesn't need to have integer coordinate.\n\nInput\n\nThe first line contains single integer n (2 ≤ n ≤ 60 000) — the number of friends.\n\nThe second line contains n integers x1, x2, ..., xn (1 ≤ xi ≤ 109) — the current coordinates of the friends, in meters.\n\nThe third line contains n integers v1, v2, ..., vn (1 ≤ vi ≤ 109) — the maximum speeds of the friends, in meters per second.\n\nOutput\n\nPrint the minimum time (in seconds) needed for all the n friends to meet at some point on the road.\n\nYour answer will be considered correct, if its absolute or relative error isn't greater than 10 - 6. Formally, let your answer be a, while jury's answer be b. Your answer will be considered correct if [image] holds.",
+  "summary": "The main road in Bytecity is a straight line from south to north. Conveniently, there are coordinates measured in meters from the southernmost building in north direction.\n\nAt some points on the road there are n friends, and i-th of them is standing at the point $x_{i}$ meters and can move with any speed no greater than $v_{i}$ meters per second in any of the two directions along the road: south or north.\n\nYou are to compute the minimum time needed to gather all the n friends at some point on the road. Note that the point they meet at doesn't need to have integer coordinate.\n\nInput\n\nThe first line contains single integer n (2 ≤ n ≤ 60 000) — the number of friends.\n\nThe second line contains n integers $x_{1}$, $x_{2}$, ..., $x_{n}$ (1 ≤ $x_{i}$ ≤ $10^{9}$) — the current coordinates of the friends, in meters.\n\nThe third line contains n integers $v_{1}$, $v_{2}$, ..., $v_{n}$ (1 ≤ $v_{i}$ ≤ $10^{9}$) — the maximum speeds of the friends, in meters per second.\n\nOutput\n\nPrint the minimum time (in seconds) needed for all the n friends to meet at some point on the road.\n\nYour answer will be considered correct, if its absolute or relative error isn't greater than $10^{- 6}$. Formally, let your answer be a, while jury's answer be b. Your answer will be considered correct if $\\frac{|a - b|}{\\max(1, b)} \\le 10^{-6}$ holds.",
   "constraints": {
     "text": "n ≤ 6e4, answer within 1e-6",
     "verified": true
@@ -48,12 +48,154 @@
     "A while (r − l > eps) loop can spin forever on doubles."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check that everyone can reach the average position",
+          "why": "The best meeting point needn't be the average: speeds differ."
+        },
+        {
+          "id": "b",
+          "text": "Check that each friend can reach the median position",
+          "why": "Speeds differ, so the median is not special."
+        },
+        {
+          "id": "c",
+          "text": "Check only the two outermost friends",
+          "why": "A slow friend in the middle can be the bottleneck."
+        },
+        {
+          "id": "d",
+          "text": "Intersect the intervals [x_i − v_i·T, x_i + v_i·T]: the largest left end ≤ the smallest right end"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "In T seconds friend i can be anywhere in [x_i − v_i·T, x_i + v_i·T]. They can meet exactly when all these intervals share a point."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(max x − min x) / (2 · max v)",
+          "why": "Tighter, also valid: the two outermost friends close in at most 2 · max v per second."
+        },
+        {
+          "id": "b",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "(max x − min x) / max v",
+          "why": "Too high: friends at 1 and 3 with speed 1 meet after 1 second, not 2."
+        },
+        {
+          "id": "d",
+          "text": "min(x_i)",
+          "why": "A position, not a time."
+        }
+      ],
+      "accepted": [
+        "a",
+        "b"
+      ],
+      "explanation": "Time can't be negative, so 0 is always a safe low end."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "max(v_i)",
+          "why": "A speed, not a time."
+        },
+        {
+          "id": "b",
+          "text": "(max x − min x) / max v",
+          "why": "Too low: x = [1, 6, 11] with speeds [1, 100, 1] takes 5 seconds, not 0.1."
+        },
+        {
+          "id": "c",
+          "text": "1e9",
+          "why": "Everyone is within 1e9 of any meeting point and moves at speed ≥ 1."
+        },
+        {
+          "id": "d",
+          "text": "(max x − min x) / min v",
+          "why": "Tighter, also valid: by then everyone can reach any point between the outermost friends."
+        }
+      ],
+      "accepted": [
+        "c",
+        "d"
+      ],
+      "explanation": "hi must give everyone enough time. Covering the whole span at the slowest speed always does. On reals, run a fixed number of halvings (about 100)."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Búsqueda binaria sobre el tiempo T: todos se pueden encontrar si y solo si sus intervalos alcanzables se intersecan. Usa ~100 iteraciones fijas.",
     "traps": [
       "Un loop while (r − l > eps) puede quedar girando para siempre con doubles."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Chequear que todos puedan llegar a la posición promedio",
+          "b": "Chequear que cada amigo pueda llegar a la posición mediana",
+          "c": "Chequear solo a los dos amigos de las puntas",
+          "d": "Intersecar los intervalos [x_i − v_i·T, x_i + v_i·T]: el mayor extremo izquierdo ≤ el menor extremo derecho"
+        },
+        "explanation": "En T segundos el amigo i puede estar en cualquier punto de [x_i − v_i·T, x_i + v_i·T]. Pueden juntarse exactamente cuando todos esos intervalos comparten un punto.",
+        "why": {
+          "a": "El mejor punto de encuentro no tiene por qué ser el promedio: las velocidades difieren.",
+          "b": "Las velocidades difieren, así que la mediana no tiene nada especial.",
+          "c": "Un amigo lento en el medio puede ser el cuello de botella."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "(max x − min x) / (2 · max v)",
+          "b": "0",
+          "c": "(max x − min x) / max v",
+          "d": "min(x_i)"
+        },
+        "explanation": "El tiempo no puede ser negativo, así que 0 siempre es un extremo bajo seguro.",
+        "why": {
+          "a": "Más ajustado, también válido: los dos amigos de las puntas se acercan como mucho 2 · max v por segundo.",
+          "c": "Demasiado alto: amigos en 1 y 3 con velocidad 1 se juntan después de 1 segundo, no 2.",
+          "d": "Una posición, no un tiempo."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "max(v_i)",
+          "b": "(max x − min x) / max v",
+          "c": "1e9",
+          "d": "(max x − min x) / min v"
+        },
+        "explanation": "hi tiene que darle a todos tiempo suficiente. Cubrir todo el tramo a la velocidad más lenta siempre alcanza. Con reales, haz una cantidad fija de mitades (unas 100).",
+        "why": {
+          "a": "Una velocidad, no un tiempo.",
+          "b": "Demasiado bajo: x = [1, 6, 11] con velocidades [1, 100, 1] tarda 5 segundos, no 0.1.",
+          "c": "Todos están a menos de 1e9 de cualquier punto de encuentro y se mueven a velocidad ≥ 1.",
+          "d": "Más ajustado, también válido: para entonces todos pueden llegar a cualquier punto entre los amigos de las puntas."
+        }
+      }
+    }
   }
 }

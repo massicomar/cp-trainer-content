@@ -1,0 +1,196 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-448d",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Multiplication Table",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/448/D",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1800"
+  },
+  "summary": "Bizon the Champion isn't just charming, he also is very smart.\n\nWhile some of us were learning the multiplication table, Bizon the Champion had fun in his own manner. Bizon the Champion painted an n × m multiplication table, where the element on the intersection of the i-th row and j-th column equals i·j (the rows and columns of the table are numbered starting from 1). Then he was asked: what number in the table is the k-th largest number? Bizon the Champion always answered correctly and immediately. Can you repeat his success?\n\nConsider the given multiplication table. If you write out all n·m numbers from the table in the non-decreasing order, then the k-th number you write out is called the k-th largest number.\n\nInput\n\nThe single line contains integers n, m and k (1 ≤ n, m ≤ 5·$10^{5}$; 1 ≤ k ≤ n·m).\n\nOutput\n\nPrint the k-th largest number in a n × m multiplication table.",
+  "constraints": {
+    "text": "n, m ≤ 5e5, k ≤ n·m",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.kth-by-counting",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "bsearch-dnc.sorted-array",
+    "bsearch-dnc.two-pointers"
+  ],
+  "explanation": "The table has up to 2.5e11 cells, but you can count the cells ≤ x quickly: row i has min(m, ⌊x/i⌋) of them. Binary search the smallest x whose count is ≥ k. O(n log(n·m)).",
+  "traps": [
+    "Cap each row at m: ⌊x/i⌋ alone overcounts.",
+    "n·m and the counts reach 2.5e11: use 64-bit integers."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Count the cells ≤ x: Σ over rows i of min(m, ⌊x/i⌋); check count ≥ k"
+        },
+        {
+          "id": "b",
+          "text": "A min-heap that pops the smallest cell k times",
+          "why": "k is up to 2.5e11 pops."
+        },
+        {
+          "id": "c",
+          "text": "Build the table and sort it",
+          "why": "Up to 2.5e11 cells."
+        },
+        {
+          "id": "d",
+          "text": "Count the cells ≤ x as Σ over rows i of ⌊x/i⌋",
+          "why": "A row has only m cells: without the cap, rows with small i count too many."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "Row i holds i, 2i, …, m·i, so the cells ≤ x in it are the multiples of i up to x, capped at m. Summing rows gives the count, which only grows with x."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "min(n, m)",
+          "why": "Too high: k = 1 always gives 1."
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "k",
+          "why": "Too high: in the 5 × 5 table the 10th number is 5."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "The smallest cell is 1·1 = 1, so the answer is at least 1."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "max(n, m)",
+          "why": "Too low: in the 5 × 5 table the 25th number is 25."
+        },
+        {
+          "id": "b",
+          "text": "n + m",
+          "why": "Too low: in the 5 × 5 table the 25th number is 25."
+        },
+        {
+          "id": "c",
+          "text": "n·m (64-bit)"
+        },
+        {
+          "id": "d",
+          "text": "2.5e11",
+          "why": "Valid but loose: the largest possible n·m."
+        },
+        {
+          "id": "e",
+          "text": "n·m in a 32-bit int",
+          "why": "n·m reaches 2.5e11 and overflows."
+        }
+      ],
+      "accepted": [
+        "c",
+        "d"
+      ],
+      "explanation": "The largest cell is n·m, so the k-th number is at most that."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "La tabla tiene hasta 2.5e11 celdas, pero puedes contar rápido las celdas ≤ x: la fila i tiene min(m, ⌊x/i⌋). Busca con búsqueda binaria el menor x cuya cantidad es ≥ k. O(n log(n·m)).",
+    "traps": [
+      "Limita cada fila a m: ⌊x/i⌋ solo cuenta de más.",
+      "n·m y las cantidades llegan a 2.5e11: usa enteros de 64 bits."
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Contar las celdas ≤ x: Σ sobre las filas i de min(m, ⌊x/i⌋); chequear cantidad ≥ k",
+          "b": "Un min-heap que saca la celda más chica k veces",
+          "c": "Armar la tabla y ordenarla",
+          "d": "Contar las celdas ≤ x como Σ sobre las filas i de ⌊x/i⌋"
+        },
+        "explanation": "La fila i tiene i, 2i, …, m·i, así que sus celdas ≤ x son los múltiplos de i hasta x, con tope m. Sumar las filas da la cantidad, que solo crece con x.",
+        "why": {
+          "b": "k llega a 2.5e11 extracciones.",
+          "c": "Hasta 2.5e11 celdas.",
+          "d": "Una fila tiene solo m celdas: sin el límite, las filas con i chico cuentan de más."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "min(n, m)",
+          "b": "1",
+          "c": "k"
+        },
+        "explanation": "La celda más chica es 1·1 = 1, así que la respuesta es al menos 1.",
+        "why": {
+          "a": "Demasiado alto: k = 1 siempre da 1.",
+          "c": "Demasiado alto: en la tabla de 5 × 5 el número 10 es 5."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "max(n, m)",
+          "b": "n + m",
+          "c": "n·m (64 bits)",
+          "d": "2.5e11",
+          "e": "n·m en un int de 32 bits"
+        },
+        "explanation": "La celda más grande es n·m, así que el k-ésimo número es como mucho eso.",
+        "why": {
+          "a": "Demasiado bajo: en la tabla de 5 × 5 el número 25 es 25.",
+          "b": "Demasiado bajo: en la tabla de 5 × 5 el número 25 es 25.",
+          "d": "Válido pero holgado: el mayor n·m posible.",
+          "e": "n·m llega a 2.5e11 y se desborda."
+        }
+      }
+    }
+  }
+}

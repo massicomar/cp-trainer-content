@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-2101",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "New Roads Queries",
@@ -56,12 +56,140 @@
     "Binary searching each query separately rebuilds the DSU O(q log m) times."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "BFS from a using only roads of days ≤ d",
+          "why": "Right answer, but O(n + m) per check; q queries × log m checks is about 1e11. Parallel binary search shares one DSU sweep per round."
+        },
+        {
+          "id": "b",
+          "text": "DSU with the roads of days 1..d: are a and b in the same component?"
+        },
+        {
+          "id": "c",
+          "text": "Floyd–Warshall over the days",
+          "why": "n is up to 2e5."
+        },
+        {
+          "id": "d",
+          "text": "Dijkstra with the day as the weight, minimizing the sum",
+          "why": "The answer is the latest day on the path, not a sum of days."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "After day d the roads of days 1..d are built; a DSU that adds them in order answers \"connected?\" for every query at its current midpoint."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0",
+          "why": "a = b is connected before any road is built."
+        },
+        {
+          "id": "b",
+          "text": "n − 1",
+          "why": "Too high: two cities can be joined by the road of day 1."
+        },
+        {
+          "id": "c",
+          "text": "q",
+          "why": "The number of queries has nothing to do with days."
+        }
+      ],
+      "accepted": [
+        "a"
+      ],
+      "explanation": "If a = b the answer is 0; otherwise it's some day from 1 on."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n − 1",
+          "why": "Too low: the roads that connect them can come on any day up to m."
+        },
+        {
+          "id": "b",
+          "text": "q",
+          "why": "The number of queries has nothing to do with days."
+        },
+        {
+          "id": "c",
+          "text": "m",
+          "why": "If a and b aren't connected after day m, print −1."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "There are m days of roads; after the last one nothing changes."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Para cada consulta, el primer día en que dos ciudades quedan conectadas: búsqueda binaria paralela reconstruyendo el DSU (o el máximo sobre el camino del MST con LCA).",
     "traps": [
       "Hacer búsqueda binaria por separado para cada consulta reconstruye el DSU O(q log m) veces."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "BFS desde a usando solo rutas de días ≤ d",
+          "b": "DSU con las rutas de los días 1..d: ¿a y b están en la misma componente?",
+          "c": "Floyd–Warshall sobre los días",
+          "d": "Dijkstra con el día como peso, minimizando la suma"
+        },
+        "explanation": "Después del día d están construidas las rutas de los días 1..d; un DSU que las agrega en orden responde \"¿conectados?\" para cada consulta en su punto medio actual.",
+        "why": {
+          "a": "Da bien, pero cuesta O(n + m) por chequeo; q consultas × log m chequeos son unos 1e11. La búsqueda binaria paralela comparte un barrido con DSU por ronda.",
+          "c": "n llega a 2e5.",
+          "d": "La respuesta es el día más tardío del camino, no una suma de días."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "0",
+          "b": "n − 1",
+          "c": "q"
+        },
+        "explanation": "Si a = b la respuesta es 0; si no, es algún día desde 1 en adelante.",
+        "why": {
+          "a": "a = b está conectado antes de construir cualquier ruta.",
+          "b": "Demasiado alto: dos ciudades pueden quedar unidas por la ruta del día 1.",
+          "c": "La cantidad de consultas no tiene nada que ver con los días."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "n − 1",
+          "b": "q",
+          "c": "m"
+        },
+        "explanation": "Hay m días de rutas; después del último no cambia nada.",
+        "why": {
+          "a": "Demasiado bajo: las rutas que los conectan pueden llegar cualquier día hasta m.",
+          "b": "La cantidad de consultas no tiene nada que ver con los días.",
+          "c": "Si a y b no quedan conectados después del día m, imprime −1."
+        }
+      }
+    }
   }
 }

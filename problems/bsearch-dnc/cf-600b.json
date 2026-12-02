@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-600b",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Queries about less or equal elements",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/600/B",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "cf",
+    "value": "1300"
+  },
+  "summary": "You are given two arrays of integers a and b. For each element of the second array $b_{j}$ you should find the number of elements in array a that are less than or equal to the value $b_{j}$.\n\nInput\n\nThe first line contains two integers n, m (1 ≤ n, m ≤ 2·$10^{5}$) — the sizes of arrays a and b.\n\nThe second line contains n integers — the elements of array a ( - $10^{9}$ ≤ $a_{i}$ ≤ $10^{9}$).\n\nThe third line contains m integers — the elements of array b ( - $10^{9}$ ≤ $b_{j}$ ≤ $10^{9}$).\n\nOutput\n\nPrint m integers, separated by spaces: the j-th of which is equal to the number of such elements in array a that are less than or equal to the value $b_{j}$.",
+  "constraints": {
+    "text": "n, m ≤ 2e5, |a_i|, |b_j| ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.sorted-array",
+        "role": "intended"
+      },
+      {
+        "id": "bsearch-dnc.two-pointers",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "bsearch-dnc.on-answer",
+    "bsearch-dnc.merge-sort-inversions"
+  ],
+  "explanation": "Sort a once; the count for b_j is upper_bound(a, b_j), the number of elements ≤ b_j. O((n + m) log n). Sorting b too (keeping the indices) and walking both arrays also works.",
+  "traps": [
+    "upper_bound, not lower_bound: elements equal to b_j count.",
+    "Print the answers in the original order of b."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Ordena a una vez; la cantidad para b_j es upper_bound(a, b_j), los elementos ≤ b_j. O((n + m) log n). Ordenar también b (guardando los índices) y recorrer los dos arreglos también sirve.",
+    "traps": [
+      "upper_bound, no lower_bound: los elementos iguales a b_j cuentan.",
+      "Imprime las respuestas en el orden original de b."
+    ]
+  }
+}

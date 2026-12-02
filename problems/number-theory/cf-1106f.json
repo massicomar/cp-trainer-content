@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-1106f",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Lunar New Year and a Recursive Sequence",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/1106/F",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2400"
+  },
+  "summary": "Lunar New Year is approaching, and Bob received a gift from his friend recently — a recursive sequence! He loves this sequence very much and wants to play with it.\n\nLet $f_1, f_2, \\ldots, f_i, \\ldots$ be an infinite sequence of positive integers. Bob knows that for $i \\gt k$, $f_i$ can be obtained by the following recursive equation:\n\n$$f_i = \\left(f_{i - 1} ^ {b_1} \\cdot f_{i - 2} ^ {b_2} \\cdot \\cdots \\cdot f_{i - k} ^ {b_k}\\right) \\bmod p,$$\n\nwhich in short is\n\n$$f_i = \\left(\\prod_{j = 1}^{k} f_{i - j}^{b_j}\\right) \\bmod p,$$\n\nwhere $p = 998\\,244\\,353$ (a widely-used prime), $b_1, b_2, \\ldots, b_k$ are known integer constants, and $x \\bmod y$ denotes the remainder of $x$ divided by $y$.\n\nBob lost the values of $f_1, f_2, \\ldots, f_k$, which is extremely troublesome – these are the basis of the sequence! Luckily, Bob remembers the first $k - 1$ elements of the sequence: $f_1 = f_2 = \\ldots = f_{k - 1} = 1$ and the $n$-th element: $f_n = m$. Please find any possible value of $f_k$. If no solution exists, just tell Bob that it is impossible to recover his favorite sequence, regardless of Bob's sadness.\n\nInput\n\nThe first line contains a positive integer $k$ ($1 \\leq k \\leq 100$), denoting the length of the sequence $b_1, b_2, \\ldots, b_k$.\n\nThe second line contains $k$ positive integers $b_1, b_2, \\ldots, b_k$ ($1 \\leq b_i \\lt p$).\n\nThe third line contains two positive integers $n$ and $m$ ($k \\lt n \\leq 10^9$, $1 \\leq m \\lt p$), which implies $f_n = m$.\n\nOutput\n\nOutput a possible value of $f_k$, where $f_k$ is a positive integer satisfying $1 \\leq f_k \\lt p$. If there are multiple answers, print any of them. If no such $f_k$ makes $f_n = m$, output $-1$ instead.\n\nIt is easy to show that if there are some possible values of $f_k$, there must be at least one satisfying $1 \\leq f_k \\lt p$.",
+  "constraints": {
+    "text": "k ≤ 100, k < n ≤ 1e9, values mod 998244353",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.discrete-log",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.fast-pow",
+    "number-theory.mod-inverse"
+  ],
+  "explanation": "f_i = Π f_{i−j}^{b_j} only multiplies powers, so write f_k = 3^x (3 is a primitive root of 998244353). The exponent of f_k inside f_n follows a linear recurrence mod p − 1, which a matrix power gives as c. Then f_n = 3^(c·x) = m: a discrete log gives m = 3^L, and c·x ≡ L (mod p − 1) is a linear congruence for extended Euclid.",
+  "traps": [
+    "Exponents live mod p − 1 = 998244352, not mod p.",
+    "c·x ≡ L (mod p − 1) can have no solution (print −1) or several (any one works)."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "f_i = Π f_{i−j}^{b_j} solo multiplica potencias, así que escribe f_k = 3^x (3 es raíz primitiva de 998244353). El exponente de f_k dentro de f_n sigue una recurrencia lineal mod p − 1, que una potencia de matriz da como c. Entonces f_n = 3^(c·x) = m: un logaritmo discreto da m = 3^L, y c·x ≡ L (mod p − 1) es una congruencia lineal para Euclides extendido.",
+    "traps": [
+      "Los exponentes van mod p − 1 = 998244352, no mod p.",
+      "c·x ≡ L (mod p − 1) puede no tener solución (imprime −1) o tener varias (cualquiera sirve)."
+    ]
+  }
+}

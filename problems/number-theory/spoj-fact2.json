@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-fact2",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Integer Factorization (29 digits)",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/FACT2/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "Each line of the input has one integer $N > 1$ with at most $29$ digits; a line with $0$ ends the input. For each $N$, print its prime factorization: the primes in increasing order, each written with its exponent as p^e, separated by spaces.\n\nFor example, $1001$ is printed as 7^1 11^1 13^1.\n\nInput\n\nOne $N$ per line, ending with $0$.\n\nOutput\n\nFor each $N$, its factorization on one line.",
+  "constraints": {
+    "text": "N < 1e29",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.pollard-rho",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.trial-division",
+    "number-theory.segmented-sieve"
+  ],
+  "explanation": "29 digits: √N is about 3e14, far too many divisions. Pollard's rho still finds a factor in about N^(1/4) ≈ 1e7 steps, but every multiplication mod N needs big-number arithmetic.",
+  "traps": [
+    "Products of two 29-digit numbers have 58 digits: no built-in integer type holds them, so use big integers or a careful mulmod.",
+    "Use Brent's variant and batch the gcds; plain rho with a gcd per step is too slow here."
+  ],
+  "pairWith": [
+    "spoj-fact1"
+  ],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready.",
+  "deprecated": false,
+  "es": {
+    "explanation": "29 dígitos: √N es de unos 3e14, demasiadas divisiones. Pollard rho igual encuentra un factor en unos N^(1/4) ≈ 1e7 pasos, pero cada multiplicación mod N necesita aritmética de números grandes.",
+    "traps": [
+      "El producto de dos números de 29 dígitos tiene 58: ningún entero de la máquina lo guarda, así que usa enteros grandes o un mulmod cuidadoso.",
+      "Usa la variante de Brent y agrupa los gcd; rho simple con un gcd por paso es demasiado lento acá."
+    ]
+  }
+}

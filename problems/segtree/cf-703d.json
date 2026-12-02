@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-703d",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Mishka and Interesting sum",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/703/D",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "cf",
+    "value": "2100"
+  },
+  "summary": "Little Mishka enjoys programming. Since her birthday has just passed, her friends decided to present her with array of non-negative integers $a_{1}$, $a_{2}$, ..., $a_{n}$ of n elements!\n\nMishka loved the array and she instantly decided to determine its beauty value, but she is too little and can't process large arrays. Right because of that she invited you to visit her and asked you to process m queries.\n\nEach query is processed in the following way:\n\n1. Two integers l and r (1 ≤ l ≤ r ≤ n) are specified — bounds of query segment.\n2. Integers, presented in array segment [l, r] (in sequence of integers $a_{l}$, $a_{l + 1}$, ..., $a_{r}$) even number of times, are written down.\n3. XOR-sum of written down integers is calculated, and this value is the answer for a query. Formally, if integers written down in point 2 are $x_{1}$, $x_{2}$, ..., $x_{k}$, then Mishka wants to know the value $x_{1} \\oplus x_{2} \\oplus \\ldots \\oplus x_{k}$, where $\\oplus$ — operator of exclusive bitwise OR.\n\nSince only the little bears know the definition of array beauty, all you are to do is to answer each of queries presented.\n\nInput\n\nThe first line of the input contains single integer n (1 ≤ n ≤ 1 000 000) — the number of elements in the array.\n\nThe second line of the input contains n integers $a_{1}$, $a_{2}$, ..., $a_{n}$ (1 ≤ $a_{i}$ ≤ $10^{9}$) — array elements.\n\nThe third line of the input contains single integer m (1 ≤ m ≤ 1 000 000) — the number of queries.\n\nEach of the next m lines describes corresponding query by a pair of integers l and r (1 ≤ l ≤ r ≤ n) — the bounds of query segment.\n\nOutput\n\nPrint m non-negative integers — the answers for the queries in the order they appear in the input.",
+  "constraints": {
+    "text": "n, m ≤ 1e6, a_i ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.offline-sweep-bit",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.mo",
+    "segtree.sparse-table"
+  ],
+  "explanation": "XOR of the whole range keeps the values that appear an odd number of times. XOR it with the XOR of the distinct values and you get the ones that appear an even number of times. Distinct values: sort the queries by r, sweep, and keep each value only at its last occurrence in a XOR BIT. O((n + m) log n).",
+  "traps": [
+    "Mo's algorithm is about 1e9 steps at n = m = 1e6.",
+    "Use fast input and output: up to 1e6 queries."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "node-stores",
+      "kind": "node-stores",
+      "prompt": "What should each node store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of distinct values in its range",
+          "why": "You need their XOR, not how many there are."
+        },
+        {
+          "id": "b",
+          "text": "A bitmask of which values appear in its range",
+          "why": "Values reach 1e9."
+        },
+        {
+          "id": "c",
+          "text": "The XOR of the values whose last occurrence so far (in the sweep) falls in its range"
+        },
+        {
+          "id": "d",
+          "text": "The XOR of all values in its range",
+          "why": "That part comes from prefix XORs; the BIT has to count each distinct value once."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "When the sweep reaches r and a value reappears, remove it from its old position (XOR it again) and put it at r. Then each distinct value of [l, r] is counted exactly once."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "El XOR de todo el rango deja los valores que aparecen una cantidad impar de veces. Hazle XOR con el XOR de los valores distintos y te quedan los que aparecen una cantidad par de veces. Valores distintos: ordena las consultas por r, barre, y deja cada valor solo en su última aparición en un BIT de XOR. O((n + m) log n).",
+    "traps": [
+      "El algoritmo de Mo son unos 1e9 pasos con n = m = 1e6.",
+      "Usa entrada y salida rápidas: hasta 1e6 consultas."
+    ],
+    "layers": {
+      "node-stores": {
+        "prompt": "¿Qué debería guardar cada nodo?",
+        "options": {
+          "a": "La cantidad de valores distintos de su rango",
+          "b": "Una máscara de qué valores aparecen en su rango",
+          "c": "El XOR de los valores cuya última aparición hasta ahora (en el barrido) cae en su rango",
+          "d": "El XOR de todos los valores de su rango"
+        },
+        "explanation": "Cuando el barrido llega a r y un valor reaparece, sácalo de su posición vieja (hazle XOR otra vez) y ponlo en r. Así cada valor distinto de [l, r] se cuenta exactamente una vez.",
+        "why": {
+          "a": "Necesitas su XOR, no cuántos son.",
+          "b": "Los valores llegan a 1e9.",
+          "d": "Esa parte sale de los XOR prefijos; el BIT tiene que contar cada valor distinto una sola vez."
+        }
+      }
+    }
+  }
+}

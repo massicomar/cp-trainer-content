@@ -17,12 +17,15 @@ LICENSE                        CC BY-NC-SA 4.0, for our own content
 THIRD-PARTY-NOTICES.md         the statements copied from judges, and their licenses
 ```
 
-The starter set has 107 problems:
+The bank has 165 problems: the starter set of 107, plus 58 that Module 2 added for Number Theory, Binary Search and Segment Tree (from `CANDIDATES.md`):
 
 | Subject | Easy | Medium | Hard | Extra layers |
 |---|---|---|---|---|
 | Dynamic Programming | 10 | 10 | 10 | DP state + transition on every problem |
-| Graphs, Geometry, Number Theory, Binary Search / D&C, Segment Tree | 5 each | 5 each | 5 each | none |
+| Graphs, Geometry | 5 each | 5 each | 5 each | none |
+| Number Theory | 12 | 17 | 14 | none |
+| Binary Search / D&C | 11 | 9 | 9 | check + lo + hi on the problems that binary search a value (12) |
+| Segment Tree | 9 | 9 | 13 | what each node stores on the tree problems (23), plus the lazy tag on lazy ones (4) |
 | Distractors (greedy, shown in DP sessions) | 2 | – | – | none |
 
 Every problem has its statement in `summary` and a Spanish `es` block with its explanations (drafts to review). The statement is copied from the judge where its license allows it (CSES, Codeforces, our Kattis problems) and written in our own words where it doesn't (AtCoder, SPOJ); the `license` field says which. Some still need their limits re-checked on the judge page (`constraints.verified: false`); see `CONTRIBUTING.md`.

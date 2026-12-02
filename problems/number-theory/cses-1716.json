@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-1716",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Distributing Apples",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/1716",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "There are $n$ children and $m$ apples that will be distributed to them. Your task is to count the number of ways this can be done.\n\nFor example, if $n=3$ and $m=2$, there are $6$ ways: $[0,0,2]$, $[0,1,1]$, $[0,2,0]$, $[1,0,1]$, $[1,1,0]$ and $[2,0,0]$.\n\nInput\n\nThe only input line has two integers $n$ and $m$.\n\nOutput\n\nPrint the number of ways modulo $10^9+7$.",
+  "constraints": {
+    "text": "n, m ≤ 1e6, answer mod 1e9+7",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.binomial-mod",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.lucas",
+    "dp.linear"
+  ],
+  "explanation": "Stars and bars: splitting m identical apples among n children can be done in C(n + m − 1, n − 1) ways. Precompute factorials up to 2e6 and their inverses mod 1e9+7.",
+  "traps": [
+    "The factorial table must reach n + m − 1 (2e6), not 1e6.",
+    "A DP over children and apples is O(n·m) = 1e12."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Estrellas y barras: repartir m manzanas iguales entre n chicos se puede hacer de C(n + m − 1, n − 1) formas. Precalcula factoriales hasta 2e6 y sus inversos mod 1e9+7.",
+    "traps": [
+      "La tabla de factoriales tiene que llegar a n + m − 1 (2e6), no a 1e6.",
+      "Una DP sobre chicos y manzanas es O(n·m) = 1e12."
+    ]
+  }
+}

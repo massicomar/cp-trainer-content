@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-448c",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Painting Fence",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/448/C",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1900"
+  },
+  "summary": "Bizon the Champion isn't just attentive, he also is very hardworking.\n\nBizon the Champion decided to paint his old fence his favorite color, orange. The fence is represented as n vertical planks, put in a row. Adjacent planks have no gap between them. The planks are numbered from the left to the right starting from one, the i-th plank has the width of 1 meter and the height of $a_{i}$ meters.\n\nBizon the Champion bought a brush in the shop, the brush's width is 1 meter. He can make vertical and horizontal strokes with the brush. During a stroke the brush's full surface must touch the fence at all the time (see the samples for the better understanding). What minimum number of strokes should Bizon the Champion do to fully paint the fence? Note that you are allowed to paint the same area of the fence multiple times.\n\nInput\n\nThe first line contains integer n (1 ≤ n ≤ 5000) — the number of fence planks. The second line contains n space-separated integers $a_{1}$, $a_{2}$, ..., $a_{n}$ (1 ≤ $a_{i}$ ≤ $10^{9}$).\n\nOutput\n\nPrint a single integer — the minimum number of strokes needed to paint the whole fence.",
+  "constraints": {
+    "text": "n ≤ 5000, a_i ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.classic-dnc",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "dp.interval",
+    "other.greedy"
+  ],
+  "explanation": "For a range of planks: either paint each plank with one vertical stroke (length of the range), or paint horizontally up to the lowest plank and solve each piece that sticks out above it on its own. Take the smaller. Each level splits at the minimum: O(n²) worst case, fine for n = 5000.",
+  "traps": [
+    "Always compare with the vertical option (the range length): it caps the answer and stops tall planks from costing too much.",
+    "Heights reach 1e9: don't paint stroke by stroke."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Para un rango de tablas: o pintas cada tabla con una pincelada vertical (el largo del rango), o pintas en horizontal hasta la tabla más baja y resuelves por separado cada pedazo que sobresale. Te quedas con lo menor. Cada nivel parte en el mínimo: O(n²) en el peor caso, alcanza para n = 5000.",
+    "traps": [
+      "Compara siempre con la opción vertical (el largo del rango): pone un tope a la respuesta y evita que las tablas altas cuesten demasiado.",
+      "Las alturas llegan a 1e9: no pintes pincelada por pincelada."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-etf",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Euler Totient Function",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/ETF/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "Euler's totient $\\varphi(n)$ is the number of integers $k$ with $1 \\le k \\le n$ and $\\gcd(k, n) = 1$. For each given $n$, print $\\varphi(n)$.\n\nFor example, $\\varphi(9) = 6$: the numbers $1, 2, 4, 5, 7, 8$.\n\nInput\n\nThe first line has $T$, the number of test cases. Each of the next $T$ lines has one number $n$.\n\nOutput\n\nFor each test case, $\\varphi(n)$ on its own line.",
+  "constraints": {
+    "text": "T ≤ 20000, n ≤ 1e6",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.totient",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.mobius",
+    "number-theory.gcd-lcm"
+  ],
+  "explanation": "φ(n) = n·Π (1 − 1/p) over the primes p dividing n. Factor each n by trial division (√1e6 = 1000), or fill a φ sieve up to 1e6 once and answer by lookup.",
+  "traps": [
+    "Divide by p before multiplying by p − 1, to stay in integers.",
+    "Counting the k with gcd(k, n) = 1 one by one is O(n) per query: too slow for 20000 queries."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready.",
+  "deprecated": false,
+  "es": {
+    "explanation": "φ(n) = n·Π (1 − 1/p) sobre los primos p que dividen a n. Factoriza cada n con división de prueba (√1e6 = 1000), o llena una criba de φ hasta 1e6 una vez y responde mirando la tabla.",
+    "traps": [
+      "Divide por p antes de multiplicar por p − 1, para quedarte en enteros.",
+      "Contar uno por uno los k con gcd(k, n) = 1 es O(n) por consulta: demasiado lento para 20000 consultas."
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cses-1650",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Range Xor Queries",
+  "source": "CSES",
+  "url": "https://cses.fi/problemset/task/1650",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "estimate",
+    "value": "E"
+  },
+  "summary": "Given an array of $n$ integers, your task is to process $q$ queries of the form: what is the xor sum of values in range $[a,b]$?\n\nInput\n\nThe first input line has two integers $n$ and $q$: the number of values and queries.\n\nThe second line has $n$ integers $x_1,x_2,\\dots,x_n$: the array values.\n\nFinally, there are $q$ lines describing the queries. Each line has two integers $a$ and $b$: what is the xor sum of values in range $[a,b]$?\n\nOutput\n\nPrint the result of each query.",
+  "constraints": {
+    "text": "n, q ≤ 2e5, x_i ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "segtree",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "segtree.prefix-sums",
+        "role": "intended"
+      },
+      {
+        "id": "segtree.fenwick",
+        "role": "overkill"
+      },
+      {
+        "id": "segtree.segtree-point",
+        "role": "overkill"
+      }
+    ]
+  },
+  "distractors": [
+    "segtree.segtree-lazy",
+    "segtree.beats"
+  ],
+  "explanation": "XOR undoes itself, so prefix XORs work like prefix sums: the XOR of [a, b] is P[b] XOR P[a − 1]. O(n + q), no updates to worry about.",
+  "traps": [
+    "It's XOR, not subtraction: P[b] XOR P[a − 1].",
+    "The array never changes: a tree is more than you need."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "XOR se deshace a sí mismo, así que los XOR prefijos funcionan como sumas prefijas: el XOR de [a, b] es P[b] XOR P[a − 1]. O(n + q), sin actualizaciones de las que preocuparse.",
+    "traps": [
+      "Es XOR, no resta: P[b] XOR P[a − 1].",
+      "El arreglo nunca cambia: un árbol es más de lo que necesitas."
+    ]
+  }
+}

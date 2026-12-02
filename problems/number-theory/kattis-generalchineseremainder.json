@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "kattis-generalchineseremainder",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Chinese Remainder Theorem (non-relatively prime moduli)",
+  "source": "Kattis",
+  "url": "https://open.kattis.com/problems/generalchineseremainder",
+  "license": {
+    "id": "cc-by-sa-3.0",
+    "author": "Per Austrin",
+    "contest": "KTH CSC Popup 2005"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "kattis",
+    "value": "2.5"
+  },
+  "summary": "Input\n\nThe first line of input consists of an integers $T$ where $1 \\leq T \\leq 1000$, the number of test cases. Then follow $T$ lines, each containing four integers $a$, $n$, $b$, $m$ satisfying $1 \\leq n, m \\leq 10^9$, $0 \\leq a < n$, $0 \\leq b < m$.\n\nOutput\n\nFor each test case, output two integers $x$, $K$, where $K = \\mbox{lcm}(n,m)$ and $0 \\leq x < K$, giving the solution $x \\pmod K$ to the equations $x = a \\pmod n, x = b \\pmod m$.",
+  "constraints": {
+    "text": "T ≤ 1000, n, m ≤ 1e9",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.crt",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.ext-euclid",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.mod-inverse",
+    "number-theory.fast-pow"
+  ],
+  "explanation": "x = a + n·t must satisfy n·t ≡ b − a (mod m). With g = gcd(n, m) there's a solution exactly when g divides b − a; extended Euclid on n/g and m/g gives t, and x is unique mod K = lcm(n, m).",
+  "traps": [
+    "The moduli aren't coprime: if gcd(n, m) doesn't divide b − a, print \"no solution\".",
+    "K reaches 1e18 and n·t can overflow: multiply in 128 bits."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "x = a + n·t tiene que cumplir n·t ≡ b − a (mod m). Con g = gcd(n, m) hay solución exactamente cuando g divide a b − a; Euclides extendido sobre n/g y m/g da t, y x es único mod K = lcm(n, m).",
+    "traps": [
+      "Los módulos no son coprimos: si gcd(n, m) no divide a b − a, imprime \"no solution\".",
+      "K llega a 1e18 y n·t puede desbordar: multiplica en 128 bits."
+    ]
+  }
+}

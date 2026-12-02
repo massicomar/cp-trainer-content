@@ -2,7 +2,7 @@
 
 > **Spoilers:** this file lists the intended technique for every problem. It's for authors, not players.
 
-Picked from the research bank (*Competitive programming problem bank.md*). DP has 10 per tier and two extra layers per problem (**state** and **transition**); every other subject has 5 per tier. All files start as `status: "draft"` with an empty `summary` — write the summary in your own words, re-check `constraints` on the judge page, then set `status` to `"ready"`.
+Picked from the research bank (*Competitive programming problem bank.md*). Module 2 (2026-12-02) added the binary search and segment tree layers below and 58 more problems for Number Theory, Binary Search and Segment Tree; those are marked **added** in `CANDIDATES.md`. DP has 10 per tier and two extra layers per problem (**state** and **transition**); every other subject has 5 per tier. All files start as `status: "draft"` with an empty `summary` — write the summary in your own words, re-check `constraints` on the judge page, then set `status` to `"ready"`.
 
 | Subject | Easy | Medium | Hard | Total |
 |---|---|---|---|---|
@@ -165,8 +165,8 @@ Picked from the research bank (*Competitive programming problem bank.md*). DP ha
 | Problem | Difficulty | Intended technique | Also accepted | Constraints checked | Extra layers | Pair |
 |---|---|---|---|---|---|---|
 | [Interesting drink](https://codeforces.com/problemset/problem/706/B) `cf-706b` | 1100 | Binary search on a sorted array (lower/upper bound) | — | yes | — | — |
-| [Factory Machines](https://cses.fi/problemset/task/1620) `cses-1620` | E (usaco) | Binary search on the answer | — | yes | — | — |
-| [Array Division](https://cses.fi/problemset/task/1085) `cses-1085` | E (usaco) | Binary search on the answer | — | yes | — | — |
+| [Factory Machines](https://cses.fi/problemset/task/1620) `cses-1620` | E (usaco) | Binary search on the answer | — | yes | bs-check, bs-lo, bs-hi | — |
+| [Array Division](https://cses.fi/problemset/task/1085) `cses-1085` | E (usaco) | Binary search on the answer | — | yes | bs-check, bs-lo, bs-hi | — |
 | [Meet in the Middle](https://cses.fi/problemset/task/1628) `cses-1628` | E (usaco) | Meet in the middle | — | yes | — | — |
 | [Books](https://codeforces.com/problemset/problem/279/B) `cf-279b` | 1400 | Two pointers / sliding window | Binary search on a sorted array (lower/upper bound) (accepted) | **no** | — | — |
 
@@ -174,21 +174,21 @@ Picked from the research bank (*Competitive programming problem bank.md*). DP ha
 
 | Problem | Difficulty | Intended technique | Also accepted | Constraints checked | Extra layers | Pair |
 |---|---|---|---|---|---|---|
-| [The Meeting Place Cannot Be Changed](https://codeforces.com/problemset/problem/782/B) `cf-782b` | 1600 | Binary search on real numbers | Ternary search (unimodal) (accepted) | yes | — | — |
+| [The Meeting Place Cannot Be Changed](https://codeforces.com/problemset/problem/782/B) `cf-782b` | 1600 | Binary search on real numbers | Ternary search (unimodal) (accepted) | yes | bs-check, bs-lo, bs-hi | — |
 | [Devu and his Brother](https://codeforces.com/problemset/problem/439/D) `cf-439d` | 1700 | Ternary search (unimodal) | Two pointers / sliding window (accepted) | yes | — | — |
 | [Inversion Count](https://www.spoj.com/problems/INVCNT/) `spoj-invcnt` | M (estimate) | Merge sort / inversion counting | Fenwick tree (BIT) (accepted) | yes | — | — |
-| [Magic Ship](https://codeforces.com/problemset/problem/1117/C) `cf-1117c` | 1900 | Binary search on the answer | — | yes | — | — |
-| [Multiplication Table](https://cses.fi/problemset/task/2422) `cses-2422` | M (usaco) | k-th element via binary search on value | — | yes | — | — |
+| [Magic Ship](https://codeforces.com/problemset/problem/1117/C) `cf-1117c` | 1900 | Binary search on the answer | — | yes | bs-check, bs-lo, bs-hi | — |
+| [Multiplication Table](https://cses.fi/problemset/task/2422) `cses-2422` | M (usaco) | k-th element via binary search on value | — | yes | bs-check, bs-lo, bs-hi | — |
 
 ### Hard
 
 | Problem | Difficulty | Intended technique | Also accepted | Constraints checked | Extra layers | Pair |
 |---|---|---|---|---|---|---|
-| [Max Median](https://codeforces.com/problemset/problem/1486/D) `cf-1486d` | 2100 | Binary search on the answer | — | yes | — | — |
-| [Toss a Coin to Your Graph...](https://codeforces.com/problemset/problem/1679/D) `cf-1679d` | 1900 | Binary search on the answer | Topological sort (accepted) | yes | — | — |
+| [Max Median](https://codeforces.com/problemset/problem/1486/D) `cf-1486d` | 2100 | Binary search on the answer | — | yes | bs-check, bs-lo, bs-hi | — |
+| [Toss a Coin to Your Graph...](https://codeforces.com/problemset/problem/1679/D) `cf-1679d` | 1900 | Binary search on the answer | Topological sort (accepted) | yes | bs-check, bs-lo, bs-hi | — |
 | [Tricky Function](https://codeforces.com/problemset/problem/429/D) `cf-429d` | 2200 | Classic divide & conquer | Closest pair of points (accepted) | yes | — | — |
 | [Lizard Era: Beginning](https://codeforces.com/problemset/problem/585/D) `cf-585d` | 2300 | Meet in the middle | — | yes | — | — |
-| [New Roads Queries](https://cses.fi/problemset/task/2101) `cses-2101` | H (estimate) | Parallel binary search | Disjoint set union (accepted); LCA / binary lifting (accepted) | yes | — | — |
+| [New Roads Queries](https://cses.fi/problemset/task/2101) `cses-2101` | H (estimate) | Parallel binary search | Disjoint set union (accepted); LCA / binary lifting (accepted) | yes | bs-check, bs-lo, bs-hi | — |
 
 ## Segment Tree / Range Queries
 
@@ -198,29 +198,29 @@ Picked from the research bank (*Competitive programming problem bank.md*). DP ha
 |---|---|---|---|---|---|---|
 | [Static Range Sum Queries](https://cses.fi/problemset/task/1646) `cses-1646` | E (usaco) | Prefix sums (static) | Fenwick tree (BIT) (overkill); Segment tree: point update, range query (overkill) | **no** | — | cses-1648 |
 | [Static Range Minimum Queries](https://cses.fi/problemset/task/1647) `cses-1647` | E (usaco) | Sparse table (static RMQ) | Segment tree: point update, range query (overkill) | yes | — | cses-1649 |
-| [Dynamic Range Sum Queries](https://cses.fi/problemset/task/1648) `cses-1648` | E (usaco) | Fenwick tree (BIT) | Segment tree: point update, range query (accepted) | **no** | — | cses-1646 |
-| [Dynamic Range Minimum Queries](https://cses.fi/problemset/task/1649) `cses-1649` | E (usaco) | Segment tree: point update, range query | — | **no** | — | cses-1647 |
-| [Range Update Queries](https://cses.fi/problemset/task/1651) `cses-1651` | E (estimate) | BIT on a difference array (range add, point query) | Lazy propagation (range update, range query) (overkill) | **no** | — | — |
+| [Dynamic Range Sum Queries](https://cses.fi/problemset/task/1648) `cses-1648` | E (usaco) | Fenwick tree (BIT) | Segment tree: point update, range query (accepted) | **no** | node-stores | `cses-1646` |
+| [Dynamic Range Minimum Queries](https://cses.fi/problemset/task/1649) `cses-1649` | E (usaco) | Segment tree: point update, range query | — | **no** | node-stores | `cses-1647` |
+| [Range Update Queries](https://cses.fi/problemset/task/1651) `cses-1651` | E (estimate) | BIT on a difference array (range add, point query) | Lazy propagation (range update, range query) (overkill) | **no** | node-stores | `spoj-updateit` |
 
 ### Medium
 
 | Problem | Difficulty | Intended technique | Also accepted | Constraints checked | Extra layers | Pair |
 |---|---|---|---|---|---|---|
-| [Hotel Queries](https://cses.fi/problemset/task/1143) `cses-1143` | E/M (estimate) | Segment tree descent (first ≥ x / k-th) | — | yes | — | — |
-| [Subarray Sum Queries](https://cses.fi/problemset/task/1190) `cses-1190` | M (estimate) | Segment tree with a custom merged node | — | yes | — | — |
-| [Range Updates and Sums](https://cses.fi/problemset/task/1735) `cses-1735` | M (estimate) | Lazy propagation (range update, range query) | — | yes | — | — |
-| [Distinct Values Queries](https://cses.fi/problemset/task/1734) `cses-1734` | M (usaco) | Offline sort + BIT sweep | Mo's algorithm (offline sqrt) (accepted); Persistent segment tree (accepted) | yes | — | — |
-| [Xenia and Bit Operations](https://codeforces.com/problemset/problem/339/D) `cf-339d` | 1700 | Segment tree with a custom merged node | — | yes | — | — |
+| [Hotel Queries](https://cses.fi/problemset/task/1143) `cses-1143` | E/M (estimate) | Segment tree descent (first ≥ x / k-th) | — | yes | node-stores | — |
+| [Subarray Sum Queries](https://cses.fi/problemset/task/1190) `cses-1190` | M (estimate) | Segment tree with a custom merged node | — | yes | node-stores | — |
+| [Range Updates and Sums](https://cses.fi/problemset/task/1735) `cses-1735` | M (estimate) | Lazy propagation (range update, range query) | — | yes | node-stores, lazy-tag | — |
+| [Distinct Values Queries](https://cses.fi/problemset/task/1734) `cses-1734` | M (usaco) | Offline sort + BIT sweep | Mo's algorithm (offline sqrt) (accepted); Persistent segment tree (accepted) | yes | node-stores | — |
+| [Xenia and Bit Operations](https://codeforces.com/problemset/problem/339/D) `cf-339d` | 1700 | Segment tree with a custom merged node | — | yes | node-stores | — |
 
 ### Hard
 
 | Problem | Difficulty | Intended technique | Also accepted | Constraints checked | Extra layers | Pair |
 |---|---|---|---|---|---|---|
-| [Circular RMQ](https://codeforces.com/problemset/problem/52/C) `cf-52c` | 2200 | Lazy propagation (range update, range query) | — | yes | — | — |
-| [The Child and Sequence](https://codeforces.com/problemset/problem/438/D) `cf-438d` | 2300 | Segment tree beats / amortized range ops | — | yes | — | — |
-| [Range Queries and Copies](https://cses.fi/problemset/task/1737) `cses-1737` | H (estimate) | Persistent segment tree | — | yes | — | — |
+| [Circular RMQ](https://codeforces.com/problemset/problem/52/C) `cf-52c` | 2200 | Lazy propagation (range update, range query) | — | yes | node-stores, lazy-tag | — |
+| [The Child and Sequence](https://codeforces.com/problemset/problem/438/D) `cf-438d` | 2300 | Segment tree beats / amortized range ops | — | yes | node-stores | — |
+| [Range Queries and Copies](https://cses.fi/problemset/task/1737) `cses-1737` | H (estimate) | Persistent segment tree | — | yes | node-stores | — |
 | [Powerful array](https://codeforces.com/problemset/problem/86/D) `cf-86d` | 2200 | Mo's algorithm (offline sqrt) | — | **no** | — | — |
-| [MEX Queries](https://codeforces.com/problemset/problem/817/F) `cf-817f` | 2300 | Dynamic (implicit) segment tree / compression | Lazy propagation (range update, range query) (accepted); Segment tree descent (first ≥ x / k-th) (accepted) | yes | — | — |
+| [MEX Queries](https://codeforces.com/problemset/problem/817/F) `cf-817f` | 2300 | Dynamic (implicit) segment tree / compression | Lazy propagation (range update, range query) (accepted); Segment tree descent (first ≥ x / k-th) (accepted) | yes | node-stores, lazy-tag | — |
 
 ## None of these (greedy / ad hoc)
 

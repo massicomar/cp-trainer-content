@@ -1,0 +1,197 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "atcoder-agc002-d",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Stamp Rally",
+  "source": "AtCoder",
+  "url": "https://atcoder.jp/contests/agc002/tasks/agc002_d",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "hard",
+    "scale": "estimate",
+    "value": "H"
+  },
+  "summary": "An undirected connected graph has $N$ vertices and $M$ edges; edge $i$ joins $a_i$ and $b_i$. There are $Q$ questions. In question $j$, two brothers start at vertices $x_j$ and $y_j$ and walk along edges. Together they must visit exactly $z_j$ different vertices (a vertex both of them visit counts once, and the starting vertices count). The score of a plan is the largest index of an edge either brother uses. For each question, print the smallest possible score.\n\nFor example, on the path $1 - 2 - 3 - 4$ with edge $1 = (1, 2)$, edge $2 = (2, 3)$ and edge $3 = (3, 4)$, the question $x = 1$, $y = 4$, $z = 3$ has answer $1$: the first brother walks from $1$ to $2$ and the second one stays.\n\nInput\n\nThe first line has $N$ and $M$. Each of the next $M$ lines has $a_i$ and $b_i$. Then a line with $Q$, and $Q$ lines with $x_j$, $y_j$ and $z_j$.\n\nOutput\n\nFor each question, the smallest score on its own line.",
+  "constraints": {
+    "text": "N ≤ 1e5, N − 1 ≤ M ≤ 1e5, Q ≤ 1e5, x ≠ y, 3 ≤ z ≤ N",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "bsearch-dnc",
+        "role": "intended"
+      },
+      {
+        "id": "graphs",
+        "role": "accepted"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "bsearch-dnc.parallel-bs",
+        "role": "intended"
+      },
+      {
+        "id": "graphs.dsu",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "graphs.bfs",
+    "graphs.dijkstra",
+    "bsearch-dnc.two-pointers"
+  ],
+  "explanation": "With edges 1..k, the brothers can visit every vertex of their components, so a question is answered by the smallest k where those components are big enough: monotone in k. One binary search per question with a fresh DSU is O(Q·M log M); run all of them together instead: each round adds the edges in order once and answers every question at its current midpoint. O((M + Q) log M).",
+  "traps": [
+    "If x and y are in the same component, count its size once.",
+    "Rebuilding a DSU for each question's every step is far too slow: share one sweep per round."
+  ],
+  "pairWith": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kruskal: the total weight of the spanning tree is ≤ k",
+          "why": "The score is the largest edge index, not a sum, and the tree spans all N vertices."
+        },
+        {
+          "id": "b",
+          "text": "BFS from x and y using only edges 1..k, counting the vertices reached",
+          "why": "Right answer, but O(N + M) per check: with Q questions and log M steps each, that's about 3e11. A DSU sweep is shared by all questions."
+        },
+        {
+          "id": "c",
+          "text": "Dijkstra from x with the edge index as the weight",
+          "why": "Finds cheap paths to single vertices; it says nothing about how many vertices fit under k."
+        },
+        {
+          "id": "d",
+          "text": "DSU with edges 1..k: the size of x's component, plus y's if it's a different one, is ≥ z"
+        }
+      ],
+      "accepted": [
+        "d"
+      ],
+      "explanation": "Allowing edges 1..k, each brother can reach his whole component and nothing else. So the check is just component sizes, which a DSU gives after adding the edges in order."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "z",
+          "why": "z counts vertices, not edges: in the example z = 3 and the answer is 1."
+        },
+        {
+          "id": "b",
+          "text": "N − 1",
+          "why": "Too high: the brothers rarely need a spanning tree; in the example the answer is 1."
+        },
+        {
+          "id": "c",
+          "text": "1"
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "Edge indices start at 1, so the score is at least 1."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "N − 1",
+          "why": "Too low: the edges they need can have any index up to M."
+        },
+        {
+          "id": "b",
+          "text": "z",
+          "why": "z counts vertices; edge indices go up to M."
+        },
+        {
+          "id": "c",
+          "text": "M"
+        },
+        {
+          "id": "d",
+          "text": "Q",
+          "why": "The number of questions has nothing to do with edge indices."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "With all M edges the graph is connected and z ≤ N, so k = M always works."
+    }
+  ],
+  "deprecated": false,
+  "es": {
+    "explanation": "Con las aristas 1..k, los hermanos pueden visitar todos los vértices de sus componentes, así que una pregunta se responde con el menor k donde esas componentes son lo bastante grandes: monótono en k. Una búsqueda binaria por pregunta con un DSU nuevo es O(Q·M log M); en cambio, corre todas juntas: cada ronda agrega las aristas en orden una vez y responde cada pregunta en su punto medio actual. O((M + Q) log M).",
+    "traps": [
+      "Si x e y están en la misma componente, cuenta su tamaño una sola vez.",
+      "Rearmar un DSU para cada paso de cada pregunta es demasiado lento: comparte un barrido por ronda."
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Kruskal: el peso total del árbol generador es ≤ k",
+          "b": "BFS desde x e y usando solo las aristas 1..k, contando los vértices alcanzados",
+          "c": "Dijkstra desde x con el índice de la arista como peso",
+          "d": "DSU con las aristas 1..k: el tamaño de la componente de x, más el de la de y si es otra, es ≥ z"
+        },
+        "explanation": "Con las aristas 1..k permitidas, cada hermano puede llegar a toda su componente y a nada más. Así que el chequeo son solo tamaños de componentes, que un DSU da después de agregar las aristas en orden.",
+        "why": {
+          "a": "El puntaje es el mayor índice de arista, no una suma, y el árbol cubre los N vértices.",
+          "b": "Da bien, pero cuesta O(N + M) por chequeo: con Q preguntas y log M pasos cada una, son unos 3e11. Un barrido con DSU lo comparten todas las preguntas.",
+          "c": "Encuentra caminos baratos a vértices sueltos; no dice cuántos vértices entran debajo de k."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "z",
+          "b": "N − 1",
+          "c": "1"
+        },
+        "explanation": "Los índices de las aristas empiezan en 1, así que el puntaje es al menos 1.",
+        "why": {
+          "a": "z cuenta vértices, no aristas: en el ejemplo z = 3 y la respuesta es 1.",
+          "b": "Demasiado alto: casi nunca necesitan un árbol generador; en el ejemplo la respuesta es 1."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "N − 1",
+          "b": "z",
+          "c": "M",
+          "d": "Q"
+        },
+        "explanation": "Con las M aristas el grafo es conexo y z ≤ N, así que k = M siempre sirve.",
+        "why": {
+          "a": "Demasiado bajo: las aristas que necesitan pueden tener cualquier índice hasta M.",
+          "b": "z cuenta vértices; los índices de las aristas llegan a M.",
+          "d": "La cantidad de preguntas no tiene nada que ver con los índices de las aristas."
+        }
+      }
+    }
+  }
+}

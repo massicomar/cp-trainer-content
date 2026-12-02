@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-687b",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Remainders Game",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/687/B",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "cf",
+    "value": "1800"
+  },
+  "summary": "Today Pari and Arya are playing a game called Remainders.\n\nPari chooses two positive integer x and k, and tells Arya k but not x. Arya have to find the value $x \\bmod k$. There are n ancient numbers $c_{1}$, $c_{2}$, ..., $c_{n}$ and Pari has to tell Arya $x \\bmod c_i$ if Arya wants. Given k and the ancient values, tell us if Arya has a winning strategy independent of value of x or not. Formally, is it true that Arya can understand the value $x \\bmod k$ for any positive integer x?\n\nNote, that $x \\bmod y$ means the remainder of x after dividing it by y.\n\nInput\n\nThe first line of the input contains two integers n and k (1 ≤ n, k ≤ 1 000 000) — the number of ancient integers and value k that is chosen by Pari.\n\nThe second line contains n integers $c_{1}$, $c_{2}$, ..., $c_{n}$ (1 ≤ $c_{i}$ ≤ 1 000 000).\n\nOutput\n\nPrint \"Yes\" (without quotes) if Arya has a winning strategy independent of value of x, or \"No\" (without quotes) otherwise.",
+  "constraints": {
+    "text": "n, k ≤ 1e6, c_i ≤ 1e6",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.crt",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.gcd-lcm",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.ext-euclid",
+    "number-theory.mod-inverse"
+  ],
+  "explanation": "By CRT, the remainders x mod c_i pin down x mod L, with L = lcm(c_1, …, c_n), and nothing more. So Arya wins exactly when k divides L. To avoid a huge lcm, keep g = lcm(g, gcd(c_i, k)), which always divides k, and check g = k.",
+  "traps": [
+    "The lcm of up to 1e6 numbers overflows: take the lcm of gcd(c_i, k) instead, it never passes k.",
+    "Equivalently, every prime power of k must divide some single c_i."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Por CRT, los restos x mod c_i determinan x mod L, con L = lcm(c_1, …, c_n), y nada más. Así que Arya gana exactamente cuando k divide a L. Para no armar un lcm enorme, guarda g = lcm(g, gcd(c_i, k)), que siempre divide a k, y fíjate si g = k.",
+    "traps": [
+      "El lcm de hasta 1e6 números desborda: toma el lcm de gcd(c_i, k), que nunca pasa de k.",
+      "Dicho de otra forma: cada potencia de primo de k tiene que dividir a algún c_i por sí solo."
+    ]
+  }
+}

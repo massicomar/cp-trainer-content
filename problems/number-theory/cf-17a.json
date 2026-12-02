@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "cf-17a",
+  "status": "ready",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Noldbach problem",
+  "source": "Codeforces",
+  "url": "https://codeforces.com/problemset/problem/17/A",
+  "license": {
+    "id": "codeforces"
+  },
+  "difficulty": {
+    "tier": "easy",
+    "scale": "cf",
+    "value": "1000"
+  },
+  "summary": "Nick is interested in prime numbers. Once he read about Goldbach problem. It states that every even integer greater than 2 can be expressed as the sum of two primes. That got Nick's attention and he decided to invent a problem of his own and call it Noldbach problem. Since Nick is interested only in prime numbers, Noldbach problem states that at least k prime numbers from 2 to n inclusively can be expressed as the sum of three integer numbers: two neighboring prime numbers and 1. For example, 19 = 7 + 11 + 1, or 13 = 5 + 7 + 1.\n\nTwo prime numbers are called neighboring if there are no other prime numbers between them.\n\nYou are to help Nick, and find out if he is right or wrong.\n\nInput\n\nThe first line of the input contains two integers n (2 ≤ n ≤ 1000) and k (0 ≤ k ≤ 1000).\n\nOutput\n\nOutput YES if at least k prime numbers from 2 to n inclusively can be expressed as it was described above. Otherwise output NO.",
+  "constraints": {
+    "text": "n ≤ 1000, k ≤ 1000",
+    "verified": true
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.sieve",
+        "role": "intended"
+      },
+      {
+        "id": "number-theory.trial-division",
+        "role": "accepted"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.totient",
+    "number-theory.gcd-lcm"
+  ],
+  "explanation": "List the primes up to n with a sieve. For each pair of neighbouring primes p < q, check whether p + q + 1 is a prime ≤ n; count those and compare with k.",
+  "traps": [
+    "k can be 0: then the answer is always YES.",
+    "Neighbouring means consecutive in the list of primes, not any two primes."
+  ],
+  "pairWith": [],
+  "extraLayers": [],
+  "deprecated": false,
+  "es": {
+    "explanation": "Lista los primos hasta n con una criba. Para cada par de primos vecinos p < q, fíjate si p + q + 1 es un primo ≤ n; cuéntalos y compara con k.",
+    "traps": [
+      "k puede ser 0: entonces la respuesta siempre es YES.",
+      "Vecinos quiere decir consecutivos en la lista de primos, no dos primos cualesquiera."
+    ]
+  }
+}

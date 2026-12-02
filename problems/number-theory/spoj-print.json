@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/problem.schema.json",
+  "schemaVersion": 1,
+  "id": "spoj-print",
+  "status": "draft",
+  "author": "massicomar",
+  "collection": "official",
+  "title": "Prime Intervals",
+  "source": "SPOJ",
+  "url": "https://www.spoj.com/problems/PRINT/",
+  "license": {
+    "id": "own-words"
+  },
+  "difficulty": {
+    "tier": "medium",
+    "scale": "estimate",
+    "value": "M"
+  },
+  "summary": "For each test case you get two numbers $L$ and $U$. Print all primes $p$ with $L \\le p \\le U$, in increasing order, one per line.\n\nFor example, for $L = 2$ and $U = 12$ the primes are $2$, $3$, $5$, $7$ and $11$.\n\nInput\n\nThe first line has $T$, the number of test cases. Each of the next $T$ lines has $L$ and $U$.\n\nOutput\n\nFor each test case, the primes between $L$ and $U$, one per line.",
+  "constraints": {
+    "text": "L < U < 2^31, U − L ≤ 1e6",
+    "verified": false
+  },
+  "answers": {
+    "subjects": [
+      {
+        "id": "number-theory",
+        "role": "intended"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "number-theory.segmented-sieve",
+        "role": "intended"
+      }
+    ]
+  },
+  "distractors": [
+    "number-theory.sieve",
+    "number-theory.trial-division"
+  ],
+  "explanation": "U goes up to 2^31 − 1, far past what a full sieve can hold, but a window is at most 1e6 long. Sieve the primes up to √U ≈ 46341 once, then cross out their multiples in each window.",
+  "traps": [
+    "Compute the first multiple in 64 bits: p·p and L + p can pass 2^31.",
+    "With many test cases, sieve the small primes once, not per test."
+  ],
+  "pairWith": [
+    "spoj-prime1"
+  ],
+  "extraLayers": [],
+  "notes": "Written without opening the SPOJ page (it sits behind a Cloudflare check). Check the statement and the limits on the page before marking it ready.",
+  "deprecated": false,
+  "es": {
+    "explanation": "U llega hasta 2^31 − 1, mucho más de lo que entra en una criba completa, pero una ventana mide como mucho 1e6. Criba una vez los primos hasta √U ≈ 46341 y tacha sus múltiplos en cada ventana.",
+    "traps": [
+      "Calcula el primer múltiplo en 64 bits: p·p y L + p pueden pasar 2^31.",
+      "Con muchos casos de prueba, criba los primos chicos una vez, no en cada caso."
+    ]
+  }
+}

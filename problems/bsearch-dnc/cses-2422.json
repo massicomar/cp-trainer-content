@@ -2,7 +2,7 @@
   "$schema": "../../schema/problem.schema.json",
   "schemaVersion": 1,
   "id": "cses-2422",
-  "status": "draft",
+  "status": "ready",
   "author": "massicomar",
   "collection": "official",
   "title": "Multiplication Table",
@@ -44,12 +44,144 @@
     "Building the table is 1e12 entries."
   ],
   "pairWith": [],
-  "extraLayers": [],
+  "extraLayers": [
+    {
+      "key": "bs-check",
+      "kind": "bs-check",
+      "prompt": "You binary search the answer. Which technique checks one candidate value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build the table and sort it",
+          "why": "n² is up to 1e12 entries."
+        },
+        {
+          "id": "b",
+          "text": "A heap that pops the smallest entry (n² + 1) / 2 times",
+          "why": "About 5e11 pops."
+        },
+        {
+          "id": "c",
+          "text": "Count the entries ≤ x: Σ over rows i of min(n, ⌊x/i⌋); check count ≥ (n² + 1) / 2"
+        },
+        {
+          "id": "d",
+          "text": "Count the entries ≤ x as Σ over rows i of ⌊x/i⌋",
+          "why": "A row has only n entries: without the cap, small rows count too many."
+        }
+      ],
+      "accepted": [
+        "c"
+      ],
+      "explanation": "Row i holds i, 2i, …, n·i, so it has min(n, ⌊x/i⌋) entries ≤ x. The total only grows with x, and the median is the smallest x whose count reaches (n² + 1) / 2."
+    },
+    {
+      "key": "bs-lo",
+      "kind": "bs-bounds",
+      "prompt": "What's lo (L), the low end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(n² + 1) / 2",
+          "why": "That's the median's rank, not its value: for n = 3 the median is 3, not 5."
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "n² / 2",
+          "why": "Too high: for n = 3 the median is 3, below 4.5."
+        }
+      ],
+      "accepted": [
+        "b"
+      ],
+      "explanation": "The smallest entry is 1·1 = 1."
+    },
+    {
+      "key": "bs-hi",
+      "kind": "bs-bounds",
+      "prompt": "What's hi (R), the high end of the range where the answer can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n",
+          "why": "Too low: for n = 5 the median is 8."
+        },
+        {
+          "id": "b",
+          "text": "1e12",
+          "why": "Valid but loose: n < 1e6."
+        },
+        {
+          "id": "c",
+          "text": "n² (64-bit)"
+        },
+        {
+          "id": "d",
+          "text": "n² in a 32-bit int",
+          "why": "n² reaches 1e12 and overflows."
+        }
+      ],
+      "accepted": [
+        "b",
+        "c"
+      ],
+      "explanation": "The largest entry is n·n."
+    }
+  ],
   "deprecated": false,
   "es": {
     "explanation": "Mediana de una tabla implícita de n²: búsqueda binaria sobre el valor v y cuenta las entradas ≤ v con Σ min(n, ⌊v/i⌋).",
     "traps": [
       "Armar la tabla son 1e12 entradas."
-    ]
+    ],
+    "layers": {
+      "bs-check": {
+        "prompt": "Haces búsqueda binaria sobre la respuesta. ¿Qué técnica chequea un valor candidato?",
+        "options": {
+          "a": "Armar la tabla y ordenarla",
+          "b": "Un heap que saca la entrada más chica (n² + 1) / 2 veces",
+          "c": "Contar las entradas ≤ x: Σ sobre las filas i de min(n, ⌊x/i⌋); chequear cantidad ≥ (n² + 1) / 2",
+          "d": "Contar las entradas ≤ x como Σ sobre las filas i de ⌊x/i⌋"
+        },
+        "explanation": "La fila i tiene i, 2i, …, n·i, así que tiene min(n, ⌊x/i⌋) entradas ≤ x. El total solo crece con x, y la mediana es el menor x cuya cantidad llega a (n² + 1) / 2.",
+        "why": {
+          "a": "n² llega a 1e12 entradas.",
+          "b": "Son unas 5e11 extracciones.",
+          "d": "Una fila tiene solo n entradas: sin el límite, las filas chicas cuentan de más."
+        }
+      },
+      "bs-lo": {
+        "prompt": "¿Cuánto vale lo (L), el extremo bajo del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "(n² + 1) / 2",
+          "b": "1",
+          "c": "n² / 2"
+        },
+        "explanation": "La entrada más chica es 1·1 = 1.",
+        "why": {
+          "a": "Esa es la posición de la mediana, no su valor: para n = 3 la mediana es 3, no 5.",
+          "c": "Demasiado alto: para n = 3 la mediana es 3, menos que 4.5."
+        }
+      },
+      "bs-hi": {
+        "prompt": "¿Cuánto vale hi (R), el extremo alto del rango donde puede estar la respuesta?",
+        "options": {
+          "a": "n",
+          "b": "1e12",
+          "c": "n² (64 bits)",
+          "d": "n² en un int de 32 bits"
+        },
+        "explanation": "La entrada más grande es n·n.",
+        "why": {
+          "a": "Demasiado bajo: para n = 5 la mediana es 8.",
+          "b": "Válido pero holgado: n < 1e6.",
+          "d": "n² llega a 1e12 y se desborda."
+        }
+      }
+    }
   }
 }
